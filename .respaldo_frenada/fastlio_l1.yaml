@@ -1,0 +1,100 @@
+# FAST-LIO2 para el Go2 con su L1 (30/10). Lo lanza go2_v2.launch con slam:=fastlio (por defecto).
+# Este archivo va montado en vivo: cambiarlo vale con volver a 'go2v2 lanzar' (sin reconstruir).
+#
+# Entradas:
+#   nube: /utlidar/transformed_cloud (go2_sensores: el L1 llevado a 'body' = el cuerpo del Go2 corrido 0.289 m hacia
+#         el L1, sin las patas). Formato del L1 = x y z intensity ring time -> el lector 'velodyne' de FAST-LIO (tipo 2).
+#   IMU:  31/10: /utlidar/transformed_raw_imu = la IMU del L1 (mismo reloj que la nube), girada a los ejes del cuerpo con la
+#         rotacion medida (~122 grados en z respecto de la nube; go2_sensores). imu:=cuerpo en el launch usa la del cuerpo
+#         (/go2/imu_cuerpo de go2_patas), que llega ~60 ms corrida respecto de la nube.
+# Salidas (remapeadas en el launch): /state_estimation (la pose del L1, como antes), /registered_scan.
+/**:
+  ros__parameters:
+    feature_extract_enable: false
+    point_filter_num: 1          # el L1 es ralo (~2000 puntos por barrido): se usan todos
+    max_iteration: 4
+    filter_size_surf: 0.1
+    filter_size_map: 0.1
+    cube_side_length: 1000.0
+    runtime_pos_log_enable: false
+    map_file_path: ""
+    common:
+      lid_topic: "/utlidar/transformed_cloud"
+      imu_topic: "/utlidar/transformed_raw_imu"   # 31/10: la del L1 (el launch la cambia con imu:=cuerpo)
+      time_sync_en: false
+      time_offset_lidar_to_imu: 0.0
+    preprocess:
+      lidar_type: 2              # VELO16 = PointCloud2 con x y z intensity time ring (el formato del L1)
+      scan_line: 18
+      scan_rate: 10
+      timestamp_unit: 0          # 'time' del L1 en segundos desde el primer punto
+      blind: 0.3                 # m (las patas ya las saca go2_sensores)
+    mapping:
+      acc_cov: 0.5               # los pasos sacuden la IMU: mas ruido que un lidar en la mano (FAST-LIO: 0.1)
+      gyr_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      fov_degree: 360.0
+      det_range: 30.0            # el L1 llega a ~30 m
+      extrinsic_est_en: false
+      # la nube ('body' de go2_sensores) vista desde la IMU del CUERPO, con el URDF de Unitree:
+      #   radar (L1) en (0.28945, 0, -0.046825) del 'base'; 'body' = 'base' + (0.28945, 0, 0)
+      #   IMU del cuerpo en (-0.02557, 0, 0.04232) del 'base'  ->  (0.28945 + 0.02557, 0, -0.04232)
+      # Con imu:=l1: la IMU esta en el L1 (+-2 cm) y el L1 4.7 cm DEBAJO del origen de 'body' (transformacion.CAM_OFFSET:
+      # el L1 cae en z = -0.0468 de 'body') -> el origen de 'body' visto desde la IMU = (0, 0, +0.0468). 01/11 noche:
+      # estaba -0.0468 (signo al reves: 9.4 cm de brazo de palanca vertical mal; molesta con el cabeceo/rolido al caminar)
+      extrinsic_T: [0.0, 0.0, 0.0468]    # (imu:=l1) el launch la pone segun la IMU
+      extrinsic_R: [1.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0,
+                    0.0, 0.0, 1.0]
+      gravity_align: true        # el mapa arranca NIVELADO (perro parado y quieto ~1 s al lanzar)
+    publish:
+      path_en: false             # OJO: FAST-LIO publica /path y CMU usa /path para otra cosa (el launch lo remapea igual)
+      effect_map_en: false
+      map_en: false
+      scan_publish_en: true
+      dense_publish_en: true
+      scan_bodyframe_pub_en: false
+    pcd_save:
+      pcd_save_en: false
+      interval: -1
+    go2:
+      zupt: true                 # perro quieto segun las patas (/go2/quieto) -> velocidad 0 (lo que lo hace estable)
+      zupt_cov: 0.0004           # (m/s)^2: 2 cm/s
+      max_edad: 0.3              # s: /go2/quieto mas viejo que esto no cuenta
+      compuerta_mapa: true       # /go2/mapa_ok = false (golpe/caida) o pocos puntos que encajan -> no se agrega al mapa
+      min_efectivos: 30
+      pose_lidar: true           # /state_estimation = la pose del L1 (lo que esperan CMU y go2_v2), no la de la IMU
+      ordenar_por_tiempo: true
+      marco_mapa: "camera_init"
+      marco_cuerpo: "aft_mapped"
+      # 30/10 noche: VELOCIDAD DE LAS PATAS (/go2/vel_patas de go2_patas) caminando y girando: ruido vel_sigma0 + vel_k |v| m/s.
+      # Simulado (pruebas/sim_giro_fastlio.py, giro de 180 en un pasillo): sin esto 49 cm (296 cm con el L1 torcido 3
+      # grados); con 0.05 + 0.25|v| 13 cm (115); con 0.02 + 0.1|v| 7 cm (22). Si el perro patina mucho (piso
+      # encerado) y la pose se queda atras caminando: subir vel_k
+      # 31/10: la velocidad llega de go2_patas por /go2/vel_patas_slam (remapeado en el launch) SOLO con la escala ya
+      # medida en vivo contra el SLAM (autocalib.py; la v1 tuvo que multiplicarla por 1.84 a mano) y solo mientras coincide
+      # con el SLAM (si resbala o lo empujan, deja de llegar). Sin calibrar no llega nada: FAST-LIO anda solo con el lidar.
+      # Ruido mas holgado que antes (2 cm/s + 10%): el porcelanato hace patinar. false = no usarla nunca
+      vel_patas: true
+      vel_sigma0: 0.05
+      vel_k: 0.15
+      vel_edad: 0.2              # s: una velocidad mas lejos que esto del fin del barrido no cuenta
+      # 31/10: HUECO sin nube (el L1 se trabo, la red, la CPU): la pose sigue a velocidad constante (cero quieto, la
+      # de las patas caminando), no con el acelerometro (en 3 s de hueco se iba 2 m: 'el SLAM salto')
+      hueco: true
+      hueco_s: 0.3               # s entre barridos (llegan cada 0.1 s) para tratarlo como hueco
+      # 31/10 tarde: ARRIBA. La vertical de la IMU del CUERPO (/go2/arriba de go2_sensores: el rolido y cabeceo de Unitree, que
+      # no derivan) entra en cada barrido como medida de la inclinacion. Sesion 20261031_214749: el L1 ve casi solo el piso
+      # a < 1 m (365 de 492 puntos) y en un giro de 75 grados/s a 1.5 m/s el filtro se inclino de 2.5 a 6 grados: mapa
+      # inclinado y doblado ('el MAPA esta inclinado 7.8 grados'). No se usa durante un golpe ni si difiere mas de
+      # arriba_max_grados (IMU rara). El launch lo apaga con arriba:=false. /go2/fastlio_estado: arriba, arriba_rech,
+      # arriba_dif (grados entre el filtro y la IMU del cuerpo antes de corregir: tendria que quedar < 1-2)
+      arriba: true
+      arriba_sigma_grados: 0.6   # cuanto se le cree (mas chico = mas fuerte). La del cuerpo anda en ~0.5 grados
+      arriba_max_grados: 12.0
+      arriba_edad: 0.1           # s: una vertical mas lejos que esto del fin del barrido no cuenta
+      # 30/10 noche: LOCALIZACION en un mapa guardado: el launch pone mapa_previo con 'go2v2 lanzar mapa:=ultimo'
+      mapa_previo: ""
+      congelar_mapa: true        # con mapa previo: no se le agrega nada (mapa_fijo:=false en el launch: agrega lo nuevo)
+      esperar_pose: true         # con mapa previo: sin pose (go2_ubicar / RViz) FAST-LIO no publica nada

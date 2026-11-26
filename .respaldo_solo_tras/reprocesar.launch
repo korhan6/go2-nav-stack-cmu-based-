@@ -1,0 +1,78 @@
+<launch>
+  <!-- 31/10: REPROCESAR una grabacion cruda ('go2v2 reprocesar NOMBRE'): el SLAM de verdad (go2_sensores + go2_patas +
+       FAST-LIO, los mismos parametros que go2_v2.launch) sobre lo que grabo el perro, SIN el perro. RViz muestra el mapa
+       armandose y al final se guarda (.pcd) con la trayectoria. Corre en otro dominio DDS (42): no se mezcla con un perro
+       prendido. Sirve para comparar: imu:=l1|cuerpo, vel_patas:=true|false, limpiar:=true|false, autocalib:=true|false,
+       arriba:=true|false. -->
+  <arg name="imu" default="l1"/>
+  <arg name="arriba" default="true"/>       <!-- 31/10 tarde: la vertical de la IMU del cuerpo en FAST-LIO (arriba:=false: como antes) -->
+  <arg name="vel_patas" default="true"/>    <!-- como go2_v2.launch: llega solo calibrada (autocalib) -->
+  <arg name="limpiar" default="true"/>
+  <arg name="reflejos" default="true"/>
+  <arg name="ciego" default="0.3"/>
+  <arg name="rviz" default="true"/>
+  <arg name="carpeta" default="/root/.go2_v2/reproceso"/>
+
+  <!-- la autocalibracion corre igual, pero guarda en la carpeta del reproceso (no toca la del perro: 'go2v2 autocalib usar
+       CARPETA' la copia). autocalib:=false para comparar sin ella -->
+  <arg name="autocalib" default="true"/>
+  <!-- 01/11 noche: para probar arreglos del giro sobre la MISMA grabacion (diagnostico/probar_giro.sh). calib_perro:=true =
+       arranca con la autocalibracion del perro (~/.go2_v2/autocalib*.yaml, solo lectura); vel_sigma0 / vel_k = cuanto se
+       le cree a las patas en FAST-LIO; acc_cov = cuanto se le cree al acelerometro (mas = menos); patas_al_girar como
+       go2_v2.launch. Los valores por defecto son los de fastlio_l1.yaml (sin argumentos = igual que antes) -->
+  <arg name="calib_perro" default="true"/>
+  <arg name="vel_sigma0" default="0.05"/>
+  <arg name="vel_k" default="0.15"/>
+  <arg name="acc_cov" default="0.5"/>
+  <arg name="patas_al_girar" default="true"/>
+  <arg name="mapa_al_girar" default="true"/>
+  <node pkg="go2_v2" exec="sensores" name="go2_sensores" output="screen">
+    <param name="nivelar" value="inicio"/>
+    <param name="caja_adelante" value="0.05"/>
+    <param name="limpiar" value="$(var limpiar)"/>
+    <param name="reflejos" value="$(var reflejos)"/>
+    <param name="autocalib" value="$(var autocalib)"/>
+    <param name="autocalib_archivo" value="$(var carpeta)/autocalib_sensores.yaml"/>
+    <param name="autocalib_leer" value="$(eval '&quot;/root/.go2_v2/autocalib_sensores.yaml&quot; if &quot;$(var calib_perro)&quot; == &quot;true&quot; else &quot;&quot;')"/>
+  </node>
+  <node pkg="go2_v2" exec="patas" name="go2_patas" output="screen">
+    <param name="autocalib" value="$(var autocalib)"/>
+    <param name="autocalib_archivo" value="$(var carpeta)/autocalib.yaml"/>
+    <param name="autocalib_leer" value="$(eval '&quot;/root/.go2_v2/autocalib.yaml&quot; if &quot;$(var calib_perro)&quot; == &quot;true&quot; else &quot;&quot;')"/>
+    <param name="patas_al_girar" value="$(var patas_al_girar)"/>
+    <param name="mapa_al_girar" value="$(var mapa_al_girar)"/>
+    <param name="brazo_slam" value="$(eval '0.3 if &quot;$(var imu)&quot; == &quot;l1&quot; else 0.0')" />
+  </node>
+
+  <node pkg="fast_lio" exec="fastlio_mapping" name="laserMapping" output="screen">
+    <param from="$(find-pkg-share go2_v2)/config/fastlio_l1.yaml" />
+    <param name="common.imu_topic" value="$(eval '&quot;/utlidar/transformed_raw_imu&quot; if &quot;$(var imu)&quot; == &quot;l1&quot; else &quot;/go2/imu_cuerpo&quot;')"/>
+    <param name="mapping.extrinsic_T" value="$(eval '[0.0, 0.0, 0.0468] if &quot;$(var imu)&quot; == &quot;l1&quot; else [0.31502, 0.0, -0.04232]')"/>
+    <param name="preprocess.blind" value="$(var ciego)"/>
+    <param name="go2.vel_patas" value="$(var vel_patas)"/>
+    <param name="go2.arriba" value="$(var arriba)"/>
+    <param name="go2.vel_sigma0" value="$(var vel_sigma0)"/>
+    <param name="go2.vel_k" value="$(var vel_k)"/>
+    <param name="mapping.acc_cov" value="$(var acc_cov)"/>
+    <remap from="/Odometry" to="/state_estimation" />
+    <remap from="/cloud_registered" to="/registered_scan" />
+    <remap from="/path" to="/fastlio/path" />
+    <remap from="/Laser_map" to="/fastlio/mapa" />
+    <remap from="/cloud_registered_body" to="/fastlio/nube_cuerpo" />
+    <remap from="/cloud_effected" to="/fastlio/efectivos" />
+    <remap from="/go2/vel_patas" to="/go2/vel_patas_slam" />
+  </node>
+
+  <!-- el mapa 3D (sin compuerta: aca no hay guardian). La sesion cruda queda en CARPETA/sesiones: 'go2v2 mapa-hd NOMBRE' -->
+  <node pkg="go2_v2" exec="mapa" name="go2_mapa" output="screen">
+    <param name="compuerta" value="false"/>
+    <param name="carpeta" value="$(var carpeta)"/>
+    <param name="sesiones" value="$(var carpeta)/sesiones"/>
+  </node>
+
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="mapa_a_camera_init" args="0 0 0 0 0 0 /map /camera_init"/>
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="aft_a_sensor" args="0 0 0 0 0 0 /aft_mapped /sensor"/>
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="sensor_a_vehicle" args="-0.3 0 0 0 0 0 /sensor /vehicle"/>
+  <node pkg="rviz2" exec="rviz2" name="rviz_reproceso" if="$(var rviz)"
+        args="-d $(find-pkg-share go2_v2)/rviz/go2_rutas.rviz" />
+</launch>

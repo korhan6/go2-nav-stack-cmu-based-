@@ -1,0 +1,77 @@
+# go2_guardian: el unico que le habla al perro. Limites DUROS (el planificador de CMU ya va por
+# debajo: maxSpeed en 'go2v2 lanzar velocidad:=...')
+go2_guardian:
+  ros__parameters:
+    vx_max: 1.0                 # m/s adelante/atras
+    vy_max: 0.6                 # m/s de lado (el perro esquiva en diagonal)
+    wz_max: 1.5                 # rad/s de giro
+    vigencia: 0.25              # s: si el planificador no manda nada en este tiempo -> StopMove
+    freewalk: true              # al levantarse/desbloquear: marcha FreeWalk (firmware >= 1.1.7)
+    v_min_caminar: 0.0          # 0 = no tocar. (con 0.2 se pasaba de la meta y volvia: ahora frena antes, ver slowDwnDisThre)
+    apagar_evitacion_unitree: true
+    lidar_max_edad: 0.5         # s sin nube del lidar (/registered_scan) -> quieto. 0 = no revisar
+    # 30/10: era 6 s y paraba giros BUENOS (cerca de la meta 180 grados tardan 6+ s) para siempre. Ahora es solo un
+    # tope grande; lo que vale es si GIRA DE VERDAD (giro_*): manda >= giro_cmd_min rad en giro_ventana_s y el SLAM ve
+    # menos de giro_frac_min de eso -> quieto giro_reintento_s y prueba otra vez
+    giro_max_s: 30.0
+    giro_ventana_s: 3.0
+    giro_cmd_min: 1.0
+    giro_frac_min: 0.3
+    giro_reintento_s: 5.0
+    # 30/10: DERIVA con el perro quieto (las patas, /go2/quieto): el SLAM se mueve mas de deriva_m o deriva_grados en
+    # deriva_s s -> no camina solo hasta que la pose quede firme 3 s. 0 = no revisar
+    deriva_m: 0.08
+    # 31/10: 0 = el rumbo no cuenta. 'quieto' de las patas deja girar hasta ~4.6 grados/s (el perro se acomoda) y el SLAM
+    # lo ve BIEN: 'el SLAM se mueve con el perro QUIETO (2 cm y 3.6 grados)' frenaba al perro sano
+    deriva_grados: 0.0
+    deriva_s: 2.0
+    salto_vel: 2.5              # m/s: la pose se mueve mas rapido que esto = el SLAM salto -> quieto hasta relanzar
+    salto_giro: 4.0             # rad/s: idem para el rumbo
+    vueltas_rad: 4.0            # rad girados en vueltas_s s sin alejarse 0.5 m = da vueltas -> quieto. 0 = no revisar
+    vueltas_s: 8.0
+    coherencia_m: 0.05          # girando en el sitio el lidar debe quedar >0.05 m delante del centro (sano ~0.2). 0 = no revisar
+    # suavizado de ordenes (sin tirones ni cambios de sentido de golpe). suavizar: false = como antes
+    suavizar: true
+    acc_lin: 0.8                # m/s^2 al acelerar adelante/atras (0 -> 0.4 m/s en 0.5 s)
+    dec_lin: 1.5                # m/s^2 al frenar
+    acc_lat: 0.6                # de lado
+    dec_lat: 1.2
+    acc_giro: 2.0               # rad/s^2 al empezar a girar (0 -> 60 grados/s en 0.5 s)
+    dec_giro: 3.0               # rad/s^2 al dejar de girar o cambiar de sentido
+    tau_giro: 0.15              # s: filtro del giro (se come el temblor; mas alto = mas suave y mas lento)
+    # LLEGADA: desde frenar_desde m de la meta baja el tope de velocidad y giro en rampa (hasta v_llegada /
+    # giro_llegada a d_llegada m) y cuando go2_metas dice que llego se queda QUIETO hasta otra meta o hasta
+    # que muevas el control. llegada_suave: false = como antes
+    llegada_suave: true
+    frenar_desde: 1.5           # m de la meta: empieza a bajar
+    d_llegada: 0.4              # m: aca ya va al minimo
+    v_lejos: 0.5                # m/s: tope en 'frenar_desde' (si va mas lento, no cambia nada)
+    v_llegada: 0.25             # m/s: tope al final (el Go2 por debajo de ~0.2 pisa en el sitio)
+    giro_llegada: 0.5           # rad/s: tope de giro al final (~30 grados/s)
+    # FRENO DE CERCANIA: si hay algo (mas de freno_alto sobre el piso) a menos de freno_margen m (+ freno_margen_v
+    # x velocidad) de la nariz / la cola / los costados, no se mueve hacia ahi (girar y alejarse si). Ultima red
+    # de seguridad aparte del planificador; no aplica manejando sin evasion. freno_cercania: false = sin freno
+    freno_cercania: true
+    # 30/10: proporcional a la velocidad (antes 0.30 + 0.4 v). A 1 m/s igual que antes (0.72 m); despacio deja
+    # acercarse a una pared (pasillos y esquinas de 65 cm: con 0.30 fijo la nariz nunca pasaba a menos de 30 cm y
+    # no podia doblar). Para frenar: 0.15 s de retardo + v^2 / (2 x 1.5) -> 5 cm a 0.22 m/s, 0.48 m a 1 m/s
+    freno_margen: 0.12          # m delante de la nariz (y 0.7 x esto a los costados)
+    freno_margen_v: 0.6         # m extra por cada m/s
+    freno_alto: 0.25            # m sobre el piso: desde aca es obstaculo para el freno
+    freno_largo: 0.70           # m: el cuerpo del Go2
+    freno_ancho: 0.36
+    # 30/10: el freno mira TAMBIEN la nube del lidar de ahora (no solo el mapa de terreno, que puede tener una
+    # pared borrada como 'fantasma' si el SLAM se corrio). false = solo el mapa de terreno (como antes)
+    freno_nube: true
+    # REVISION DEL SLAM al pararse (despues de echarse o de recuperarse): la pose tiene que volver a la de antes
+    # de echarse. Si se corrio mas que esto, quieto hasta 'go2v2 slam-reset'. Nunca reinicia Point-LIO solo.
+    slam_tol_m: 0.25
+    slam_tol_grados: 8.0
+    # s sin /path del planificador local (que publicaba) -> quieto: el seguidor de CMU no tiene timeout. 0 = no
+    path_max_edad: 0.6
+    # ANGOSTO: en pasillos estrechos (holgura del planlocal chica) baja la velocidad para no rozar.
+    # angosto_lento: false = sin esto
+    angosto_lento: true
+    holgura_lenta: 0.06         # m: holgura <= esto -> v_lenta
+    holgura_rapida: 0.25        # m: holgura >= esto -> sin limite
+    v_lenta: 0.22               # m/s: velocidad maxima en pasillo estrecho

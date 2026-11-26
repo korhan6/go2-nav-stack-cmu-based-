@@ -1,0 +1,26 @@
+# probar_giro giro_20261101_210021 Sun Nov  1 09:01:56 PM -05 2026
+=== como_ahora | rviz:=false calib_perro:=true 
+    NO VALE: el SLAM arranco con el perro moviendose (sesgo del giro 0.021 rad/s; tiene que ser ~0)
+GIRO (718 grados): el SLAM movio el centro 25 cm (termino a 6), las patas 6 cm; el SLAM giro -0.5 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 40 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 40 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+GIRO (347 grados): el SLAM movio el centro 26 cm (termino a 14), las patas 7 cm; el SLAM giro -0.4 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 43 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 43 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+    (cortes 'no coinciden': 0)
+=== patas_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05
+    NO VALE: el SLAM arranco con el perro moviendose (sesgo del giro 0.021 rad/s; tiene que ser ~0)
+GIRO (718 grados): el SLAM movio el centro 16 cm (termino a 10), las patas 6 cm; el SLAM giro -0.6 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 36 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 36 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+GIRO (346 grados): el SLAM movio el centro 25 cm (termino a 22), las patas 7 cm; el SLAM giro -0.0 % contra la IMU del cuerpo (IMU L1/cuerpo +1.3 %); circulo del L1 39 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 39 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+    (cortes 'no coinciden': 0)
+=== patas_muy_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.01 vel_k:=0.02
+    NO VALE: el SLAM arranco con el perro moviendose (sesgo del giro 0.021 rad/s; tiene que ser ~0)
+GIRO (718 grados): el SLAM movio el centro 14 cm (termino a 11), las patas 6 cm; el SLAM giro -0.7 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 33 cm; patas a FAST-LIO 100 % -> el rumbo y el circulo estan bien pero se va corriendo de a poco: deriva con poca pared a la vista (patas a FAST-LIO 100 % del giro)
+GIRO (347 grados): el SLAM movio el centro 12 cm (termino a 11), las patas 7 cm; el SLAM giro -0.1 % contra la IMU del cuerpo (IMU L1/cuerpo +1.5 %); circulo del L1 33 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 33 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+    (cortes 'no coinciden': 0)
+=== ciego_0.6 | rviz:=false calib_perro:=true ciego:=0.6
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.019 rad/s)
+GIRO (718 grados): el SLAM movio el centro 30 cm (termino a 6), las patas 6 cm; el SLAM giro -0.6 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 39 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 39 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+GIRO (346 grados): el SLAM movio el centro 31 cm (termino a 10), las patas 7 cm; el SLAM giro -0.4 % contra la IMU del cuerpo (IMU L1/cuerpo +1.5 %); circulo del L1 42 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 42 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+    (cortes 'no coinciden': 0)
+=== imu_del_cuerpo | rviz:=false calib_perro:=true imu:=cuerpo
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.019 rad/s)
+GIRO (718 grados): el SLAM movio el centro 27 cm (termino a 7), las patas 6 cm; el SLAM giro -0.5 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 42 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 42 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+GIRO (346 grados): el SLAM movio el centro 32 cm (termino a 10), las patas 7 cm; el SLAM giro -0.5 % contra la IMU del cuerpo (IMU L1/cuerpo +1.5 %); circulo del L1 44 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 44 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+    (cortes 'no coinciden': 0)

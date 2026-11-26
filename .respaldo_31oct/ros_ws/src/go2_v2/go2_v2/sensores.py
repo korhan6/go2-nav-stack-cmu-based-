@@ -1,0 +1,460 @@
+"""go2_sensores: la nube y la IMU del L1 en el marco 'body' que usa Point-LIO.
+
+Reemplaza a transform_everything.py del stack de CMU, con la MISMA cuenta para la nube (go2_v2/
+transformacion.py, probada contra la original en pruebas/prueba_transformacion.py) pero:
+  * vectorizada: ~1 ms por nube (la original iba punto por punto en Python: en una laptop sumaba
+    mas de 1 s de demora a todo el sistema; CMU lo cuenta en su README);
+  * desfase de relojes (laptop - perro) medido BIEN: el minimo de (llegada - sello) durante el
+    primer segundo, con la nube y la IMU (la original usaba la 1a nube sola: si esa llegaba tarde,
+    todo quedaba corrido). Nada sale hasta tenerlo (la original mandaba las primeras IMU con la
+    hora del perro y despues saltaba ~3 s);
+  * sellos siempre crecientes: una IMU o nube repetida/atrasada se descarta (Point-LIO, si ve una
+    que va para atras, borra todo su buffer: "loop back, clear buffer");
+  * avisa si el reloj del perro salta (perro reiniciado): hay que relanzar;
+  * se suscribe "best effort" (sirve tanto si el perro publica confiable como si no);
+  * publica su estado (/go2/sensores_estado, JSON 1 Hz): Hz, puntos, demora, ms por nube, NIVEL.
+
+NIVELACION (27/10). CMU le pasa a Point-LIO la IMU sin aceleracion y con gravedad [0,0,0]: el "arriba" del
+mapa es la postura del primer instante (medido: mapas inclinados 5-8 grados, picos de 28 en la escalera).
+  * el giro del L1 va al cuerpo con la ROTACION calibrada (la IMU del L1 esta ~15 grados torcida en los ejes
+    de CMU; sus "proyecciones" solo arreglaban el rumbo girando en el piso: en la escalera el cabeceo se
+    mezclaba con los otros ejes);
+  * nivelar:=inicio (por defecto): Point-LIO arranca con el mapa alineado a la GRAVEDAD de verdad (la vertical
+    de la IMU del cuerpo del Go2, /lowstate; de respaldo el acelerometro del L1 alineado), con gravity_align.
+    La aceleracion va con modulo minimo (EPS: solo la direccion), asi la dinamica de Point-LIO queda igual a
+    la de CMU (probado con la grabacion crudo_2: la de 'gravedad completa' se desarmaba en los giros);
+  * nivelar:=gravedad: la gravedad completa todo el tiempo (experimental: en la grabacion se desarmo);
+  * nivelar:=no: exactamente lo de antes (CMU);
+  * hasta decidir la fuente no sale IMU (Point-LIO toma la vertical inicial de las primeras muestras);
+  * /go2/sensores_estado -> "nivel": fuente, roll/pitch del cuerpo, cuanto esta inclinado el MAPA respecto de
+    la gravedad. Si se inclina (deriva), con el perro PARADO y quieto: 'go2v2 slam-reset' lo vuelve a nivelar.
+
+30/10 (FAST-LIO):
+  * la nube sigue saliendo igual (/utlidar/transformed_cloud); FAST-LIO la usa con la IMU del CUERPO (go2_patas).
+  * el desfase de relojes ya no queda FIJO desde el primer segundo: se SIGUE (relojes.RelojMin). El reloj del perro y
+    el de la laptop se corren decenas de ms cada 10 minutos, y la nube tiene que quedar en la misma linea de tiempo
+    que la IMU del cuerpo (que sigue al reloj de la laptop).
+  * la "rotacion de 57 grados" (~/.go2_v2/imu_rot.yaml) ya NO se usa por defecto (usar_rot_medida:=true la vuelve a
+    usar) ni se mide sola (medir_giro:=true): se media sin alinear el tiempo de las dos IMU y un atraso de 40-60 ms
+    la inventa (pruebas/prueba_patas.py). go2_patas mide ahora atraso y rotacion bien, como diagnostico.
+
+Entradas:  /utlidar/cloud (PointCloud2, marco del L1, reloj del perro), /utlidar/imu (Imu, ~250 Hz),
+           /lowstate y /lf/lowstate (unitree_go/LowState: la IMU del cuerpo), /state_estimation (diagnostico)
+Salidas:   /utlidar/transformed_cloud, /utlidar/transformed_imu (giro + gravedad; con nivelar:=false giro y
+           aceleracion en cero, como CMU), /utlidar/transformed_raw_imu (completa)
+Calibracion: ~/Desktop/imu_calib_data.yaml ('go2v2 calibrar').
+"""
+import array
+import json
+import math
+import os
+import time
+
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
+from sensor_msgs.msg import Imu, PointCloud2
+from std_msgs.msg import String
+
+from . import calib_giro as CG
+from . import gravedad as GR
+from . import transformacion as T
+from .relojes import RelojMin
+
+FLOAT32 = 7
+EPS = 0.001         # m/s^2: modulo de la "gravedad" en modo 'inicio' (igual que gravity en go2_v2.launch)
+
+
+def modo_nivel(v):
+    v = str(v).strip().lower()
+    if v in ("true", "1", "si", "inicio", "yes"):
+        return "inicio"
+    if v in ("gravedad", "completa"):
+        return "gravedad"
+    return "no"
+
+
+class Sensores(Node):
+    def __init__(self):
+        super().__init__("go2_sensores")
+        P = self.declare_parameter
+        ruta = os.path.expanduser(P("calibracion", "~/Desktop/imu_calib_data.yaml").value)
+        # la rotacion de la IMU del L1 MEDIDA contra la del cuerpo (la mide este nodo: ver calib_giro.py)
+        self.ruta_rot = os.path.expanduser(P("rotacion_giro", "~/.go2_v2/imu_rot.yaml").value)
+        # 30/10: la rotacion "medida" (57 grados) se media sin alinear el tiempo: no se usa salvo que se pida
+        self.usar_rot = bool(P("usar_rot_medida", False).value)
+        self.calib, cargada = T.leer_calibracion(ruta, self.ruta_rot if self.usar_rot else None)
+        if not self.usar_rot and CG.leer(self.ruta_rot) is not None:
+            self.get_logger().warn("NO uso %s (la rotacion de la IMU del L1 'medida'): se media sin alinear el tiempo "
+                                   "y un atraso la inventa. usar_rot_medida:=true para volver a usarla" % self.ruta_rot)
+        # la caja del propio perro llega hasta 'caja_adelante' m delante del L1 (ver transformacion.py)
+        self.caja_adelante = float(P("caja_adelante", 0.05).value)
+        # 30/10 noche: la calibracion del L1 contra el cuerpo ('go2v2 calibrar-lidar'): montaje real y sesgo del rango
+        self.calib_lidar = None
+        if bool(P("usar_calib_lidar", True).value):
+            from . import calib_lidar as CL
+            ruta_cl = os.path.expanduser(str(P("calib_lidar", "~/.go2_v2/calib_lidar.yaml").value))
+            self.calib_lidar = CL.leer(ruta_cl)
+            if self.calib_lidar is not None:
+                T.fijar_calibracion(CL.matriz_correccion(self.calib_lidar), self.calib_lidar["sesgo"])
+                self.get_logger().warn("calibracion del L1 (%s): montaje corregido rolido %.2f, cabeceo %.2f, rumbo %.2f "
+                                       "grados; sesgo del rango %.1f cm"
+                                       % (ruta_cl, self.calib_lidar["roll"], self.calib_lidar["pitch"],
+                                          self.calib_lidar["yaw"], 100 * self.calib_lidar["sesgo"]))
+            else:
+                self.get_logger().info("sin calibracion del L1 (%s): el montaje nominal del URDF. 'go2v2 calibrar-lidar' "
+                                       "lo mide" % ruta_cl)
+        if cargada:
+            self.get_logger().info("calibracion de la IMU cargada: %s" % ruta)
+        else:
+            self.get_logger().warn("SIN calibracion de la IMU (%s): uso los valores de CMU. "
+                                   "Corre 'go2v2 calibrar' una vez (perro de pie)." % ruta)
+        # 'nivelar' puede llegar como texto (gravedad/inicio) o como bool (true/false): tipo dinamico
+        try:
+            from rcl_interfaces.msg import ParameterDescriptor
+            desc = ParameterDescriptor(dynamic_typing=True)
+            self.modo = modo_nivel(P("nivelar", "inicio", desc).value)
+        except (ImportError, TypeError):
+            self.modo = modo_nivel(P("nivelar", "inicio").value)
+        self.nivelar = self.modo != "no"
+        self.grav = None
+        if self.nivelar:
+            self.grav = GR.Gravedad(fuente=str(P("fuente_gravedad", "go2").value),
+                                    rot_cuerpo=self.calib["rot_cuerpo"],
+                                    espera_s=float(P("espera_cuerpo_s", 3.0).value),
+                                    edad_max=float(P("edad_max_cuerpo", 0.5).value),
+                                    tau=float(P("tau_acel", 0.1).value))
+            R = self.calib["rot_imu"]
+            self.get_logger().info("NIVELADO (%s): vertical de %s para Point-LIO; IMU del L1 rotada %.1f grados (%s)"
+                                   % (self.modo, "la IMU del cuerpo (/lowstate)" if self.grav.fuente == "go2" else "el L1",
+                                      math.degrees(math.acos(max(-1.0, min(1.0, (np.trace(R) - 1) / 2)))),
+                                      ("medida contra la IMU del cuerpo (%s)" % self.ruta_rot) if self.calib["rot_imu_medida"]
+                                      else "deducida de las proyecciones de CMU: todavia sin medir, se mide sola caminando"))
+            if self.modo == "gravedad" and not self.calib["rot_imu_medida"]:
+                self.get_logger().error("nivelar:=gravedad SIN la rotacion medida de la IMU del L1 (%s): con la rotacion "
+                                        "de CMU el SLAM se puede desarmar. Usa nivelar:=inicio hasta que se mida "
+                                        "(camina unos minutos: go2_sensores la mide y la guarda)" % self.ruta_rot)
+        else:
+            self.get_logger().warn("SIN nivelar (nivelar:=no): Point-LIO como CMU, sin gravedad (el mapa se inclina)")
+        # IMU: cada muestra cuenta (Point-LIO integra el giro) -> cola larga. Nube: la mas nueva ->
+        # cola corta (si el nodo se atrasa, saltea nubes viejas en vez de procesarlas tarde)
+        entrada = QoSProfile(depth=100, reliability=ReliabilityPolicy.BEST_EFFORT,
+                             history=HistoryPolicy.KEEP_LAST)
+        entrada_nube = QoSProfile(depth=4, reliability=ReliabilityPolicy.BEST_EFFORT,
+                                  history=HistoryPolicy.KEEP_LAST)
+        corta = QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT, history=HistoryPolicy.KEEP_LAST)
+        self.pub_nube = self.create_publisher(PointCloud2, "/utlidar/transformed_cloud", 50)
+        self.pub_imu = self.create_publisher(Imu, "/utlidar/transformed_imu", 50)
+        self.pub_imu_raw = self.create_publisher(Imu, "/utlidar/transformed_raw_imu", 50)
+        self.pub_est = self.create_publisher(String, "/go2/sensores_estado", 5)
+        self.create_subscription(Imu, P("topico_imu", "/utlidar/imu").value, self.cb_imu, entrada)
+        self.create_subscription(PointCloud2, P("topico_nube", "/utlidar/cloud").value, self.cb_nube, entrada_nube)
+        self.t_cuerpo_proc = -1e9
+        self.n_cuerpo = 0
+        self.n_cuerpo_malos = 0
+        # medicion continua de la rotacion de la IMU del L1 contra la IMU del cuerpo (calib_giro.py)
+        self.medir_giro = bool(P("medir_giro", False).value)    # 30/10: apagado (ver arriba); go2_patas lo mide bien
+        self.cg = CG.CalibGiro()
+        # sesgo del giro del L1 medido cada vez que el perro esta quieto (calib_giro.SesgoGiro)
+        self.sesgo = CG.SesgoGiro()
+        self.espera_sesgo = float(P("espera_sesgo_s", 4.0).value)
+        self.t_primera_imu = None
+        self.giro_cuerpo = None
+        self.giro_info = {}
+        self.t_eval_giro = time.monotonic()
+        self.R_guardada = CG.leer(self.ruta_rot)
+        if self.nivelar or self.medir_giro:
+            # IMU del cuerpo: se lee CRUDA (bytes) y solo la parte de la IMU (go2_v2/gravedad.py): sin
+            # deserializar los 20 motores 500 veces por segundo en Python
+            try:
+                from unitree_go.msg import LowState
+                for top in ("/lowstate", "/lf/lowstate"):
+                    self.create_subscription(LowState, top, self.cb_cuerpo, corta, raw=True)
+            except ImportError:
+                self.get_logger().warn("sin unitree_go: no puedo leer la IMU del cuerpo, uso el acelerometro del L1")
+        # pose del SLAM (miles por segundo): se guarda cruda y se mira 1 vez por segundo (inclinacion del mapa)
+        self.odom = None
+        try:
+            from nav_msgs.msg import Odometry
+            self.Odometry = Odometry
+            self.create_subscription(Odometry, "/state_estimation", self.cb_odom, corta, raw=True)
+        except ImportError:
+            self.Odometry = None
+        self.t_medir = float(P("segundos_desfase", 1.0).value)
+        self.desfase_ns = None             # hora de la laptop - hora del perro (seguido, ver relojes.RelojMin)
+        self.reloj = RelojMin(arranque=self.t_medir)
+        self.saltos_vistos = 0
+        self.ult_imu_ns = -1
+        self.ult_nube_ns = -1
+        self.saltos = 0
+        self.est = {"nubes": 0, "imu": 0, "puntos": 0, "cuerpo": 0, "ms": 0.0, "demora_ms": 0.0,
+                    "imu_descartadas": 0, "nubes_descartadas": 0, "sin_xyz": 0, "desfase_s": None,
+                    "imu_retenidas": 0}
+        self.t_ult_nube = None
+        self.t_ult_imu = None
+        self.nivel = {}
+        self.inclinado_s = 0
+        self.desarmado_s = 0
+        self.create_timer(1.0, self.estado)
+        self.get_logger().info("go2_sensores listo: /utlidar/cloud + /utlidar/imu -> marco 'body' (Point-LIO)")
+
+    # ------------------------------------------------------------------ relojes
+    def desfase(self, st_ns, ahora_ns):
+        """Desfase laptop - perro (ns), SEGUIDO (ver relojes.RelojMin). Mientras se mide devuelve None."""
+        primero = self.desfase_ns is None
+        d = self.reloj.actualizar(ahora_ns * 1e-9, st_ns * 1e-9)
+        if d is None:
+            return None
+        self.desfase_ns = int(round(d * 1e9))
+        self.est["desfase_s"] = round(d, 4)
+        if primero:
+            self.get_logger().info("desfase de relojes laptop - perro: %.3f s (se sigue: los relojes se corren)" % d)
+        # el perro se reinicio / su reloj salto: este sello queda muy corrido (en el acto, sin esperar la ventana)
+        atraso = (ahora_ns - st_ns) * 1e-9 - d
+        if atraso < -0.5 or atraso > 5.0 or self.reloj.saltos != self.saltos_vistos:
+            self.saltos_vistos = self.reloj.saltos
+            self.saltos += 1
+            if self.saltos in (1, 50) or self.saltos % 500 == 0:
+                self.get_logger().error("el reloj del perro SALTO (%.1f s; perro reiniciado?): el SLAM se va a perder. "
+                                        "Relanza la v2 (go2v2 detener; go2v2 lanzar)" % atraso)
+        return self.desfase_ns
+
+    # ------------------------------------------------------------------ nube
+    def cb_nube(self, m):
+        t0 = time.perf_counter()
+        ahora_ns = self.get_clock().now().nanoseconds
+        st_ns = m.header.stamp.sec * 1_000_000_000 + m.header.stamp.nanosec
+        if self.desfase(st_ns, ahora_ns) is None:
+            return
+        if st_ns <= self.ult_nube_ns:
+            self.est["nubes_descartadas"] += 1         # repetida o atrasada
+            return
+        self.ult_nube_ns = st_ns
+        if m.row_step != m.width * m.point_step and m.height > 1:
+            self.est["sin_xyz"] += 1                   # filas con relleno: formato que el L1 no usa
+            return
+        n = m.width * m.height
+        if n == 0:
+            return
+        campos = {f.name: f for f in m.fields}
+        if not all(k in campos and campos[k].datatype == FLOAT32 for k in ("x", "y", "z")):
+            self.est["sin_xyz"] += 1
+            return
+        paso = m.point_step
+        datos, k = T.transformar_nube_bytes(m.data, n, paso, [campos[c].offset for c in ("x", "y", "z")],
+                                            self.caja_adelante)
+        out = PointCloud2()
+        out.header.frame_id = "body"
+        st = st_ns + self.desfase_ns
+        out.header.stamp.sec, out.header.stamp.nanosec = int(st // 1_000_000_000), int(st % 1_000_000_000)
+        out.height, out.width = 1, k
+        out.fields = m.fields
+        out.is_bigendian = m.is_bigendian
+        out.point_step = paso
+        out.row_step = paso * k
+        out.is_dense = m.is_dense
+        # array('B') y no bytes: con bytes rclpy revisa byte por byte en Python (~20 ms por nube)
+        buf = array.array("B")
+        buf.frombytes(datos)
+        out.data = buf
+        self.pub_nube.publish(out)
+        e = self.est
+        e["nubes"] += 1
+        e["puntos"] = k
+        e["cuerpo"] = n - k
+        e["ms"] = max(e["ms"], (time.perf_counter() - t0) * 1000.0)
+        # demora = cuanto despues de medida llega la nube (con el desfase fijado en la 1a nube)
+        e["demora_ms"] = max(e["demora_ms"], (ahora_ns - st) * 1e-6)
+        self.t_ult_nube = time.monotonic()
+
+    # ------------------------------------------------------------------ IMU del cuerpo
+    def cb_cuerpo(self, datos):
+        ahora = time.monotonic()
+        if ahora - self.t_cuerpo_proc < 0.008:        # /lowstate llega a 500 Hz: con ~100 Hz sobra
+            return
+        r = GR.imu_de_lowstate(bytes(datos) if not isinstance(datos, (bytes, bytearray)) else datos)
+        if r is None:
+            self.n_cuerpo_malos += 1
+            return
+        self.t_cuerpo_proc = ahora
+        self.n_cuerpo += 1
+        self.giro_cuerpo = (ahora, r[2])
+        if self.grav is not None:
+            self.grav.cuerpo(ahora, r[0], r[1])
+
+    def cb_odom(self, m):
+        self.odom = m
+
+    # ------------------------------------------------------------------ imu
+    def cb_imu(self, m):
+        st_perro = m.header.stamp.sec * 1_000_000_000 + m.header.stamp.nanosec
+        if self.desfase(st_perro, self.get_clock().now().nanoseconds) is None:
+            self.est["imu_descartadas"] += 1          # todavia midiendo el desfase
+            return
+        if st_perro <= self.ult_imu_ns:
+            self.est["imu_descartadas"] += 1          # repetida o atrasada
+            return
+        self.ult_imu_ns = st_perro
+        giro = (m.angular_velocity.x, m.angular_velocity.y, m.angular_velocity.z)
+        acel = (m.linear_acceleration.x, m.linear_acceleration.y, m.linear_acceleration.z)
+        if self.medir_giro and self.giro_cuerpo is not None and time.monotonic() - self.giro_cuerpo[0] < 0.03:
+            c = self.calib
+            self.cg.agregar(T.imu_ejes_cmu(giro) - np.array([c["ang_bias_x"], c["ang_bias_y"], c["ang_bias_z"]]),
+                            self.giro_cuerpo[1])
+        if self.nivelar:
+            g, a = T.transformar_imu_nivelado(giro, acel, self.calib)
+            ahora = time.monotonic()
+            gc = self.giro_cuerpo
+            g = self.sesgo.corregir(ahora, g, None if gc is None else gc[1], None if gc is None else gc[0])
+            self.grav.l1(ahora, a)
+            a_slam = self.grav.vector(ahora)
+            for txt in self.grav.avisos:
+                self.get_logger().warn(txt)
+            self.grav.avisos = []
+            if self.t_primera_imu is None:
+                self.t_primera_imu = ahora
+            # Point-LIO arranca recien con la vertical decidida y el sesgo del giro medido (perro quieto ~1.5 s;
+            # si no se queda quieto, a los 'espera_sesgo_s' arranca igual con el sesgo de la calibracion)
+            if a_slam is None or (not self.sesgo.listo() and ahora - self.t_primera_imu < self.espera_sesgo):
+                self.est["imu_retenidas"] += 1
+                return
+            if self.modo == "inicio":
+                na = float(np.linalg.norm(a_slam))
+                a_slam = a_slam * (EPS / na) if na > 1e-6 else np.array([0.0, 0.0, EPS])
+        else:
+            g, a = T.transformar_imu(giro, acel, self.calib)
+            a_slam = None
+        q = T.orientacion_imu((m.orientation.x, m.orientation.y, m.orientation.z, m.orientation.w))
+        st = st_perro + self.desfase_ns
+        i = Imu()
+        i.header.stamp.sec, i.header.stamp.nanosec = int(st // 1_000_000_000), int(st % 1_000_000_000)
+        i.header.frame_id = "body"
+        i.orientation.x, i.orientation.y, i.orientation.z, i.orientation.w = q
+        i.angular_velocity.x, i.angular_velocity.y, i.angular_velocity.z = (float(v) for v in g)
+        i.linear_acceleration.x, i.linear_acceleration.y, i.linear_acceleration.z = (float(v) for v in a)
+        self.pub_imu_raw.publish(i)
+        # a Point-LIO: el giro y (nivelado) la gravedad; sin nivelar, como CMU: aceleracion en cero
+        i.orientation.x, i.orientation.y, i.orientation.z, i.orientation.w = 0.0, 0.0, 0.0, 1.0
+        if a_slam is None:
+            i.linear_acceleration.x = i.linear_acceleration.y = i.linear_acceleration.z = 0.0
+        else:
+            i.linear_acceleration.x, i.linear_acceleration.y, i.linear_acceleration.z = (float(v) for v in a_slam)
+        self.pub_imu.publish(i)
+        self.est["imu"] += 1
+        self.t_ult_imu = time.monotonic()
+
+    # ------------------------------------------------------------------ nivel
+    def revisar_nivel(self):
+        """Cuanto esta inclinado el MAPA del SLAM respecto de la gravedad de verdad (1 vez por segundo)."""
+        ahora = time.monotonic()
+        nv = {"nivelado": self.modo, "sesgo_giro": [round(float(v), 4) for v in self.sesgo.sesgo],
+              "sesgo_medido_s": round(self.sesgo.medido_s, 1)}
+        if self.grav is not None:
+            nv["fuente"] = self.grav.estado
+            nv["cuerpo_hace_s"] = None if self.grav.t_cuerpo is None else round(ahora - self.grav.t_cuerpo, 2)
+            nv["lowstate_ok"] = self.n_cuerpo
+            nv["lowstate_malos"] = self.n_cuerpo_malos
+            d = self.grav.diferencia()
+            nv["dif_cuerpo_l1"] = None if d is None else round(d, 1)
+            if self.grav.rpy is not None:
+                nv["roll"] = round(math.degrees(self.grav.rpy[0]), 1)
+                nv["pitch"] = round(math.degrees(self.grav.rpy[1]), 1)
+        self.n_cuerpo = self.n_cuerpo_malos = 0
+        arriba = None if self.grav is None else self.grav.arriba(ahora)
+        m, self.odom = self.odom, None
+        if m is not None and arriba is not None:
+            try:
+                if isinstance(m, (bytes, bytearray)):
+                    from rclpy.serialization import deserialize_message
+                    m = deserialize_message(m, self.Odometry)
+                o = m.pose.pose.orientation
+                inc = GR.inclinacion_mapa((o.x, o.y, o.z, o.w), arriba)
+                nv["mapa_inclinado"] = round(inc, 1)
+                # en la escalera el SLAM se atrasa unos grados un momento: solo cuenta con el perro derecho
+                derecho = self.grav.rpy is None or (abs(self.grav.rpy[0]) < 0.14 and abs(self.grav.rpy[1]) < 0.14)
+                self.inclinado_s = self.inclinado_s + 1 if (inc > 6.0 and derecho) else 0
+                self.desarmado_s = self.desarmado_s + 1 if (inc > 25.0 and derecho) else 0
+                if self.desarmado_s == 2:
+                    self.get_logger().error("el SLAM se DESARMO (mapa a %.0f grados de la gravedad con el perro derecho): "
+                                            "perro PARADO y quieto y 'go2v2 slam-reset'. Si se repite: 'go2v2 lanzar "
+                                            "nivelar:=inicio' y manda una grabacion" % inc)
+                if self.inclinado_s in (10, 60):
+                    self.get_logger().warn("el MAPA esta inclinado %.1f grados respecto de la gravedad hace %d s. "
+                                           "Con el perro PARADO y quieto: go2v2 slam-reset" % (inc, self.inclinado_s))
+            except Exception as e:                      # diagnostico: nunca tirar el nodo por esto
+                nv["error"] = str(e)[:80]
+        self.nivel = nv
+        return nv
+
+    # ------------------------------------------------------------------ rotacion del giro
+    def revisar_giro(self):
+        """Cada 20 s: la rotacion de la IMU del L1 medida contra la del cuerpo. Si difiere de la que se usa,
+        la guarda (~/.go2_v2/imu_rot.yaml) y avisa: se usa desde el proximo lanzamiento (cambiarla con
+        Point-LIO andando lo desacomodaria)."""
+        ahora = time.monotonic()
+        if not self.medir_giro or ahora - self.t_eval_giro < 20.0:
+            return
+        self.t_eval_giro = ahora
+        exc = self.cg.excitacion()
+        self.giro_info = {"pares": self.cg.n, "movimiento": [round(float(v), 2) for v in exc]}
+        r = self.cg.estimar()
+        if r is None:
+            return
+        R, res, _ = r
+        Rc = self.calib["rot_imu"]
+        A = np.array([p[0] for p in self.cg.res])
+        B = np.array([p[1] for p in self.cg.res])
+        res_actual = float(np.sqrt(((B - A @ Rc.T) ** 2).mean()))
+        dif = CG.angulo_entre(R, Rc)
+        self.giro_info.update({"dif_grados": round(dif, 1), "residuo": round(res, 3), "residuo_en_uso": round(res_actual, 3)})
+        if dif > 4.0 and res < 0.85 * res_actual:
+            if self.R_guardada is None or CG.angulo_entre(R, self.R_guardada) > 2.0:
+                try:
+                    CG.guardar(self.ruta_rot, R, {"pares": self.cg.n, "residuo": round(res, 3)})
+                    self.R_guardada = R
+                    self.get_logger().warn("la IMU del L1 esta girada %.0f grados respecto de lo que se usa (giro: error "
+                                           "%.2f -> %.2f rad/s). Guarde la rotacion medida en %s: RELANZA la v2 para "
+                                           "usarla (go2v2 detener; go2v2 lanzar)" % (dif, res_actual, res, self.ruta_rot))
+                except OSError as e:
+                    self.get_logger().error("no pude guardar %s: %s" % (self.ruta_rot, e))
+
+    # ------------------------------------------------------------------ estado
+    def estado(self):
+        e = dict(self.est)
+        e["ms"] = round(e["ms"], 2)
+        e["demora_ms"] = round(e["demora_ms"], 1)
+        ahora = time.monotonic()
+        e["nube_hace_s"] = None if self.t_ult_nube is None else round(ahora - self.t_ult_nube, 2)
+        e["imu_hace_s"] = None if self.t_ult_imu is None else round(ahora - self.t_ult_imu, 2)
+        e["nivel"] = self.revisar_nivel()
+        e["calib_lidar"] = self.calib_lidar
+        self.revisar_giro()
+        e["giro"] = self.giro_info
+        self.pub_est.publish(String(data=json.dumps(e)))
+        if self.t_ult_nube is None:
+            self.get_logger().warn("no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)",
+                                   throttle_duration_sec=10.0)
+        elif ahora - self.t_ult_nube > 1.0:
+            self.get_logger().warn("la nube del L1 no llega hace %.1f s" % (ahora - self.t_ult_nube),
+                                   throttle_duration_sec=2.0)
+        for k in ("nubes", "imu", "imu_descartadas", "nubes_descartadas", "sin_xyz", "imu_retenidas"):
+            self.est[k] = 0
+        self.est["ms"] = 0.0
+        self.est["demora_ms"] = 0.0
+
+
+def main():
+    rclpy.init()
+    n = Sensores()
+    try:
+        rclpy.spin(n)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        n.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == "__main__":
+    main()

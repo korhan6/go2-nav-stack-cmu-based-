@@ -1,0 +1,25 @@
+# probar_giro go2_20261104_224843 Thu Nov  5 12:10:57 AM -05 2026
+=== nube_-64ms | rviz:=false calib_perro:=true t_offset:=-0.064
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.008 rad/s)
+GIRO (1102 grados): el SLAM movio el centro 142 cm (termino a 142), las patas 19 cm; el SLAM giro +21.0 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 53 cm; patas a FAST-LIO 100 % -> el SLAM giro 21.0 % de MAS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+GIRO (170 grados): el SLAM movio el centro 42 cm (termino a 42), las patas 10 cm; el SLAM giro -1.8 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 52 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.0 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+GIRO (167 grados): el SLAM movio el centro 48 cm (termino a 41), las patas 15 cm; el SLAM giro +4.6 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 24 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.0 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 0)
+=== nube_-32ms | rviz:=false calib_perro:=true t_offset:=-0.032
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.012 rad/s)
+GIRO (1102 grados): el SLAM movio el centro 141 cm (termino a 141), las patas 19 cm; el SLAM giro +22.9 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 53 cm; patas a FAST-LIO 100 % -> el SLAM giro 22.9 % de MAS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+GIRO (170 grados): el SLAM movio el centro 39 cm (termino a 39), las patas 10 cm; el SLAM giro -2.8 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 50 cm; patas a FAST-LIO 100 % -> el SLAM giro 2.8 % de MENOS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+GIRO (157 grados): el SLAM movio el centro 34 cm (termino a 33), las patas 12 cm; el SLAM giro +4.8 % contra la IMU del cuerpo (IMU L1/cuerpo +2.2 %); circulo del L1 27 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.1 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 0)
+=== nube_+32ms | rviz:=false calib_perro:=true t_offset:=0.032
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.015 rad/s)
+GIRO (1102 grados): el SLAM movio el centro 150 cm (termino a 150), las patas 18 cm; el SLAM giro +21.4 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 58 cm; patas a FAST-LIO 100 % -> el SLAM giro 21.4 % de MAS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+GIRO (171 grados): el SLAM movio el centro 47 cm (termino a 47), las patas 8 cm; el SLAM giro -6.0 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 53 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.0 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+GIRO (157 grados): el SLAM movio el centro 40 cm (termino a 40), las patas 10 cm; el SLAM giro +3.7 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 30 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.0 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 0)
+=== nube_+64ms | rviz:=false calib_perro:=true t_offset:=0.064
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.016 rad/s)
+GIRO (1102 grados): el SLAM movio el centro 138 cm (termino a 138), las patas 19 cm; el SLAM giro +21.5 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 54 cm; patas a FAST-LIO 100 % -> el SLAM giro 21.5 % de MAS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+GIRO (170 grados): el SLAM movio el centro 40 cm (termino a 40), las patas 10 cm; el SLAM giro -7.7 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 50 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.1 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+GIRO (167 grados): el SLAM movio el centro 41 cm (termino a 39), las patas 15 cm; el SLAM giro +0.5 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 32 cm; patas a FAST-LIO 100 % -> el rumbo y el circulo estan bien pero se va corriendo de a poco: deriva con poca pared a la vista (patas a FAST-LIO 100 % del giro)
+    (cortes 'no coinciden': 0)

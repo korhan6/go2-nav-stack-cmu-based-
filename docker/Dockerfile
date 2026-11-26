@@ -72,6 +72,41 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libglu1-mesa libxcursor1 libxrandr2 libxinerama1 libxi6 libvulkan1 libgtk-3-0 mesa-utils \
     && rm -rf /var/lib/apt/lists/*
 
+# 30/10: FAST-LIO2 (el SLAM nuevo: IMU REAL del cuerpo + ZUPT de las patas + mapa nivelado y con compuerta). Commit
+# fijo + el parche de go2v2 (docker/fastlio/go2_fastlio.patch, probado compilando contra ROS 2 Humble). FAST-LIO pide
+# los mensajes de Livox para compilar: van solos (docker/fastlio/livox_ros_driver2), sin el SDK (el L1 no es Livox).
+# Si esto fallara, la imagen se arma igual y 'go2v2 lanzar' usa Point-LIO (y lo avisa).
+# 05/11: FAST-LIO va DENTRO del repo (docker/fastlio/FAST_LIO_cc3c9e8.tar.gz: el commit fijo + ikd-Tree, sin doc/, 93 KB):
+# (git init: /ws es el repo de CMU y 'git apply' desde una subcarpeta ignora el parche sin avisar)
+# antes se clonaba de GitHub en cada 'go2v2 instalar' que cambiaba el parche y con mala red se cortaba (RPC failed).
+ARG FASTLIO_COMMIT=cc3c9e8b1469b33b8072764d6db2348ed6dc597f
+COPY docker/fastlio /tmp/fastlio_go2
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash \
+    && tar xzf /tmp/fastlio_go2/FAST_LIO_cc3c9e8.tar.gz -C /ws/src && cd /ws/src/FAST_LIO \
+    && git init -q . && git apply /tmp/fastlio_go2/go2_fastlio.patch \
+    && grep -q go2_medir_vel src/laserMapping.cpp \
+    && cp -r /tmp/fastlio_go2/livox_ros_driver2 /ws/src/ \
+    && cd /ws && (colcon build --symlink-install --packages-select livox_ros_driver2 fast_lio \
+                  --cmake-args -DCMAKE_BUILD_TYPE=Release > /tmp/build_fastlio.log 2>&1; true) \
+    && if [ -e /ws/install/fast_lio/lib/fast_lio/fastlio_mapping ]; then echo "FAST-LIO compilado"; \
+       else echo "!! FAST-LIO NO COMPILO (se usara Point-LIO):"; tail -n 80 /tmp/build_fastlio.log; fi
+
+# 19/11 BRAZO (go2_brazo): pymycobot para el myCobot 280 por USB, y YOLO (personas y 80 cosas) en un venv APARTE
+# (/opt/yolo: torch CPU + ultralytics; asi no pisa el numpy / opencv de ROS). El nodo le pasa las fotos por un caño.
+# Si algo de esto falla, la imagen se arma igual: sin pymycobot el brazo queda simulado y sin YOLO usa OpenCV (solo
+# personas). ~1 GB mas de imagen (torch).
+# 19/11 tarde: con red lenta (220 kB/s) torch (196 MB) se cortaba a la mitad: timeout 300 s y 20 reintentos.
+RUN pip3 install --no-cache-dir pyserial "pymycobot>=3.6" || echo "!! pymycobot no se instalo (brazo simulado)"
+RUN apt-get update && apt-get install -y --no-install-recommends python3-venv v4l-utils \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/yolo \
+    && (/opt/yolo/bin/pip install --no-cache-dir --timeout 300 --retries 20 torch torchvision \
+          --index-url https://download.pytorch.org/whl/cpu \
+        && /opt/yolo/bin/pip install --no-cache-dir --timeout 300 --retries 20 ultralytics "numpy<2" \
+        && cd /opt/yolo && /opt/yolo/bin/python -c "from ultralytics import YOLO; YOLO('yolo11n.pt')" \
+        && ls -la /opt/yolo/yolo11n.pt && echo "YOLO listo" \
+        || echo "!! YOLO no se instalo: el brazo usara OpenCV (solo personas)")
+
 COPY ros_ws/src/go2_v2 /ws/src/go2_v2
 RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && cd /ws \
     && colcon build --symlink-install --packages-select go2_v2

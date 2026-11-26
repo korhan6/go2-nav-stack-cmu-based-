@@ -1,0 +1,676 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index be3040b..51d08a5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -5,17 +5,17 @@ if(NOT CMAKE_BUILD_TYPE)
+   set(CMAKE_BUILD_TYPE Release)
+ endif()
+ 
+-ADD_COMPILE_OPTIONS(-std=c++14)
+-ADD_COMPILE_OPTIONS(-std=c++14)
+-set(CMAKE_CXX_FLAGS "-std=c++14 -O3")
++ADD_COMPILE_OPTIONS(-std=c++17)
++ADD_COMPILE_OPTIONS(-std=c++17)
++set(CMAKE_CXX_FLAGS "-std=c++17 -O3")
+ 
+ add_definitions(-DROOT_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/\")
+ 
+ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fexceptions")
+-set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_CXX_EXTENSIONS OFF)
+-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14 -pthread -std=c++0x -std=c++14 -fexceptions")
++set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17 -pthread -std=c++17 -fexceptions")
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ 
+ message("Current CPU archtecture: ${CMAKE_SYSTEM_PROCESSOR}")
+diff --git a/src/IMU_Processing.hpp b/src/IMU_Processing.hpp
+index f35378f..a849195 100644
+--- a/src/IMU_Processing.hpp
++++ b/src/IMU_Processing.hpp
+@@ -57,6 +57,8 @@ class ImuProcess
+   V3D cov_bias_gyr;
+   V3D cov_bias_acc;
+   double first_lidar_time;
++  bool gravity_align_en = true;   // go2: el mapa arranca NIVELADO (z = contra la gravedad), no con la postura inicial
++  bool go2_vel_cte = false;       // go2: hueco sin nube -> esta vez se integra a velocidad CONSTANTE (sin el acelerometro)
+ 
+  private:
+   void IMU_init(const MeasureGroup &meas, esekfom::esekf<state_ikfom, 12, input_ikfom> &kf_state, int &N);
+@@ -191,6 +193,12 @@ void ImuProcess::IMU_init(const MeasureGroup &meas, esekfom::esekf<state_ikfom,
+   }
+   state_ikfom init_state = kf_state.get_x();
+   init_state.grav = S2(- mean_acc / mean_acc.norm() * G_m_s2);
++  if (gravity_align_en)
++  {
++    // go2: rotacion minima que lleva la vertical medida (perro quieto al arrancar) al eje z del mapa
++    init_state.rot = SO3(Eigen::Quaterniond::FromTwoVectors(mean_acc.normalized(), V3D(0, 0, 1)));
++    init_state.grav = S2(V3D(0, 0, -G_m_s2));
++  }
+   
+   //state_inout.rot = Eye3d; // Exp(mean_acc.cross(V3D(0, 0, -1 / scale_gravity)));
+   init_state.bg  = mean_gyr;
+@@ -258,6 +266,12 @@ void ImuProcess::UndistortPcl(const MeasureGroup &meas, esekfom::esekf<state_ikf
+     // fout_imu << setw(10) << head->header.stamp.toSec() - first_lidar_time << " " << angvel_avr.transpose() << " " << acc_avr.transpose() << endl;
+ 
+     acc_avr     = acc_avr * G_m_s2 / mean_acc.norm(); // - state_inout.ba;
++    if (go2_vel_cte)
++    {
++      // go2: la aceleracion que deja la velocidad quieta (rot (acc - ba) + g = 0): solo cuenta el giroscopio
++      V3D g_w(imu_state.grav[0], imu_state.grav[1], imu_state.grav[2]);
++      acc_avr = imu_state.rot.toRotationMatrix().transpose() * (-g_w) + imu_state.ba;
++    }
+ 
+     if(head_stamp < last_lidar_end_time_)
+     {
+diff --git a/src/laserMapping.cpp b/src/laserMapping.cpp
+index e5d9950..cdfa99f 100644
+--- a/src/laserMapping.cpp
++++ b/src/laserMapping.cpp
+@@ -60,6 +60,12 @@
+ #include <geometry_msgs/msg/transform_stamped.hpp>
+ #include <geometry_msgs/msg/vector3.hpp>
+ #include <livox_ros_driver2/msg/custom_msg.hpp>
++#include <std_msgs/msg/bool.hpp>
++#include <std_msgs/msg/string.hpp>
++#include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
++#include <geometry_msgs/msg/twist_stamped.hpp>
++#include <geometry_msgs/msg/vector3_stamped.hpp>
++#include <deque>
+ #include "preprocess.h"
+ #include <ikd-Tree/ikd_Tree.h>
+ 
+@@ -280,6 +286,235 @@ void lasermap_fov_segment()
+     kdtree_delete_time = omp_get_wtime() - delete_begin;
+ }
+ 
++/*** go2 (Go2 + L1, go2v2): ZUPT con las patas, compuerta del mapa, pose del lidar, marcos ***/
++// El perro QUIETO (segun las patas de Unitree, nodo go2_patas -> /go2/quieto): la velocidad del filtro se lleva
++// a cero (zero-velocity update). Sin esto, despues de un empujon nada le dice al filtro que el perro paro y la pose
++// sigue corriendose por el mapa.
++// /go2/mapa_ok = false (golpe, caida, levantado) o pocos puntos que encajan -> la nube NO se agrega al mapa.
++bool   go2_zupt_en = true, go2_compuerta = true, go2_pose_lidar = true, go2_ordenar = true;
++double go2_zupt_cov = 4e-4, go2_max_edad = 0.3;
++int    go2_min_efectivos = 30;
++string go2_marco_mapa = "camera_init", go2_marco_cuerpo = "aft_mapped";
++bool   go2_quieto = false, go2_mapa_ok = true;
++double go2_t_quieto = -1e9, go2_t_mapa_ok = -1e9;
++long   go2_n_zupt = 0, go2_n_saltadas = 0, go2_n_frames = 0;
++
++double go2_ahora()
++{
++    return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++}
++
++bool go2_esta_quieto()
++{
++    return go2_zupt_en && go2_quieto && (go2_ahora() - go2_t_quieto) < go2_max_edad;
++}
++
++bool go2_mapa_permitido()
++{
++    if (!go2_compuerta) return true;
++    if (effct_feat_num < go2_min_efectivos) return false;
++    // sin noticias de go2_patas (no corre): se permite, como FAST-LIO normal
++    if ((go2_ahora() - go2_t_mapa_ok) > 1.0) return true;
++    return go2_mapa_ok;
++}
++
++// Actualizacion de Kalman con una medida de la VELOCIDAD (z, en el mundo) con ruido r_xy (horizontal) y r_z (vertical),
++// en (m/s)^2. ZUPT = z cero. 30/10 noche: tambien la velocidad de las patas caminando / girando (go2_vel_patas).
++void go2_medir_vel(esekfom::esekf<state_ikfom, 12, input_ikfom> &k, const V3D &z, double r_xy, double r_z)
++{
++    state_ikfom x = k.get_x();
++    esekfom::esekf<state_ikfom, 12, input_ikfom>::cov P = k.get_P();
++    const int iv = decltype(x.vel)::IDX;
++    const int n = state_ikfom::DOF;
++    Eigen::Matrix3d S = P.template block<3, 3>(iv, iv);
++    S(0, 0) += r_xy; S(1, 1) += r_xy; S(2, 2) += r_z;
++    Eigen::Matrix<double, n, 3> K = P.template block<n, 3>(0, iv) * S.inverse();
++    Eigen::Matrix<double, n, 1> dx = K * (z - V3D(x.vel));
++    x.boxplus(dx);
++    Eigen::Matrix<double, n, n> IKH = Eigen::Matrix<double, n, n>::Identity();
++    IKH.template block<n, 3>(0, iv) -= K;
++    P = IKH * P;
++    P = 0.5 * (P + P.transpose()).eval();
++    k.change_x(x);
++    k.change_P(P);
++}
++
++void go2_zupt(esekfom::esekf<state_ikfom, 12, input_ikfom> &k, double r)
++{
++    go2_medir_vel(k, V3D(0, 0, 0), r, r);
++}
++
++// 30/10 noche: VELOCIDAD DE LAS PATAS. Caminando o girando en el sitio, la velocidad del cuerpo segun las patas de Unitree
++// (/sportmodestate llevada a los ejes del cuerpo por go2_patas -> /go2/vel_patas) entra como medida, con ruido
++// sigma0 + k |v| (resbalones). En un pasillo, o con una sola pared a la vista, el lidar NO ve el avance a lo largo: en
++// la simulacion (pruebas/sim_giro_fastlio.py --mundo pasillo) girando en el sitio la pose se iba 0.5 m, y 3 m con el L1
++// torcido 3 grados. Durante un golpe (/go2/mapa_ok falso) no se usa: las patas no saben que lo empujaron.
++bool   go2_vel_en = true;
++double go2_vel_sigma0 = 0.05, go2_vel_k = 0.25, go2_vel_edad = 0.2;
++std::deque<std::pair<double, V3D>> go2_vels;      // (sello, velocidad en ejes del cuerpo)
++long   go2_n_vel = 0;
++
++double go2_reloj()
++{
++    return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
++}
++
++// la velocidad de las patas mas cerca de la hora t (la del fin del barrido), si hay una a menos de go2_vel_edad s
++bool go2_vel_en_hora(double t, V3D &v)
++{
++    double mejor = 1e9;
++    for (const auto &e : go2_vels)
++    {
++        const double d = fabs(e.first - t);
++        if (d < mejor) { mejor = d; v = e.second; }
++    }
++    return mejor < go2_vel_edad;
++}
++
++bool go2_sin_golpe()
++{
++    return (go2_ahora() - go2_t_mapa_ok) > 1.0 || go2_mapa_ok;
++}
++
++// 31/10 tarde: ARRIBA. La vertical de la IMU del CUERPO del Go2 (/lowstate: Unitree la usa para el equilibrio; su rolido
++// y cabeceo no derivan) entra como MEDIDA de la inclinacion, en cada barrido. Por que: con el L1 casi todo lo que se ve
++// es el piso a menos de 1 m (sesion 20261031_214749: 365 de 492 puntos por barrido a < 1 m, 46 a > 2 m) y el
++// acelerometro del L1 vibra caminando: en un giro rapido (75 grados/s a 1.5 m/s) el filtro se inclino de 2.5 a 6 grados
++// en 3 s y el mapa quedo inclinado y doblado ('el MAPA esta inclinado 7.8 grados respecto de la gravedad'). Con esto el
++// filtro no puede irse mas de lo que la IMU del cuerpo le deja. go2_sensores publica /go2/arriba (ejes de la IMU de
++// FAST-LIO, sellada con la hora de llegada, la linea de tiempo de la nube). No se usa durante un golpe ni si la
++// diferencia pasa de go2.arriba_max_grados (perro de costado, IMU rara).
++bool   go2_arriba_en = true;
++double go2_arriba_sigma = 0.02, go2_arriba_max = 0.21, go2_arriba_edad = 0.1;   // rad (1.1 grados), rad (12), s
++std::deque<std::pair<double, V3D>> go2_arribas;      // (sello, vertical del cuerpo en los ejes de la IMU de FAST-LIO)
++long   go2_n_arriba = 0, go2_n_arriba_rech = 0;
++double go2_arriba_ult = 0.0;                          // grados entre esa vertical y la del filtro (antes de corregir)
++
++// la vertical del cuerpo mas cerca de la hora t (fin del barrido), si hay una a menos de go2_arriba_edad s
++bool go2_arriba_en_hora(double t, V3D &u)
++{
++    double mejor = 1e9;
++    for (const auto &e : go2_arribas)
++    {
++        const double d = fabs(e.first - t);
++        if (d < mejor) { mejor = d; u = e.second; }
++    }
++    return mejor < go2_arriba_edad;
++}
++
++// Kalman con la medida u = el 'arriba' del mapa visto desde la IMU. Modelo: h(x) = R^T (-g/|g|); con R <- R Exp(d)
++// (IKFoM), h = h0 + [h0]x d. r = ruido (rad^2). Devuelve false (y no toca nada) si la diferencia pasa de go2_arriba_max.
++bool go2_medir_arriba(esekfom::esekf<state_ikfom, 12, input_ikfom> &k, const V3D &u_medido, double r, double &grados)
++{
++    state_ikfom x = k.get_x();
++    const V3D g(x.grav[0], x.grav[1], x.grav[2]);
++    if (g.norm() < 1e-6 || u_medido.norm() < 1e-6) return false;
++    const V3D u = u_medido.normalized();
++    const V3D h = x.rot.toRotationMatrix().transpose() * (-g / g.norm());
++    const double ang = acos(std::max(-1.0, std::min(1.0, h.dot(u))));
++    grados = ang * 57.29578;
++    if (ang > go2_arriba_max) return false;
++    esekfom::esekf<state_ikfom, 12, input_ikfom>::cov P = k.get_P();
++    const int ir = decltype(x.rot)::IDX;
++    const int n = state_ikfom::DOF;
++    M3D H;
++    H << 0.0, -h(2), h(1),
++         h(2), 0.0, -h(0),
++         -h(1), h(0), 0.0;
++    const Eigen::Matrix<double, n, 3> PHt = P.template block<n, 3>(0, ir) * H.transpose();
++    M3D S = H * P.template block<3, 3>(ir, ir) * H.transpose();
++    S += r * M3D::Identity();
++    const Eigen::Matrix<double, n, 3> K = PHt * S.inverse();
++    const Eigen::Matrix<double, n, 1> dx = K * (u - h);
++    x.boxplus(dx);
++    Eigen::Matrix<double, n, n> IKH = Eigen::Matrix<double, n, n>::Identity();
++    IKH.template block<n, 3>(0, ir) -= K * H;
++    P = IKH * P;
++    P = 0.5 * (P + P.transpose()).eval();
++    k.change_x(x);
++    k.change_P(P);
++    return true;
++}
++
++// 31/10: HUECO SIN NUBE. Si el L1 deja de llegar un rato (se trabo, la red, la CPU a full), cuando vuelve la nube
++// FAST-LIO integra la IMU SOLA todo el hueco de una vez: con 1-2 grados de error en la vertical son 0.2-0.4 m/s2 de
++// mas en el acelerometro, METROS en 3 s (en el perro: 'la nube del L1 no llega hace 1.3 s' y enseguida 'el SLAM salto
++// 2.35 m en 3.4 s' con el perro quieto). Ahora, en un hueco de mas de go2.hueco_s, la pose sigue a velocidad CONSTANTE:
++// cero si esta quieto, la de las patas si camina (la ultima del filtro si no hay patas); el giro sigue con el
++// giroscopio. El barrido que llega despues del hueco encaja desde ahi y no salta.
++bool   go2_hueco_en = true;
++double go2_hueco_s = 0.3, go2_fin_previo = -1.0, go2_hueco_max = 0.0;
++long   go2_n_huecos = 0;
++
++// promedio de la velocidad de las patas (ejes del cuerpo) entre t0 y t1, o la mas cercana a t1 si esta a menos de 1 s
++bool go2_vel_entre(double t0, double t1, V3D &v)
++{
++    V3D s(0, 0, 0);
++    int n = 0;
++    for (const auto &e : go2_vels)
++        if (e.first >= t0 && e.first <= t1) { s += e.second; n++; }
++    if (n > 0) { v = s / n; return true; }
++    double mejor = 1e9;
++    for (const auto &e : go2_vels)
++    {
++        const double d = fabs(e.first - t1);
++        if (d < mejor) { mejor = d; v = e.second; }
++    }
++    return mejor < 1.0;
++}
++
++// 30/10 noche: LOCALIZACION EN UN MAPA GUARDADO ('go2v2 lanzar mapa:=ultimo'). El mapa previo (PCD de go2_mapa) entra al
++// ikd-tree al arrancar y, con go2.congelar_mapa, no se le agrega NADA: el mapa no se ensucia nunca (como la app de
++// Unitree: se mapea una vez, despues solo se ubica). La pose inicial la pone go2_ubicar (busca al perro contra las
++// paredes del mapa) o RViz ('2D Pose Estimate', pasando por go2_ubicar) en /go2/pose_inicial: la del LIDAR, como
++// /state_estimation. Mientras no la tiene (go2.esperar_pose) FAST-LIO no publica pose: nada camina sin saber donde esta.
++string go2_mapa_previo = "";
++bool   go2_congelar = false, go2_esperar_pose = false, go2_ubicado = true;
++int    go2_n_previo = 0;
++long   go2_n_reubicado = 0, go2_n_espera = 0;
++std::mutex go2_mtx_pose;
++bool   go2_pose_pend = false;
++V3D    go2_pose_pos(0, 0, 0);
++double go2_pose_yaw = 0.0;
++
++// pone la pose pedida: rumbo y posicion nuevos, la inclinacion queda la del filtro (la gravedad), velocidad cero y
++// la incertidumbre de posicion/rumbo/velocidad otra vez abierta. dpos, dyaw: cuanto se movio la pose del lidar.
++bool go2_aplicar_pose(esekfom::esekf<state_ikfom, 12, input_ikfom> &k, V3D &dpos, double &dyaw)
++{
++    V3D p;
++    double yaw;
++    {
++        std::lock_guard<std::mutex> l(go2_mtx_pose);
++        if (!go2_pose_pend) return false;
++        go2_pose_pend = false;
++        p = go2_pose_pos;
++        yaw = go2_pose_yaw;
++    }
++    state_ikfom x = k.get_x();
++    const M3D R = x.rot.toRotationMatrix();
++    const double dy = yaw - atan2(R(1, 0), R(0, 0));
++    const M3D Rn = Eigen::AngleAxisd(dy, V3D::UnitZ()).toRotationMatrix() * R;
++    const V3D antes = x.pos + R * x.offset_T_L_I;
++    x.rot = SO3(Eigen::Quaterniond(Rn));
++    x.pos = p - Rn * x.offset_T_L_I;
++    x.vel.setZero();
++    esekfom::esekf<state_ikfom, 12, input_ikfom>::cov P = k.get_P();
++    const int n = state_ikfom::DOF;
++    const int bloques[3] = {decltype(x.pos)::IDX, decltype(x.rot)::IDX, decltype(x.vel)::IDX};
++    const double var[3] = {0.01, 0.001, 0.01};          // (10 cm)^2, (1.8 grados)^2, (10 cm/s)^2
++    for (int b = 0; b < 3; b++)
++    {
++        P.block(bloques[b], 0, 3, n).setZero();
++        P.block(0, bloques[b], n, 3).setZero();
++        P.block(bloques[b], bloques[b], 3, 3) = var[b] * M3D::Identity();
++    }
++    k.change_x(x);
++    k.change_P(P);
++    dpos = p - antes;
++    dyaw = atan2(sin(dy), cos(dy));
++    return true;
++}
++
+ void standard_pcl_cbk(const sensor_msgs::msg::PointCloud2::UniquePtr msg) 
+ {
+     mtx_buffer.lock();
+@@ -298,6 +533,8 @@ void standard_pcl_cbk(const sensor_msgs::msg::PointCloud2::UniquePtr msg)
+ 
+     PointCloudXYZI::Ptr  ptr(new PointCloudXYZI());
+     p_pre->process(msg, ptr);
++    // go2: el L1 no manda los puntos ordenados por tiempo; FAST-LIO toma el ULTIMO punto como el fin del barrido
++    if (go2_ordenar) sort(ptr->points.begin(), ptr->points.end(), time_list);
+     lidar_buffer.push_back(ptr);
+     time_buffer.push_back(cur_time);
+     last_timestamp_lidar = cur_time;
+@@ -615,9 +852,11 @@ void save_to_pcd()
+ template<typename T>
+ void set_posestamp(T & out)
+ {
+-    out.pose.position.x = state_point.pos(0);
+-    out.pose.position.y = state_point.pos(1);
+-    out.pose.position.z = state_point.pos(2);
++    // go2: la pose que publica es la del LIDAR (como Point-LIO de CMU: /state_estimation = el L1), no la de la IMU
++    const V3D p = go2_pose_lidar ? V3D(state_point.pos + state_point.rot * state_point.offset_T_L_I) : V3D(state_point.pos);
++    out.pose.position.x = p(0);
++    out.pose.position.y = p(1);
++    out.pose.position.z = p(2);
+     out.pose.orientation.x = geoQuat.x;
+     out.pose.orientation.y = geoQuat.y;
+     out.pose.orientation.z = geoQuat.z;
+@@ -627,8 +866,8 @@ void set_posestamp(T & out)
+ 
+ void publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr pubOdomAftMapped, std::unique_ptr<tf2_ros::TransformBroadcaster> & tf_br)
+ {
+-    odomAftMapped.header.frame_id = "camera_init";
+-    odomAftMapped.child_frame_id = "body";
++    odomAftMapped.header.frame_id = go2_marco_mapa;
++    odomAftMapped.child_frame_id = go2_marco_cuerpo;
+     odomAftMapped.header.stamp = get_ros_time(lidar_end_time);
+     set_posestamp(odomAftMapped.pose);
+     pubOdomAftMapped->publish(odomAftMapped);
+@@ -645,8 +884,8 @@ void publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPt
+     }
+ 
+     geometry_msgs::msg::TransformStamped trans;
+-    trans.header.frame_id = "camera_init";
+-    trans.child_frame_id = "body";
++    trans.header.frame_id = go2_marco_mapa;
++    trans.child_frame_id = go2_marco_cuerpo;
+     trans.header.stamp = get_ros_time(lidar_end_time);
+     trans.transform.translation.x = odomAftMapped.pose.pose.position.x;
+     trans.transform.translation.y = odomAftMapped.pose.pose.position.y;
+@@ -870,6 +1109,65 @@ public:
+         this->get_parameter_or<vector<double>>("mapping.extrinsic_T", extrinT, vector<double>());
+         this->get_parameter_or<vector<double>>("mapping.extrinsic_R", extrinR, vector<double>());
+ 
++        // go2
++        this->declare_parameter<bool>("mapping.gravity_align", true);
++        this->declare_parameter<bool>("go2.zupt", true);
++        this->declare_parameter<double>("go2.zupt_cov", 4e-4);
++        this->declare_parameter<double>("go2.max_edad", 0.3);
++        this->declare_parameter<bool>("go2.compuerta_mapa", true);
++        this->declare_parameter<int>("go2.min_efectivos", 30);
++        this->declare_parameter<bool>("go2.pose_lidar", true);
++        this->declare_parameter<bool>("go2.ordenar_por_tiempo", true);
++        this->declare_parameter<string>("go2.marco_mapa", "camera_init");
++        this->declare_parameter<string>("go2.marco_cuerpo", "aft_mapped");
++        this->get_parameter_or<bool>("mapping.gravity_align", p_imu->gravity_align_en, true);
++        this->get_parameter_or<bool>("go2.zupt", go2_zupt_en, true);
++        this->get_parameter_or<double>("go2.zupt_cov", go2_zupt_cov, 4e-4);
++        this->get_parameter_or<double>("go2.max_edad", go2_max_edad, 0.3);
++        this->get_parameter_or<bool>("go2.compuerta_mapa", go2_compuerta, true);
++        this->get_parameter_or<int>("go2.min_efectivos", go2_min_efectivos, 30);
++        this->get_parameter_or<bool>("go2.pose_lidar", go2_pose_lidar, true);
++        this->get_parameter_or<bool>("go2.ordenar_por_tiempo", go2_ordenar, true);
++        this->get_parameter_or<string>("go2.marco_mapa", go2_marco_mapa, "camera_init");
++        this->get_parameter_or<string>("go2.marco_cuerpo", go2_marco_cuerpo, "aft_mapped");
++        this->declare_parameter<bool>("go2.vel_patas", true);
++        this->declare_parameter<double>("go2.vel_sigma0", 0.05);
++        this->declare_parameter<double>("go2.vel_k", 0.25);
++        this->declare_parameter<double>("go2.vel_edad", 0.2);
++        this->declare_parameter<string>("go2.mapa_previo", "");
++        this->declare_parameter<bool>("go2.congelar_mapa", true);
++        this->declare_parameter<bool>("go2.esperar_pose", true);
++        this->get_parameter_or<bool>("go2.vel_patas", go2_vel_en, true);
++        this->get_parameter_or<double>("go2.vel_sigma0", go2_vel_sigma0, 0.05);
++        this->get_parameter_or<double>("go2.vel_k", go2_vel_k, 0.25);
++        this->get_parameter_or<double>("go2.vel_edad", go2_vel_edad, 0.2);
++        this->declare_parameter<bool>("go2.hueco", true);
++        this->declare_parameter<double>("go2.hueco_s", 0.3);
++        this->get_parameter_or<bool>("go2.hueco", go2_hueco_en, true);
++        this->get_parameter_or<double>("go2.hueco_s", go2_hueco_s, 0.3);
++        this->declare_parameter<bool>("go2.arriba", true);
++        this->declare_parameter<double>("go2.arriba_sigma_grados", 0.6);
++        this->declare_parameter<double>("go2.arriba_max_grados", 12.0);
++        this->declare_parameter<double>("go2.arriba_edad", 0.1);
++        double go2_arriba_sigma_g = 0.6, go2_arriba_max_g = 12.0;
++        this->get_parameter_or<bool>("go2.arriba", go2_arriba_en, true);
++        this->get_parameter_or<double>("go2.arriba_sigma_grados", go2_arriba_sigma_g, 0.6);
++        this->get_parameter_or<double>("go2.arriba_max_grados", go2_arriba_max_g, 12.0);
++        this->get_parameter_or<double>("go2.arriba_edad", go2_arriba_edad, 0.1);
++        go2_arriba_sigma = std::max(go2_arriba_sigma_g, 0.05) / 57.29578;
++        go2_arriba_max = go2_arriba_max_g / 57.29578;
++        this->get_parameter_or<string>("go2.mapa_previo", go2_mapa_previo, "");
++        this->get_parameter_or<bool>("go2.congelar_mapa", go2_congelar, true);
++        this->get_parameter_or<bool>("go2.esperar_pose", go2_esperar_pose, true);
++        if (go2_mapa_previo.empty()) { go2_congelar = false; go2_esperar_pose = false; }
++        RCLCPP_INFO(this->get_logger(), "go2: velocidad de las patas %s (sigma %.2f + %.2f |v|)",
++                    go2_vel_en ? "SI" : "no", go2_vel_sigma0, go2_vel_k);
++        RCLCPP_INFO(this->get_logger(), "go2: vertical de la IMU del cuerpo (/go2/arriba) %s (sigma %.1f grados, hasta %.0f grados)",
++                    go2_arriba_en ? "SI" : "no", go2_arriba_sigma_g, go2_arriba_max_g);
++        RCLCPP_INFO(this->get_logger(), "go2: ZUPT %s (cov %.1e), compuerta del mapa %s (min %d puntos), nivelado %s",
++                    go2_zupt_en ? "SI" : "no", go2_zupt_cov, go2_compuerta ? "SI" : "no", go2_min_efectivos,
++                    p_imu->gravity_align_en ? "SI" : "no");
++
+         RCLCPP_INFO(this->get_logger(), "p_pre->lidar_type %d", p_pre->lidar_type);
+ 
+         path.header.stamp = this->get_clock()->now();
+@@ -917,6 +1215,41 @@ public:
+         else
+             cout << "~~~~"<<ROOT_DIR<<" doesn't exist" << endl;
+ 
++        // go2: el mapa guardado entra al ikd-tree (localizacion)
++        if (!go2_mapa_previo.empty())
++        {
++            pcl::PointCloud<pcl::PointXYZ> crudo;
++            if (pcl::io::loadPCDFile<pcl::PointXYZ>(go2_mapa_previo, crudo) == 0 && crudo.size() > 100)
++            {
++                PointCloudXYZI::Ptr m(new PointCloudXYZI()), md(new PointCloudXYZI());
++                m->reserve(crudo.size());
++                for (const auto &q : crudo.points)
++                {
++                    if (!std::isfinite(q.x) || !std::isfinite(q.y) || !std::isfinite(q.z)) continue;
++                    PointType p;
++                    p.x = q.x; p.y = q.y; p.z = q.z; p.intensity = 0; p.curvature = 0;
++                    m->push_back(p);
++                }
++                downSizeFilterMap.setInputCloud(m);
++                downSizeFilterMap.filter(*md);
++                ikdtree.set_downsample_param(filter_size_map_min);
++                ikdtree.Build(md->points);
++                go2_n_previo = md->size();
++                RCLCPP_WARN(this->get_logger(), "go2: MAPA GUARDADO %s (%d puntos): %s. %s", go2_mapa_previo.c_str(),
++                            go2_n_previo, go2_congelar ? "CONGELADO (no se le agrega nada)" : "se le agrega lo nuevo",
++                            go2_esperar_pose ? "Espero la pose inicial (go2_ubicar o RViz)" : "Arranco en el origen");
++            }
++            else
++            {
++                RCLCPP_ERROR(this->get_logger(), "go2: no pude leer el mapa %s: sigo SIN mapa (mapeando desde cero)",
++                             go2_mapa_previo.c_str());
++                go2_mapa_previo = "";
++                go2_congelar = false;
++                go2_esperar_pose = false;
++            }
++        }
++        go2_ubicado = !go2_esperar_pose;
++
+         /*** ROS subscribe initialization ***/
+         if (p_pre->lidar_type == AVIA)
+         {
+@@ -926,7 +1259,38 @@ public:
+         {
+             sub_pcl_pc_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::SensorDataQoS(), standard_pcl_cbk);
+         }
+-        sub_imu_ = this->create_subscription<sensor_msgs::msg::Imu>(imu_topic, 10, imu_cbk);
++        // go2: IMU a 500 Hz (la del cuerpo): cola mas larga que 10 para no perder muestras si el nodo se atrasa
++        sub_imu_ = this->create_subscription<sensor_msgs::msg::Imu>(imu_topic, 200, imu_cbk);
++        sub_quieto_ = this->create_subscription<std_msgs::msg::Bool>("/go2/quieto", 10,
++            [](const std_msgs::msg::Bool::SharedPtr m) { go2_quieto = m->data; go2_t_quieto = go2_ahora(); });
++        sub_mapa_ok_ = this->create_subscription<std_msgs::msg::Bool>("/go2/mapa_ok", 10,
++            [](const std_msgs::msg::Bool::SharedPtr m) { go2_mapa_ok = m->data; go2_t_mapa_ok = go2_ahora(); });
++        pub_go2_estado_ = this->create_publisher<std_msgs::msg::String>("/go2/fastlio_estado", 5);
++        pub_reubicado_ = this->create_publisher<std_msgs::msg::String>("/go2/reubicado", 5);
++        sub_vel_ = this->create_subscription<geometry_msgs::msg::TwistStamped>("/go2/vel_patas", 50,
++            [](const geometry_msgs::msg::TwistStamped::SharedPtr m) {
++                double t = get_time_sec(m->header.stamp);
++                if (t <= 0.0) t = go2_reloj();
++                go2_vels.emplace_back(t, V3D(m->twist.linear.x, m->twist.linear.y, m->twist.linear.z));
++                while (go2_vels.size() > 500) go2_vels.pop_front();     // ~10 s a 50 Hz (para los huecos)
++            });
++        sub_arriba_ = this->create_subscription<geometry_msgs::msg::Vector3Stamped>("/go2/arriba", 50,
++            [](const geometry_msgs::msg::Vector3Stamped::SharedPtr m) {
++                double t = get_time_sec(m->header.stamp);
++                if (t <= 0.0) t = go2_reloj();
++                go2_arribas.emplace_back(t, V3D(m->vector.x, m->vector.y, m->vector.z));
++                while (go2_arribas.size() > 200) go2_arribas.pop_front();     // ~2 s a 100 Hz
++            });
++        sub_pose_ini_ = this->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>("/go2/pose_inicial", 5,
++            [this](const geometry_msgs::msg::PoseWithCovarianceStamped::SharedPtr m) {
++                const auto &q = m->pose.pose.orientation;
++                std::lock_guard<std::mutex> l(go2_mtx_pose);
++                go2_pose_pos = V3D(m->pose.pose.position.x, m->pose.pose.position.y, m->pose.pose.position.z);
++                go2_pose_yaw = atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z));
++                go2_pose_pend = true;
++                RCLCPP_INFO(this->get_logger(), "go2: pose pedida (%.2f, %.2f, %.2f) rumbo %.1f grados",
++                            go2_pose_pos(0), go2_pose_pos(1), go2_pose_pos(2), go2_pose_yaw * 57.29578);
++            });
+         pubLaserCloudFull_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered", 20);
+         pubLaserCloudFull_body_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered_body", 20);
+         pubLaserCloudEffect_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_effected", 20);
+@@ -976,7 +1340,38 @@ private:
+             svd_time   = 0;
+             t0 = omp_get_wtime();
+ 
++            // go2: HUECO sin nube (ver go2_hueco_en): a velocidad constante, sin el acelerometro
++            const double go2_hueco = go2_fin_previo > 0.0 ? Measures.lidar_beg_time - go2_fin_previo : 0.0;
++            if (go2_hueco_en && flg_EKF_inited && go2_hueco > go2_hueco_s)
++            {
++                state_ikfom xs = kf.get_x();
++                V3D v(0, 0, 0), vb;
++                const char *con = "velocidad cero (quieto)";
++                if (!go2_esta_quieto())
++                {
++                    if (go2_vel_en && go2_vel_entre(go2_fin_previo, Measures.lidar_beg_time, vb))
++                    {
++                        v = xs.rot * vb;
++                        con = "la velocidad de las patas";
++                    }
++                    else
++                    {
++                        v = V3D(xs.vel);
++                        if (v.norm() > 0.6) v *= 0.6 / v.norm();
++                        con = "la ultima velocidad";
++                    }
++                }
++                xs.vel = v;
++                kf.change_x(xs);
++                p_imu->go2_vel_cte = true;
++                go2_n_huecos++;
++                go2_hueco_max = std::max(go2_hueco_max, go2_hueco);
++                RCLCPP_WARN(this->get_logger(), "go2: %.1f s sin nube del L1: la pose sigue con %s (%.2f m/s), no con "
++                            "el acelerometro", go2_hueco, con, v.norm());
++            }
+             p_imu->Process(Measures, kf, feats_undistort);
++            p_imu->go2_vel_cte = false;
++            go2_fin_previo = Measures.lidar_end_time;
+             state_point = kf.get_x();
+             pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
+ 
+@@ -986,6 +1381,45 @@ private:
+                 return;
+             }
+ 
++            // go2: localizacion en el mapa guardado. La pose pedida se pone aca (la IMU ya esta inicializada)
++            {
++                V3D dp;
++                double dyaw;
++                if (go2_aplicar_pose(kf, dp, dyaw))
++                {
++                    state_point = kf.get_x();
++                    pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
++                    const bool primera = !go2_ubicado;
++                    go2_ubicado = true;
++                    go2_n_reubicado++;
++                    std_msgs::msg::String e;
++                    char buf[256];
++                    snprintf(buf, sizeof(buf), "{\"dx\": %.3f, \"dy\": %.3f, \"dz\": %.3f, \"dyaw_grados\": %.2f, "
++                             "\"primera\": %s, \"n\": %ld}", dp(0), dp(1), dp(2), dyaw * 57.29578,
++                             primera ? "true" : "false", go2_n_reubicado);
++                    e.data = buf;
++                    pub_reubicado_->publish(e);
++                    RCLCPP_WARN(this->get_logger(), "go2: pose puesta en el mapa: (%.2f, %.2f, %.2f) rumbo %.1f grados "
++                                "(se movio %.2f m y %.1f grados)", pos_lid(0), pos_lid(1), pos_lid(2),
++                                SO3ToEuler(state_point.rot)(2), dp.norm(), dyaw * 57.29578);
++                }
++                if (!go2_ubicado)
++                {
++                    // esperando la pose: quieto, la velocidad en cero (no se va corriendo mientras espera)
++                    if (go2_esta_quieto()) go2_zupt(kf, go2_zupt_cov);
++                    if ((go2_n_espera++) % 10 == 0)
++                    {
++                        std_msgs::msg::String e;
++                        char buf[200];
++                        snprintf(buf, sizeof(buf), "{\"esperando_pose\": true, \"ubicado\": false, \"previo\": %d, "
++                                 "\"puntos\": %d}", go2_n_previo, (int)feats_undistort->size());
++                        e.data = buf;
++                        pub_go2_estado_->publish(e);
++                    }
++                    return;
++                }
++            }
++
+             flg_EKF_inited = (Measures.lidar_beg_time - first_lidar_time) < INIT_TIME ? \
+                             false : true;
+             /*** Segment the map in lidar FOV ***/
+@@ -1050,6 +1484,31 @@ private:
+             double t_update_start = omp_get_wtime();
+             double solve_H_time = 0;
+             kf.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time);
++            // go2: perro quieto segun las patas -> velocidad cero (despues de un empujon no sigue corriendose)
++            const bool quieto_ahora = go2_esta_quieto();
++            if (quieto_ahora) { go2_zupt(kf, go2_zupt_cov); go2_n_zupt++; }
++            else if (go2_vel_en && go2_sin_golpe())
++            {
++                // caminando o girando: la velocidad de las patas (ejes del cuerpo) llevada al mundo con el rumbo de ahora
++                V3D vb;
++                if (go2_vel_en_hora(lidar_end_time, vb))
++                {
++                    const state_ikfom xs = kf.get_x();
++                    const double s = go2_vel_sigma0 + go2_vel_k * vb.norm();
++                    go2_medir_vel(kf, V3D(xs.rot * vb), s * s, 4.0 * s * s);
++                    go2_n_vel++;
++                }
++            }
++            // go2: la vertical de la IMU del cuerpo como medida de la inclinacion (ver go2_arriba_en)
++            if (go2_arriba_en && go2_sin_golpe())
++            {
++                V3D ub;
++                if (go2_arriba_en_hora(lidar_end_time, ub))
++                {
++                    if (go2_medir_arriba(kf, ub, go2_arriba_sigma * go2_arriba_sigma, go2_arriba_ult)) go2_n_arriba++;
++                    else go2_n_arriba_rech++;
++                }
++            }
+             state_point = kf.get_x();
+             euler_cur = SO3ToEuler(state_point.rot);
+             pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
+@@ -1065,8 +1524,30 @@ private:
+ 
+             /*** add the feature points to map kdtree ***/
+             t3 = omp_get_wtime();
+-            map_incremental();
++            // go2: solo nubes sanas al mapa (no durante un golpe/caida, ni si casi nada encajo)
++            if (go2_congelar) { /* mapa guardado congelado: no se toca */ }
++            else if (go2_mapa_permitido()) map_incremental();
++            else go2_n_saltadas++;
+             t5 = omp_get_wtime();
++            go2_n_frames++;
++            if (go2_n_frames % 5 == 0)
++            {
++                std_msgs::msg::String e;
++                char buf[900];
++                snprintf(buf, sizeof(buf),
++                         "{\"efectivos\": %d, \"puntos\": %d, \"vel\": %.3f, \"quieto\": %s, \"zupt\": %ld, "
++                         "\"huecos\": %ld, \"hueco_max_s\": %.1f, "
++                         "\"vel_patas\": %ld, \"saltadas\": %ld, \"frames\": %ld, \"bg\": [%.4f, %.4f, %.4f], "
++                         "\"arriba\": %ld, \"arriba_rech\": %ld, \"arriba_dif\": %.2f, "
++                         "\"ms\": %.1f, \"ubicado\": %s, \"previo\": %d, \"congelado\": %s, \"reubicado\": %ld, "
++                         "\"esperando_pose\": false}",
++                         effct_feat_num, feats_down_size, state_point.vel.norm(), quieto_ahora ? "true" : "false",
++                         go2_n_zupt, go2_n_huecos, go2_hueco_max, go2_n_vel, go2_n_saltadas, go2_n_frames, state_point.bg(0), state_point.bg(1),
++                         state_point.bg(2), go2_n_arriba, go2_n_arriba_rech, go2_arriba_ult, (t5 - t0) * 1000.0, go2_ubicado ? "true" : "false", go2_n_previo,
++                         go2_congelar ? "true" : "false", go2_n_reubicado);
++                e.data = buf;
++                pub_go2_estado_->publish(e);
++            }
+             
+             /******* Publish points *******/
+             if (path_en)                         publish_path(pubPath_);
+@@ -1138,6 +1619,13 @@ private:
+     rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr sub_imu_;
+     rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr sub_pcl_pc_;
+     rclcpp::Subscription<livox_ros_driver2::msg::CustomMsg>::SharedPtr sub_pcl_livox_;
++    rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr sub_quieto_;
++    rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr sub_mapa_ok_;
++    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr pub_go2_estado_;
++    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr pub_reubicado_;
++    rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr sub_vel_;
++    rclcpp::Subscription<geometry_msgs::msg::Vector3Stamped>::SharedPtr sub_arriba_;
++    rclcpp::Subscription<geometry_msgs::msg::PoseWithCovarianceStamped>::SharedPtr sub_pose_ini_;
+ 
+     std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
+     rclcpp::TimerBase::SharedPtr timer_;

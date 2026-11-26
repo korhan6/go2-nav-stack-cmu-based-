@@ -1,0 +1,1008 @@
+21:59:52.20 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261125_215952.log (trabado = 6 s sin avanzar 10 cm con meta)
+21:59:52.21 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+21:59:52.24 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+21:59:52.25 ROS-INFO  [go2_terreno] go2_terreno listo: escalones de hasta 22 cm se pisan, mas es borde; escalera = 2+ escalones de 12+ cm (las bajadas las baja go2_escaleras en reversa)
+21:59:52.26 ROS-INFO  [go2_fantasmas] go2_fantasmas ACTIVO: /registered_scan -> /registered_scan_limpia (min 2 puntos en 0.5 s, radio 4.0 m)
+21:59:52.27 ROS-INFO  [go2_escaleras] go2_escaleras ACTIVO: sube de frente, baja en REVERSA (v 0.20 m/s, giro a 0.60 m del borde)
+21:59:52.30 ESC-ESTADO {"estado": "libre", "motivo": ""}
+21:59:52.36 ROS-WARN  [go2_guardian] fantasmas pegados al perro (/root/.go2_v2/fantasmas_cuerpo.json): 16 celdas de 3 cm NO frenan: de 12 a 38 cm delante de la nariz, de -14 a +14 cm de costado (+ = izquierda)
+21:59:52.41 ROS-INFO  [go2_guardian] freno de cercania con el cuerpo de 70 x 33 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12...
+21:59:52.41 ROS-INFO  [go2_guardian] go2_guardian listo: /cmd_vel -> perro (Move a 50 Hz, StopMove si la orden se vence 0.25 s). PS4: CRUZ acostar, TRIANGULO levantar, CIRCULO pausa, SHARE+CUADRADO bloquear, SHARE+CIRCULO recuperar (CUADRADO = ir a la escalera y PS = ir a la base: go2_aruco)
+21:59:52.42 ROS-WARN  [go2_guardian] PARO: todavia no llega la nube del lidar (Point-LIO iria a ciegas)
+21:59:52.44 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 398, "explorando": false}
+21:59:52.68 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+21:59:52.86 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+21:59:52.90 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+21:59:53.01 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+21:59:53.01 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+21:59:53.19 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+21:59:53.40 GUARDIAN  {"parado_por": "no se DONDE esta en el mapa guardado (go2_ubicar: esperando: juntando el lidar). Marcalo en RViz con '2D Pose Estimate' o 'go2v2 ubicar'"}
+21:59:54.51 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.5 grados contra la IMU del cuerpo (sesgo 0.05 -0.06 -0.00 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+21:59:54.53 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.54 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.55 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.56 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.57 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.58 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.59 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.60 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.61 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.62 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.63 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.64 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.65 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.66 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.67 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.68 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.69 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.70 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.71 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.72 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.73 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.74 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.75 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:59:54.87 ROS-WARN  [go2_ubicar] UBICADO (la ultima pose guardada, coincide 91%): (2.29, 0.09) mirando -155 grados
+21:59:54.89 ROS-WARN  [laserMapping] go2: pose puesta en el mapa: (2.29, 0.09, 0.01) rumbo -155.2 grados (se movio 2.30 m y -155.2 grados)
+21:59:54.90 ROS-WARN  [go2_guardian] REUBICADO en el mapa guardado (se movio 2.29 m y -155.2 grados)
+21:59:55.10 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+21:59:55.17 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+21:59:55.40 GUARDIAN  {"parado_por": null}
+22:00:03.77 META      nueva meta x=1.83 y=-2.84 (a 2.93 m)
+22:00:03.78 META      nueva meta x=1.83 y=-2.84 (a 2.93 m)
+22:00:03.96 WAYPOINT  x=1.95 y=-0.79
+22:00:03.97 METAS     {"planificador": "propio", "modo": "propio", "meta": [1.8320200443267822, -2.8372764587402344, 0.1021861806511879], "distancia": 3.1, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false, "ruta_m": 3.29}
+22:00:04.07 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": 30.0, "puede_girar": true, "dist_meta": 1.13, "modo": "omni", "giro_rumbo": 27.787, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.4}
+22:00:04.20 ESTADO    pos (2.26, 0.06) rumbo -155° | meta a 2.93 m | cmd_vel vx 0.21 vy 0.12 wz 0.61 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: ok holgura 0.3
+22:00:04.40 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -127)"}
+22:00:04.66 PLANLOCAL {"holgura": 0.226, "motivo": "ok", "largo": 1.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.034, "modo": "omni", "giro_rumbo": 20.328, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.3}
+22:00:04.90 GUARDIAN  {"omni": "usando (rumbo -122)"}
+22:00:05.40 GUARDIAN  {"omni": "usando (rumbo -116)"}
+22:00:05.56 WAYPOINT  x=1.95 y=-1.19
+22:00:05.90 GUARDIAN  {"omni": "usando (rumbo -112)"}
+22:00:06.17 PLANLOCAL {"holgura": 0.087, "motivo": "ok", "largo": 0.68, "giro": -45.0, "puede_girar": true, "dist_meta": 0.944, "modo": "omni", "giro_rumbo": 7.62, "v_tope": 0.4, "v_motivo": "curva", "ms": 39.9}
+22:00:06.20 ESTADO    pos (2.10, -0.60) rumbo -115° | meta a 2.26 m | cmd_vel vx 2.50 vy -0.29 wz -0.17 | guardian: orden [2.516, -0.136, -0.081] parado_por=None freno=None | planlocal: ok holgura 0.087
+22:00:06.37 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 0.36, "giro": -15.0, "puede_girar": true, "dist_meta": 0.871, "modo": "omni", "giro_rumbo": 6.908, "v_tope": 0.268, "v_motivo": "algo_adelante", "ms": 36.3}
+22:00:06.40 GUARDIAN  {"omni": "usando (rumbo -106)"}
+22:00:06.50 PLANLOCAL {"holgura": 0.061, "motivo": "ok", "largo": 0.4, "giro": -15.0, "puede_girar": true, "dist_meta": 0.852, "modo": "sin_camino_omni", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 65.8}
+22:00:06.57 PLANLOCAL {"holgura": 0.062, "motivo": "ok", "largo": 0.36, "giro": -15.0, "puede_girar": true, "dist_meta": 0.832, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 34.8}
+22:00:06.79 PLANLOCAL {"holgura": 0.05, "motivo": "ok", "largo": 0.36, "giro": -15.0, "puede_girar": true, "dist_meta": 0.784, "modo": "angosto", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 60.5}
+22:00:06.90 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:00:06.96 WAYPOINT  x=1.95 y=-1.60
+22:00:07.00 PLANLOCAL {"holgura": 0.131, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.727, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 68.3}
+22:00:07.00 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:00:07.17 PLANLOCAL {"holgura": 0.073, "motivo": "ok", "largo": 1.44, "giro": 135.0, "puede_girar": true, "dist_meta": 1.077, "modo": "espera", "v_tope": 0.4, "v_motivo": "curva", "ms": 39.0}
+22:00:07.30 ROS-WARN  [go2_guardian] FRENO: algo a menos de 11 cm a la izquierda del perro (el planificador queria ir para alla)
+22:00:07.40 GUARDIAN  {"freno": "a la izquierda"}
+22:00:07.50 PLANLOCAL {"holgura": 0.109, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.025, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 73.2}
+22:00:07.50 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:00:07.61 ROS-WARN  [go2_guardian] FRENO: algo a menos de 16 cm adelante del perro (el planificador queria ir para alla)
+22:00:07.70 ROS-WARN  [go2_guardian] FRENO: algo a menos de 7 cm en diagonal del perro (el planificador queria ir para alla)
+22:00:07.83 ROS-WARN  [go2_guardian] FRENO: algo a menos de 9 cm en diagonal del perro (el planificador queria ir para alla)
+22:00:07.90 GUARDIAN  {"freno": null}
+22:00:07.96 ROS-WARN  [go2_guardian] FRENO: algo a menos de 15 cm a la izquierda del perro (el planificador queria ir para alla)
+22:00:08.07 PLANLOCAL {"holgura": 0.045, "motivo": "ok", "largo": 1.32, "giro": 120.0, "puede_girar": true, "dist_meta": 1.044, "modo": "espera", "v_tope": 0.4, "v_motivo": "curva", "ms": 41.2}
+22:00:08.22 PLANLOCAL {"holgura": 0.035, "motivo": "ok", "largo": 1.32, "giro": 120.0, "puede_girar": true, "dist_meta": 1.037, "modo": "angosto", "v_tope": 0.4, "v_motivo": "curva", "ms": 86.8}
+22:00:08.33 PLANLOCAL {"holgura": 0.099, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.019, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 100.9}
+22:00:08.33 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:00:08.53 PLANLOCAL {"holgura": 0.038, "motivo": "ok", "largo": 1.28, "giro": 120.0, "puede_girar": true, "dist_meta": 1.03, "modo": "angosto", "v_tope": 0.4, "v_motivo": "curva", "ms": 93.2}
+22:00:08.70 ESTADO    pos (2.02, -0.86) rumbo -102° | meta a 1.99 m | cmd_vel vx 0.00 vy 0.00 wz 0.61 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: ok holgura 0.038
+22:00:08.73 PLANLOCAL {"holgura": 0.05, "motivo": "ok", "largo": 1.32, "giro": 120.0, "puede_girar": true, "dist_meta": 1.042, "modo": "espera", "v_tope": 0.4, "v_motivo": "curva", "ms": 34.1}
+22:00:09.50 PLANLOCAL {"holgura": 0.024, "motivo": "ok", "largo": 1.32, "giro": 105.0, "puede_girar": true, "dist_meta": 1.037, "modo": "angosto", "v_tope": 0.4, "v_motivo": "curva", "ms": 69.5}
+22:00:09.60 PLANLOCAL {"holgura": 0.084, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.031, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 71.7}
+22:00:09.60 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:00:09.67 PLANLOCAL {"holgura": 0.041, "motivo": "ok", "largo": 1.32, "giro": 105.0, "puede_girar": true, "dist_meta": 1.036, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 35.3}
+22:00:10.10 PLANLOCAL {"holgura": 0.036, "motivo": "ok", "largo": 1.32, "giro": 90.0, "puede_girar": true, "dist_meta": 1.037, "modo": "angosto", "v_tope": 0.4, "v_motivo": "curva", "ms": 70.7}
+22:00:10.17 PLANLOCAL {"holgura": 0.045, "motivo": "ok", "largo": 1.32, "giro": 90.0, "puede_girar": true, "dist_meta": 1.037, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 42.9}
+22:00:10.70 ESTADO    pos (2.25, -0.82) rumbo -57° | meta a 2.06 m | cmd_vel vx 0.77 vy 0.86 wz 0.61 | guardian: orden [0.4, 0.447, 0.611] parado_por=None freno=None | planlocal: ok holgura 0.074
+22:00:10.77 PLANLOCAL {"holgura": 0.061, "motivo": "ok", "largo": 1.36, "giro": 60.0, "puede_girar": true, "dist_meta": 1.05, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "curva", "ms": 36.8}
+22:00:10.90 PLANLOCAL {"holgura": 0.039, "motivo": "ok", "largo": 1.04, "giro": 30.0, "puede_girar": true, "dist_meta": 1.046, "modo": "angosto", "v_tope": 0.4, "v_motivo": "angosto", "ms": 68.0}
+22:00:11.10 PLANLOCAL {"holgura": 0.024, "motivo": "ok", "largo": 1.36, "giro": 45.0, "puede_girar": true, "dist_meta": 1.046, "modo": "angosto", "v_tope": 0.4, "v_motivo": "curva", "ms": 66.8}
+22:00:11.20 PLANLOCAL {"holgura": 0.05, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.984, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 73.5}
+22:00:11.20 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:00:11.68 PLANLOCAL {"holgura": 0.081, "motivo": "ok", "largo": 0.96, "giro": -105.0, "puede_girar": true, "dist_meta": 0.919, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 43.8}
+22:00:11.80 PLANLOCAL {"holgura": 0.136, "motivo": "ok", "largo": 0.92, "giro": -105.0, "puede_girar": true, "dist_meta": 0.935, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 67.5}
+22:00:12.10 PLANLOCAL {"holgura": 0.065, "motivo": "ok", "largo": 1.0, "giro": -105.0, "puede_girar": true, "dist_meta": 1.0, "modo": "cerca", "v_tope": 0.35, "v_motivo": "subiendo", "ms": 65.9}
+22:00:12.30 PLANLOCAL {"holgura": 0.056, "motivo": "ok", "largo": 1.04, "giro": -105.0, "puede_girar": true, "dist_meta": 1.016, "modo": "cerca", "v_tope": 0.4, "v_motivo": "cerca", "ms": 65.3}
+22:00:12.51 ROS-WARN  [go2_guardian] FANTASMA pegado al perro: 4 celdas que no se mueven aunque gire 57 grados o camine 12 cm -> no frenan (de 12 a 38 cm delante de la nariz, de -14 a +14 cm de costado (+ = izquierda)). Se guarda en /root/.go2_v2/fantasmas_cuerpo.json
+22:00:12.70 ESTADO    pos (2.58, -0.94) rumbo -55° | meta a 2.04 m | cmd_vel vx 0.00 vy 0.00 wz -0.61 | guardian: orden [0.0, 0.0, -0.611] parado_por=None freno=None | planlocal: ok holgura 0.073
+22:00:13.07 PLANLOCAL {"holgura": 0.092, "motivo": "ok", "largo": 1.08, "giro": -90.0, "puede_girar": true, "dist_meta": 1.015, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 34.3}
+22:00:13.10 ROS-WARN  [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (PATINA: Unitree dice 0.23 m en 1.0 s y el lidar 0.08 m): FAST-LIO solo con el lidar
+22:00:13.73 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:00:13.73 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:00:13.78 ROS-WARN  [go2_guardian] PARO: la odometria (Point-LIO) tiene 0.6 s de atraso
+22:00:13.90 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 0.7 s de atraso"}
+22:00:14.40 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 1.2 s de atraso"}
+22:00:14.90 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 1.7 s de atraso", "quieto_patas": true}
+22:00:15.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+22:00:15.20 ESTADO    pos (2.53, -0.97) rumbo -66° [odom VIEJA 2.0 s] | meta a 2.00 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=la odometria (Point-LIO) tiene 1.7 s de atraso freno=None | planlocal: sin_pose holgura 0.0
+22:00:15.40 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 2.2 s de atraso", "quieto_patas": false}
+22:00:15.90 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 2.7 s de atraso", "quieto_patas": true}
+22:00:16.40 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 3.2 s de atraso", "quieto_patas": false}
+22:00:16.69 ROS-WARN  [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (inclinado 5 / -14 grados (escalon, borde o tropezon)): FAST-LIO solo con el lidar
+22:00:16.90 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 3.7 s de atraso"}
+22:00:17.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.9 s
+22:00:17.20 ESTADO    pos (2.53, -0.97) rumbo -66° [odom VIEJA 4.0 s] | meta a 2.00 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=la odometria (Point-LIO) tiene 3.7 s de atraso freno=None | planlocal: sin_pose holgura 0.0
+22:00:17.40 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 4.2 s de atraso"}
+22:00:17.90 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 4.7 s de atraso"}
+22:00:18.40 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 5.2 s de atraso"}
+22:00:18.90 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 5.7 s de atraso", "quieto_patas": true}
+22:00:19.40 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 6.2 s de atraso", "quieto_patas": false}
+22:00:19.49 ROS-ERROR [go2_sensores] el reloj del perro SALTO (6.3 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+22:00:19.50 ROS-WARN  [laserMapping] go2: 6.2 s sin nube del L1: la pose sigue con la ultima velocidad (0.00 m/s), no con el acelerometro
+22:00:19.55 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+22:00:19.57 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.96, "giro": -105.0, "puede_girar": true, "dist_meta": 0.916, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 37.1}
+22:00:19.70 ESTADO    pos (2.49, -0.83) rumbo -43° | meta a 2.12 m | cmd_vel vx 0.00 vy 0.00 wz -0.61 | guardian: orden [0.0, 0.0, 0.0] parado_por=la odometria (Point-LIO) tiene 6.2 s de atraso freno=None | planlocal: ok holgura 0.3
+22:00:19.87 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": -90.0, "puede_girar": true, "dist_meta": 1.103, "modo": "omni", "giro_rumbo": -66.433, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.8}
+22:00:19.90 GUARDIAN  {"parado_por": null, "omni": "usando (rumbo -108)"}
+22:00:20.40 GUARDIAN  {"omni": "usando (rumbo -109)"}
+22:00:20.58 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": -75.0, "puede_girar": true, "dist_meta": 1.351, "modo": "omni", "giro_rumbo": -43.777, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 47.0}
+22:00:20.66 PLANLOCAL {"holgura": 0.114, "motivo": "ok", "largo": 0.76, "giro": -75.0, "puede_girar": true, "dist_meta": 1.402, "modo": "omni", "giro_rumbo": -40.652, "v_tope": 0.509, "v_motivo": "curva", "ms": 33.7}
+22:00:20.77 PLANLOCAL {"holgura": 0.111, "motivo": "ok", "largo": 0.8, "giro": -60.0, "puede_girar": true, "dist_meta": 1.452, "modo": "omni", "giro_rumbo": -32.22, "v_tope": 0.534, "v_motivo": "subiendo", "ms": 37.0}
+22:00:20.80 ROS-WARN  [go2_guardian] ERROR: el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+22:00:20.80 ROS-WARN  [go2_guardian] PARO: el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+22:00:20.86 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 0.44, "giro": -60.0, "puede_girar": true, "dist_meta": 1.453, "modo": "omni", "giro_rumbo": -29.392, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 31.6}
+22:00:20.90 GUARDIAN  {"parado_por": "el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "salto": "el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "omni": "usando (rumbo -105)"}
+22:00:20.96 WAYPOINT  x=2.85 y=-1.09
+22:00:20.97 PLANLOCAL {"holgura": 0.097, "motivo": "ok", "largo": 0.96, "giro": 0.0, "puede_girar": true, "dist_meta": 1.451, "modo": "omni", "giro_rumbo": -25.949, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.9}
+22:00:21.40 GUARDIAN  {"omni": "usando (rumbo -51)"}
+22:00:21.56 WAYPOINT  x=2.15 y=-1.34
+22:00:21.67 PLANLOCAL {"holgura": 0.084, "motivo": "ok", "largo": 0.48, "giro": 30.0, "puede_girar": true, "dist_meta": 1.154, "modo": "omni", "giro_rumbo": -6.672, "v_tope": 0.4, "v_motivo": "curva", "ms": 35.2}
+22:00:21.76 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 0.44, "giro": 30.0, "puede_girar": true, "dist_meta": 1.149, "modo": "omni", "giro_rumbo": -6.19, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 34.4}
+22:00:21.90 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo -82)"}
+22:00:22.20 ESTADO    pos (2.06, -0.51) rumbo -75° | meta a 2.34 m | cmd_vel vx 2.48 vy 0.11 wz 0.07 | guardian: orden [2.52, -0.011, -0.007] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.102
+22:00:22.40 GUARDIAN  {"omni": "usando (rumbo -80)"}
+22:00:22.89 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 0 ms, rotacion 1 grados (eje [0.02, 0.27, 0.96]), el L1 mide el giro +4.4 %
+22:00:22.90 GUARDIAN  {"omni": "usando (rumbo -83)"}
+22:00:23.07 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 0.4, "giro": 15.0, "puede_girar": true, "dist_meta": 1.124, "modo": "omni", "giro_rumbo": -7.935, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 36.6}
+22:00:23.10 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (8 cm y 2.0 grados en 1.5 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:00:23.16 WAYPOINT  x=2.85 y=-0.89
+22:00:23.17 PLANLOCAL {"holgura": 0.097, "motivo": "ok", "largo": 0.4, "giro": 15.0, "puede_girar": true, "dist_meta": 1.123, "modo": "omni", "giro_rumbo": -7.545, "v_tope": 0.283, "v_motivo": "algo_adelante", "ms": 39.2}
+22:00:23.26 PLANLOCAL {"holgura": 0.127, "motivo": "ok", "largo": 0.88, "giro": 60.0, "puede_girar": true, "dist_meta": 1.118, "modo": "omni", "giro_rumbo": 41.724, "v_tope": 0.308, "v_motivo": "subiendo", "ms": 33.8}
+22:00:23.40 GUARDIAN  {"deriva": "el SLAM se mueve con el perro QUIETO (8 cm y 2.0 grados en 1.5 s): el mapa se corre. No camino solo hasta que la pose quede firme", "omni": "usando (rumbo -32)"}
+22:00:23.66 PLANLOCAL {"holgura": 0.163, "motivo": "ok", "largo": 0.88, "giro": 30.0, "puede_girar": true, "dist_meta": 1.124, "modo": "omni", "giro_rumbo": 37.268, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.9}
+22:00:23.90 GUARDIAN  {"omni": "usando (rumbo -36)"}
+22:00:23.96 WAYPOINT  x=2.14 y=-1.34
+22:00:24.09 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 0.48, "giro": 30.0, "puede_girar": true, "dist_meta": 1.124, "modo": "omni", "giro_rumbo": -9.288, "v_tope": 0.4, "v_motivo": "curva", "ms": 60.7}
+22:00:24.20 ESTADO    pos (2.01, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.52 vy -0.12 wz -0.07 | guardian: orden [2.041, 1.478, 0.611] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.082
+22:00:24.40 GUARDIAN  {"omni": "usando (rumbo -82)"}
+22:00:24.86 PLANLOCAL {"holgura": 0.081, "motivo": "ok", "largo": 0.72, "giro": -15.0, "puede_girar": true, "dist_meta": 1.13, "modo": "omni", "giro_rumbo": -8.948, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.9}
+22:00:24.97 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.64, "giro": 30.0, "puede_girar": true, "dist_meta": 1.129, "modo": "omni", "giro_rumbo": -8.833, "v_tope": 0.4, "v_motivo": "curva", "ms": 42.0}
+22:00:25.07 PLANLOCAL {"holgura": 0.106, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.129, "modo": "omni", "giro_rumbo": -14.241, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.8}
+22:00:25.40 GUARDIAN  {"omni": "usando (rumbo -87)"}
+22:00:25.67 PLANLOCAL {"holgura": 0.114, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -14.013, "v_tope": 0.414, "v_motivo": "algo_adelante", "ms": 37.3}
+22:00:25.78 PLANLOCAL {"holgura": 0.116, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.128, "modo": "omni", "giro_rumbo": -13.934, "v_tope": 0.4, "v_motivo": "escalon", "ms": 44.0}
+22:00:26.70 ESTADO    pos (1.99, -0.54) rumbo -72° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.096
+22:00:27.00 ROS-WARN  [go2_guardian] la pose del SLAM quedo firme otra vez: sigo
+22:00:27.17 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.125, "modo": "omni", "giro_rumbo": -14.215, "v_tope": 0.394, "v_motivo": "algo_adelante", "ms": 41.5}
+22:00:27.37 PLANLOCAL {"holgura": 0.08, "motivo": "ok", "largo": 0.68, "giro": 0.0, "puede_girar": true, "dist_meta": 1.124, "modo": "omni", "giro_rumbo": -14.293, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.9}
+22:00:27.40 GUARDIAN  {"deriva": null}
+22:00:29.17 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:00:29.20 ESTADO    pos (1.99, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.51 vy -0.26 wz -0.16 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.102
+22:00:29.87 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 0.92, "giro": -30.0, "puede_girar": true, "dist_meta": 1.123, "modo": "omni", "giro_rumbo": -8.02, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 42.5}
+22:00:29.90 GUARDIAN  {"omni": "usando (rumbo -81)"}
+22:00:30.06 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.124, "modo": "omni", "giro_rumbo": -8.059, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 33.3}
+22:00:30.17 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 0.92, "giro": -30.0, "puede_girar": true, "dist_meta": 1.123, "modo": "omni", "giro_rumbo": -7.984, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 36.0}
+22:00:30.40 GUARDIAN  {"omni": "usando (rumbo -80)"}
+22:00:30.70 TRABADO   ============================================================
+22:00:30.70 TRABADO   6 s sin avanzar 10 cm con la meta puesta
+22:00:30.70 TRABADO   pos (1.98, -0.54) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.40 vy -0.78 wz -0.47 | guardian: orden [2.396, -0.782, -0.473] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.093
+22:00:30.70 TRABADO   guardian (hace 0.3 s): {"acostado": false, "sentado": false, "bloqueado": false, "pausa": false, "inclinado": false, "vel_max": 0.8, "cruceta_vel": true, "moviendo": false, "orden": [2.396, -0.782, -0.473], "orden_hace_s": 0.0, "cmd_hz": 50, "move_hz": 0, "stops": 5, "vencidas": 0, "evasion_unitree": false, "manual": false, "parado_por": "el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "edad_odom_s": 0.02, "slam_dudoso": false, "slam_corrido": null, "salto": "el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "vueltas": null, "incoherente": null, "freno_nube": 11, "deriva": null, "no_gira": null, "quieto_patas": true, "ubicacion": "ubicado", "piso_nube": -0.358, "meta_m": 2.588, "en_meta": false, "freno": null, "omni": "usando (rumbo -80)", "perfil": "tope 0.25 m/s", "escalera": false, "marcha": "normal", "marcha_por": null, "modo_robot": 100, "docking": false, "orden_docking": null, "terreno_hace_s": 0.08, "lidar_hace_s": 0.02}
+22:00:30.70 TRABADO   planlocal (hace 0.0 s): {"holgura": 0.093, "motivo": "ok", "largo": 0.92, "giro": -30.0, "puede_girar": true, "dist_meta": 1.124, "modo": "omni", "giro_rumbo": -7.607, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 33.4}
+22:00:30.70 TRABADO   metas (hace 0.3 s): {"planificador": "propio", "modo": "propio", "meta": [1.8320200443267822, -2.8372764587402344, 0.1021861806511879], "distancia": 2.59, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 103, "celdas_fantasma": 7, "explorando": false, "ruta_m": 2.73}
+22:00:30.70 TRABADO   ultimo aviso: [go2_sensores] el reloj del perro SALTO (6.3 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+22:00:30.70 TRABADO   ultimo aviso: [laserMapping] go2: 6.2 s sin nube del L1: la pose sigue con la ultima velocidad (0.00 m/s), no con el acelerometro
+22:00:30.70 TRABADO   ultimo aviso: [go2_guardian] datos al dia otra vez: sigo
+22:00:30.70 TRABADO   ultimo aviso: [go2_guardian] ERROR: el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+22:00:30.70 TRABADO   ultimo aviso: [go2_guardian] PARO: el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+22:00:30.70 TRABADO   ultimo aviso: [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (8 cm y 2.0 grados en 1.5 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:00:30.70 TRABADO   ultimo aviso: [go2_guardian] la pose del SLAM quedo firme otra vez: sigo
+22:00:30.70 TRABADO   ultimo aviso: [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:00:30.70 TRABADO   ============================================================
+22:00:30.87 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.125, "modo": "omni", "giro_rumbo": -7.619, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 36.4}
+22:00:31.20 ESTADO    pos (1.98, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.47 vy -0.52 wz -0.31 | guardian: orden [2.506, -0.262, -0.156] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.092
+22:00:31.40 GUARDIAN  {"omni": "usando (rumbo -87)"}
+22:00:31.46 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.72, "giro": -15.0, "puede_girar": true, "dist_meta": 1.128, "modo": "omni", "giro_rumbo": -13.7, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.1}
+22:00:31.57 PLANLOCAL {"holgura": 0.08, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.128, "modo": "omni", "giro_rumbo": -13.758, "v_tope": 0.397, "v_motivo": "algo_adelante", "ms": 39.2}
+22:00:31.77 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.13, "modo": "omni", "giro_rumbo": -13.735, "v_tope": 0.4, "v_motivo": "escalon", "ms": 39.6}
+22:00:32.86 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.123, "modo": "omni", "giro_rumbo": -13.89, "v_tope": 0.397, "v_motivo": "algo_adelante", "ms": 33.9}
+22:00:33.16 PLANLOCAL {"holgura": 0.086, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.123, "modo": "omni", "giro_rumbo": -14.079, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.6}
+22:00:33.70 ESTADO    pos (1.98, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.094
+22:00:33.87 PLANLOCAL {"holgura": 0.081, "motivo": "ok", "largo": 0.68, "giro": 0.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -14.027, "v_tope": 0.389, "v_motivo": "algo_adelante", "ms": 34.9}
+22:00:33.96 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -14.027, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.7}
+22:00:36.20 ESTADO    pos (1.98, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.507, -0.256, -0.153] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.084
+22:00:38.70 ESTADO    pos (1.98, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.435, -0.65, -0.391] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.095
+22:00:38.77 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.13, "modo": "omni", "giro_rumbo": -13.735, "v_tope": 0.392, "v_motivo": "algo_adelante", "ms": 42.5}
+22:00:38.86 PLANLOCAL {"holgura": 0.084, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.131, "modo": "omni", "giro_rumbo": -13.789, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.6}
+22:00:39.27 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:00:39.38 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.126, "modo": "omni", "giro_rumbo": -13.936, "v_tope": 0.395, "v_motivo": "algo_adelante", "ms": 52.3}
+22:00:39.89 PLANLOCAL {"holgura": 0.098, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.125, "modo": "omni", "giro_rumbo": -13.951, "v_tope": 0.4, "v_motivo": "escalon", "ms": 55.1}
+22:00:40.70 ESTADO    pos (1.98, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.1
+22:00:40.90 GUARDIAN  {"omni": "usando (rumbo -86)"}
+22:00:41.40 GUARDIAN  {"omni": "usando (rumbo -87)"}
+22:00:42.68 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.121, "modo": "omni", "giro_rumbo": -13.945, "v_tope": 0.391, "v_motivo": "algo_adelante", "ms": 47.9}
+22:00:42.77 PLANLOCAL {"holgura": 0.096, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.122, "modo": "omni", "giro_rumbo": -13.99, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.9}
+22:00:43.20 ESTADO    pos (1.98, -0.54) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.087
+22:00:45.67 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.123, "modo": "omni", "giro_rumbo": -14.019, "v_tope": 0.384, "v_motivo": "algo_adelante", "ms": 36.6}
+22:00:45.70 ESTADO    pos (1.98, -0.54) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.47 vy -0.52 wz -0.31 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.088
+22:00:46.17 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -13.925, "v_tope": 0.4, "v_motivo": "escalon", "ms": 43.6}
+22:00:47.70 ESTADO    pos (1.98, -0.53) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.51 vy -0.26 wz -0.16 | guardian: orden [2.489, -0.396, -0.237] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.093
+22:00:49.39 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:00:50.20 ESTADO    pos (1.98, -0.54) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.436, -0.645, -0.388] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.085
+22:00:50.77 PLANLOCAL {"holgura": 0.081, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 1.126, "modo": "omni", "giro_rumbo": -13.663, "v_tope": 0.398, "v_motivo": "algo_adelante", "ms": 39.2}
+22:00:50.87 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -13.541, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.4}
+22:00:52.66 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 0.92, "giro": -30.0, "puede_girar": true, "dist_meta": 1.125, "modo": "omni", "giro_rumbo": -7.493, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 29.5}
+22:00:52.70 ESTADO    pos (1.98, -0.54) rumbo -73° | meta a 2.31 m | cmd_vel vx 2.40 vy -0.78 wz -0.47 | guardian: orden [2.434, -0.652, -0.393] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.088
+22:00:52.90 GUARDIAN  {"omni": "usando (rumbo -80)"}
+22:00:53.06 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -13.633, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 29.9}
+22:00:53.40 GUARDIAN  {"omni": "usando (rumbo -86)"}
+22:00:53.56 PLANLOCAL {"holgura": 0.081, "motivo": "ok", "largo": 0.88, "giro": -15.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": -13.58, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.5}
+22:00:53.90 GUARDIAN  {"quieto_patas": false, "omni": "como antes (pasillo / sin rumbo)"}
+22:00:54.40 GUARDIAN  {"manual": true}
+22:00:55.20 ESTADO    pos (1.95, -0.43) rumbo -70° | meta a 2.41 m | cmd_vel vx -2.50 vy -0.00 wz -0.00 | guardian: orden [-2.5, -0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.101
+22:00:55.20 SIGUE     volvio a avanzar
+22:00:55.67 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 0.88, "giro": 15.0, "puede_girar": true, "dist_meta": 1.363, "modo": "omni", "giro_rumbo": -12.016, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.4}
+22:00:55.77 PLANLOCAL {"holgura": 0.109, "motivo": "ok", "largo": 1.36, "giro": -15.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": -13.316, "v_tope": 0.4, "v_motivo": "escalon", "ms": 42.3}
+22:00:56.06 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 1.36, "giro": -15.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": -13.614, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 27.1}
+22:00:56.47 PLANLOCAL {"holgura": 0.118, "motivo": "ok", "largo": 1.4, "giro": -15.0, "puede_girar": true, "dist_meta": 1.427, "modo": "omni", "giro_rumbo": -12.852, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.8}
+22:00:56.76 PLANLOCAL {"holgura": 0.135, "motivo": "ok", "largo": 1.48, "giro": -15.0, "puede_girar": true, "dist_meta": 1.502, "modo": "omni", "giro_rumbo": -12.158, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.7}
+22:00:56.96 WAYPOINT  x=1.95 y=-0.96
+22:00:57.20 ESTADO    pos (1.81, -0.11) rumbo -66° | meta a 2.73 m | cmd_vel vx -0.52 vy -1.18 wz -0.00 | guardian: orden [-0.539, -1.194, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.192
+22:00:57.40 GUARDIAN  {"manual": false}
+22:00:57.46 PLANLOCAL {"holgura": 0.214, "motivo": "ok", "largo": 1.24, "giro": 30.0, "puede_girar": true, "dist_meta": 1.178, "modo": "omni", "giro_rumbo": -5.116, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.2}
+22:00:57.90 GUARDIAN  {"manual": true}
+22:00:58.40 GUARDIAN  {"manual": false}
+22:00:59.40 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo -63)"}
+22:00:59.66 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.908, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.4}
+22:00:59.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:01:00.37 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.248, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 40.2}
+22:01:01.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.251
+22:01:02.86 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 13.63, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 33.3}
+22:01:02.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:03.58 PLANLOCAL {"holgura": 0.214, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 14.116, "v_tope": 0.8, "v_motivo": "libre", "ms": 52.2}
+22:01:03.69 PLANLOCAL {"holgura": 0.225, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.248, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 61.4}
+22:01:03.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.225
+22:01:03.79 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:03.79 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.386, "v_tope": 0.4, "v_motivo": "escalon", "ms": 59.9}
+22:01:03.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:04.67 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.355, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.0}
+22:01:04.86 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.347, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.4}
+22:01:05.20 TRABADO   ============================================================
+22:01:05.20 TRABADO   7 s sin avanzar 10 cm con la meta puesta
+22:01:05.20 TRABADO   pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:01:05.20 TRABADO   guardian (hace 0.3 s): {"acostado": false, "sentado": false, "bloqueado": false, "pausa": false, "inclinado": false, "vel_max": 0.8, "cruceta_vel": true, "moviendo": false, "orden": [0.0, 0.0, -0.0], "orden_hace_s": 0.0, "cmd_hz": 50, "move_hz": 0, "stops": 14, "vencidas": 0, "evasion_unitree": false, "manual": false, "parado_por": "el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "edad_odom_s": 0.039, "slam_dudoso": false, "slam_corrido": null, "salto": "el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "vueltas": null, "incoherente": null, "freno_nube": 0, "deriva": null, "no_gira": null, "quieto_patas": true, "ubicacion": "ubicado", "piso_nube": -0.366, "meta_m": 3.192, "en_meta": false, "freno": null, "omni": "usando (rumbo -63)", "perfil": "tope de siempre", "escalera": false, "marcha": "normal", "marcha_por": null, "modo_robot": 100, "docking": false, "orden_docking": null, "terreno_hace_s": 0.02, "lidar_hace_s": 0.04}
+22:01:05.20 TRABADO   planlocal (hace 0.0 s): {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.461, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.9}
+22:01:05.20 TRABADO   metas (hace 0.2 s): {"planificador": "propio", "modo": "propio", "meta": [1.8320200443267822, -2.8372764587402344, 0.1021861806511879], "distancia": 3.19, "fantasmas_pisados_borrados": 59, "pisadas_salteadas_slam_dudoso": 276, "celdas_fantasma": 7, "explorando": false, "ruta_m": 3.42}
+22:01:05.20 TRABADO   ultimo aviso: [go2_guardian] ERROR: el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+22:01:05.20 TRABADO   ultimo aviso: [go2_guardian] PARO: el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+22:01:05.20 TRABADO   ultimo aviso: [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (8 cm y 2.0 grados en 1.5 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:01:05.20 TRABADO   ultimo aviso: [go2_guardian] la pose del SLAM quedo firme otra vez: sigo
+22:01:05.20 TRABADO   ultimo aviso: [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:05.20 TRABADO   ultimo aviso: [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:05.20 TRABADO   ultimo aviso: [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:05.20 TRABADO   ultimo aviso: [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:05.20 TRABADO   ============================================================
+22:01:05.98 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.168, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 44.1}
+22:01:06.06 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.41, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.0}
+22:01:06.17 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.354, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.1}
+22:01:06.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.261
+22:01:06.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:06.97 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.551, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.2}
+22:01:07.77 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.376, "modo": "omni", "giro_rumbo": 13.687, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.8}
+22:01:07.87 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 13.92, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.8}
+22:01:08.26 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 14.009, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.6}
+22:01:08.66 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.951, "v_tope": 0.4, "v_motivo": "escalon", "ms": 27.7}
+22:01:08.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.245
+22:01:09.17 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.154, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.7}
+22:01:09.86 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.977, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.9}
+22:01:09.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:10.06 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.062, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.2}
+22:01:10.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.251
+22:01:10.97 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.969, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.6}
+22:01:11.06 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.943, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.2}
+22:01:11.77 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.918, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 43.9}
+22:01:12.26 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.779, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.8}
+22:01:12.66 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.121, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.6}
+22:01:12.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.251
+22:01:12.87 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.014, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.8}
+22:01:13.36 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.125, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.0}
+22:01:13.87 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:14.16 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.996, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 32.8}
+22:01:14.76 PLANLOCAL {"holgura": 0.243, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.18, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.1}
+22:01:15.06 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.039, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.5}
+22:01:15.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:01:15.87 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.197, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 35.3}
+22:01:17.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.249
+22:01:18.16 PLANLOCAL {"holgura": 0.239, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.593, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.8}
+22:01:18.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:18.76 PLANLOCAL {"holgura": 0.237, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.376, "modo": "omni", "giro_rumbo": 13.595, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.2}
+22:01:19.06 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.376, "modo": "omni", "giro_rumbo": 13.634, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.1}
+22:01:19.69 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.983, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 56.7}
+22:01:19.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:01:19.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:20.18 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.226, "v_tope": 0.4, "v_motivo": "escalon", "ms": 46.3}
+22:01:20.98 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.294, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 45.7}
+22:01:21.17 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.164, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.1}
+22:01:21.80 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.752, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 67.9}
+22:01:22.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.268
+22:01:22.47 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.196, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 38.8}
+22:01:22.67 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.408, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.5}
+22:01:22.90 GUARDIAN  {"omni": "usando (rumbo -62)"}
+22:01:22.97 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.656, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.1}
+22:01:23.26 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.741, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.2}
+22:01:23.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:23.89 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:23.90 GUARDIAN  {"omni": "usando (rumbo -62)"}
+22:01:24.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:24.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.26
+22:01:25.17 PLANLOCAL {"holgura": 0.267, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.943, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.2}
+22:01:25.89 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.939, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 54.8}
+22:01:26.66 PLANLOCAL {"holgura": 0.242, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.6, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 32.1}
+22:01:26.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:27.06 PLANLOCAL {"holgura": 0.244, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.058, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 31.2}
+22:01:27.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.245
+22:01:27.27 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 20.068, "v_tope": 0.4, "v_motivo": "escalon", "ms": 39.6}
+22:01:27.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:01:28.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:29.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:01:30.07 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.253, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.4}
+22:01:30.87 PLANLOCAL {"holgura": 0.267, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.339, "v_tope": 0.4, "v_motivo": "escalon", "ms": 42.7}
+22:01:31.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.262
+22:01:31.86 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.248, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.3}
+22:01:32.18 PLANLOCAL {"holgura": 0.272, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.297, "v_tope": 0.4, "v_motivo": "escalon", "ms": 49.0}
+22:01:32.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:32.76 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 13.786, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.3}
+22:01:32.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:33.47 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.763, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.8}
+22:01:33.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:01:33.98 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:36.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.258
+22:01:37.37 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.534, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.0}
+22:01:37.47 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.323, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.5}
+22:01:38.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.246
+22:01:38.67 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.865, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.8}
+22:01:39.46 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.599, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 31.8}
+22:01:40.07 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.589, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 42.2}
+22:01:40.16 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.709, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.9}
+22:01:40.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:40.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.253
+22:01:40.88 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.428, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 45.2}
+22:01:40.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:41.58 PLANLOCAL {"holgura": 0.234, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.823, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 44.4}
+22:01:41.67 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 20.35, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.0}
+22:01:41.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:01:42.27 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.95, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.8}
+22:01:42.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:42.77 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.898, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.8}
+22:01:42.97 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.965, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 40.3}
+22:01:43.20 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.27
+22:01:43.67 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.171, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 35.8}
+22:01:44.08 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:44.26 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.721, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.6}
+22:01:44.57 PLANLOCAL {"holgura": 0.271, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.77, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.2}
+22:01:45.27 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.358, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 36.3}
+22:01:45.57 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.125, "v_tope": 0.4, "v_motivo": "escalon", "ms": 44.1}
+22:01:45.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.267
+22:01:46.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:46.76 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.581, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.6}
+22:01:47.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.258
+22:01:47.86 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.1, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.9}
+22:01:47.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:49.50 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.212, "v_tope": 0.4, "v_motivo": "escalon", "ms": 62.2}
+22:01:49.98 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.607, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 46.4}
+22:01:50.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.265
+22:01:50.36 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.451, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.1}
+22:01:50.77 PLANLOCAL {"holgura": 0.277, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.031, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.8}
+22:01:50.97 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.146, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.4}
+22:01:51.37 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.101, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.3}
+22:01:51.46 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.925, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.1}
+22:01:52.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.26
+22:01:52.37 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.856, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 42.2}
+22:01:52.39 ROS-WARN  [go2_guardian] FANTASMA: olvido 12 celdas que hace 120 s no se ven
+22:01:52.47 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.855, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.8}
+22:01:53.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:53.97 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.842, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.5}
+22:01:54.18 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:01:54.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:01:54.39 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 13.746, "v_tope": 0.4, "v_motivo": "escalon", "ms": 55.4}
+22:01:54.97 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 13.916, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.0}
+22:01:55.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:01:55.46 PLANLOCAL {"holgura": 0.24, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 13.459, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.5}
+22:01:55.57 PLANLOCAL {"holgura": 0.238, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 13.54, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.7}
+22:01:55.87 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 13.728, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.0}
+22:01:55.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:01:56.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:56.67 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.845, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.6}
+22:01:56.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.268
+22:01:57.36 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.584, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.5}
+22:01:57.40 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:01:58.87 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.826, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.6}
+22:01:58.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:01:59.06 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.615, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.2}
+22:01:59.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.268
+22:01:59.47 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.584, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.5}
+22:01:59.97 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.007, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.8}
+22:02:00.06 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.973, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.0}
+22:02:00.76 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.389, "modo": "omni", "giro_rumbo": 15.686, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 34.1}
+22:02:00.86 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.587, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.8}
+22:02:01.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.268
+22:02:01.46 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.235, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.3}
+22:02:01.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:02.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:02:02.99 PLANLOCAL {"holgura": 0.226, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 13.501, "v_tope": 0.8, "v_motivo": "libre", "ms": 58.2}
+22:02:03.09 PLANLOCAL {"holgura": 0.282, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 19.909, "v_tope": 0.4, "v_motivo": "escalon", "ms": 55.0}
+22:02:03.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:03.70 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:02:04.28 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:02:05.32 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.287, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 83.3}
+22:02:05.41 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:02:05.67 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 19.774, "v_tope": 0.4, "v_motivo": "escalon", "ms": 41.3}
+22:02:05.70 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:02:05.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:07.47 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.983, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.1}
+22:02:07.57 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.885, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.1}
+22:02:07.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.262
+22:02:07.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:08.08 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.852, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 43.8}
+22:02:08.17 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.156, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.8}
+22:02:09.77 PLANLOCAL {"holgura": 0.231, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.156, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 37.8}
+22:02:09.86 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 20.319, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.5}
+22:02:09.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:10.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:02:10.57 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 20.009, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.9}
+22:02:10.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:11.37 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.225, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 38.0}
+22:02:11.39 ROS-WARN  [go2_guardian] FANTASMA: olvido 1 celdas que hace 120 s no se ven
+22:02:11.49 ROS-WARN  [go2_guardian] FANTASMA: olvido 1 celdas que hace 120 s no se ven
+22:02:11.66 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.257, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.7}
+22:02:11.69 ROS-WARN  [go2_guardian] FANTASMA: olvido 1 celdas que hace 120 s no se ven
+22:02:12.09 ROS-WARN  [go2_guardian] FANTASMA: olvido 1 celdas que hace 120 s no se ven
+22:02:12.59 ROS-WARN  [go2_guardian] FANTASMA: olvido 4 celdas que hace 120 s no se ven
+22:02:12.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.24
+22:02:12.88 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 20.22, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 48.1}
+22:02:12.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:13.08 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.808, "v_tope": 0.4, "v_motivo": "escalon", "ms": 46.6}
+22:02:13.38 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.841, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 44.4}
+22:02:13.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:13.56 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.06, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.7}
+22:02:13.97 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.951, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.2}
+22:02:14.37 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:02:14.47 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.763, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.9}
+22:02:15.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.261
+22:02:15.26 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.905, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.0}
+22:02:15.57 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.696, "v_tope": 0.4, "v_motivo": "escalon", "ms": 41.9}
+22:02:16.46 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.369, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.7}
+22:02:16.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:17.67 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.872, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 37.6}
+22:02:17.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.266
+22:02:17.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:19.26 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 13.803, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 33.1}
+22:02:19.37 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.764, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.6}
+22:02:19.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:19.77 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.376, "modo": "omni", "giro_rumbo": 13.835, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.2}
+22:02:20.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:02:20.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:02:20.66 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.31, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.5}
+22:02:20.86 PLANLOCAL {"holgura": 0.275, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.449, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.4}
+22:02:20.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:20.97 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.632, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 40.8}
+22:02:21.67 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.909, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 37.4}
+22:02:21.77 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.841, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.6}
+22:02:21.96 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.643, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.3}
+22:02:22.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.269
+22:02:22.67 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.504, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 35.1}
+22:02:23.17 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.651, "v_tope": 0.4, "v_motivo": "escalon", "ms": 41.5}
+22:02:23.37 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.296, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.3}
+22:02:23.40 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:02:23.57 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.389, "modo": "omni", "giro_rumbo": 15.442, "v_tope": 0.4, "v_motivo": "escalon", "ms": 43.3}
+22:02:23.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:24.58 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:02:24.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:02:26.47 PLANLOCAL {"holgura": 0.272, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.389, "modo": "omni", "giro_rumbo": 16.081, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.7}
+22:02:26.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:02:26.87 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.569, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.9}
+22:02:26.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:27.46 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 13.744, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.3}
+22:02:28.47 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 19.957, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.4}
+22:02:28.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:29.20 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:02:31.27 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 13.599, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 40.7}
+22:02:31.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:31.47 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 19.746, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.7}
+22:02:31.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:02:31.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:33.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:33.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.264
+22:02:34.07 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.737, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.0}
+22:02:34.57 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.573, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.2}
+22:02:34.68 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:02:34.76 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.795, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.8}
+22:02:35.46 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.775, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.6}
+22:02:35.87 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.851, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.3}
+22:02:35.97 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.703, "v_tope": 0.4, "v_motivo": "escalon", "ms": 39.9}
+22:02:36.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.272
+22:02:36.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:02:37.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:38.40 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:02:38.70 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.27
+22:02:38.97 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.543, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.6}
+22:02:39.36 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.76, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.7}
+22:02:39.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:40.66 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.719, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.6}
+22:02:40.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.248
+22:02:41.46 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.789, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.5}
+22:02:41.66 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.837, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.9}
+22:02:41.86 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.807, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.0}
+22:02:42.37 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.894, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.5}
+22:02:42.47 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.83, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.9}
+22:02:42.57 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.864, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.7}
+22:02:43.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.254
+22:02:43.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:02:43.46 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 19.791, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.3}
+22:02:44.26 PLANLOCAL {"holgura": 0.244, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.389, "modo": "omni", "giro_rumbo": 15.482, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.6}
+22:02:44.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:44.78 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:02:45.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:02:47.27 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.389, "modo": "omni", "giro_rumbo": 15.776, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.3}
+22:02:47.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:02:47.86 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.97, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.9}
+22:02:47.97 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.643, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.0}
+22:02:49.16 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.193, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.6}
+22:02:49.57 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.04, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.6}
+22:02:49.96 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.899, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.3}
+22:02:50.17 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.231, "v_tope": 0.4, "v_motivo": "escalon", "ms": 41.5}
+22:02:50.20 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.263
+22:02:51.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:02:52.58 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.611, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 47.4}
+22:02:52.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.263
+22:02:52.77 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.579, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.9}
+22:02:53.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:53.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:54.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:54.46 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.786, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.7}
+22:02:54.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.262
+22:02:54.98 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:02:55.27 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.108, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 34.5}
+22:02:55.36 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.796, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.3}
+22:02:55.47 PLANLOCAL {"holgura": 0.273, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 15.977, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.6}
+22:02:56.16 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.021, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 32.4}
+22:02:56.70 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.254
+22:02:57.26 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 13.367, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.5}
+22:02:57.37 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.392, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.2}
+22:02:57.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:02:57.85 PLANLOCAL {"holgura": 0.241, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 13.565, "v_tope": 0.4, "v_motivo": "escalon", "ms": 115.5}
+22:02:57.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:02:57.97 PLANLOCAL {"holgura": 0.239, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 13.527, "v_tope": 0.42, "v_motivo": "subiendo", "ms": 38.5}
+22:02:58.07 PLANLOCAL {"holgura": 0.242, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.365, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.7}
+22:02:58.26 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.683, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.7}
+22:02:58.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:02:58.56 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.665, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.4}
+22:02:58.96 PLANLOCAL {"holgura": 0.277, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.75, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.9}
+22:02:59.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.246
+22:02:59.36 PLANLOCAL {"holgura": 0.244, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.819, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.2}
+22:02:59.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:03:00.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:01.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:03:02.36 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.227, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.7}
+22:03:02.77 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.008, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.4}
+22:03:02.87 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.048, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.1}
+22:03:03.66 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.784, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 31.6}
+22:03:04.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.272
+22:03:05.07 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:03:05.37 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.495, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.3}
+22:03:05.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:06.41 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:06.69 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.767, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 57.2}
+22:03:06.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.266
+22:03:06.89 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.731, "v_tope": 0.4, "v_motivo": "escalon", "ms": 60.6}
+22:03:07.10 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.648, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 63.8}
+22:03:07.40 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:07.86 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.994, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 32.9}
+22:03:07.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:07.97 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.998, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.9}
+22:03:08.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:03:08.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:09.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.266
+22:03:09.28 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.388, "modo": "omni", "giro_rumbo": 15.367, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 43.6}
+22:03:09.87 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.764, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.0}
+22:03:10.46 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.733, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.5}
+22:03:11.27 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.229, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 35.9}
+22:03:11.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:03:12.57 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.796, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.3}
+22:03:12.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:13.17 PLANLOCAL {"holgura": 0.272, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.388, "modo": "omni", "giro_rumbo": 15.455, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.3}
+22:03:13.27 PLANLOCAL {"holgura": 0.271, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.426, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.1}
+22:03:13.47 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.526, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.9}
+22:03:13.70 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.254
+22:03:14.16 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.538, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 32.9}
+22:03:14.26 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.667, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.4}
+22:03:14.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:14.66 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.945, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.4}
+22:03:15.07 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:03:15.37 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.233, "v_tope": 0.4, "v_motivo": "escalon", "ms": 39.3}
+22:03:15.66 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.454, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.4}
+22:03:15.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:16.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.255
+22:03:16.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:03:16.46 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.434, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.4}
+22:03:17.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:03:17.66 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.413, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.6}
+22:03:17.86 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.608, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.3}
+22:03:17.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:17.97 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.717, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.9}
+22:03:18.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:03:18.26 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.735, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.7}
+22:03:18.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:19.56 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.89, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.3}
+22:03:20.36 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.875, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.4}
+22:03:20.47 PLANLOCAL {"holgura": 0.244, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.62, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 41.6}
+22:03:20.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.24
+22:03:20.86 PLANLOCAL {"holgura": 0.244, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.375, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.9}
+22:03:21.16 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.18, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.5}
+22:03:21.27 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.064, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.1}
+22:03:21.57 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.057, "v_tope": 0.4, "v_motivo": "escalon", "ms": 39.0}
+22:03:21.87 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.789, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.5}
+22:03:22.09 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.075, "v_tope": 0.4, "v_motivo": "escalon", "ms": 57.3}
+22:03:22.70 ESTADO    pos (1.52, 0.03) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:03:23.66 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.272, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.1}
+22:03:24.46 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.178, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.9}
+22:03:25.18 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:03:25.18 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.797, "v_tope": 0.4, "v_motivo": "escalon", "ms": 45.4}
+22:03:25.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:03:25.66 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.208, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.6}
+22:03:26.37 PLANLOCAL {"holgura": 0.273, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.993, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 34.8}
+22:03:27.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.251
+22:03:27.46 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.099, "v_tope": 0.4, "v_motivo": "escalon", "ms": 27.6}
+22:03:28.06 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.447, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.1}
+22:03:28.77 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.65, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 35.5}
+22:03:28.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:29.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:29.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.251
+22:03:30.06 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.439, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.4}
+22:03:30.40 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:03:30.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:31.17 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.542, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.9}
+22:03:31.57 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.681, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.4}
+22:03:32.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.253
+22:03:32.76 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.751, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.8}
+22:03:33.56 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.827, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.9}
+22:03:34.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.265
+22:03:35.27 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:03:35.97 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.576, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.3}
+22:03:36.77 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.722, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.7}
+22:03:36.97 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.993, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.5}
+22:03:37.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:03:37.86 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.497, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.6}
+22:03:38.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:03:38.86 PLANLOCAL {"holgura": 0.237, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 13.528, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.4}
+22:03:39.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.244
+22:03:39.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:03:40.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:40.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:03:41.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:03:41.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:42.77 PLANLOCAL {"holgura": 0.242, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.037, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.3}
+22:03:42.96 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.63, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.6}
+22:03:43.07 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.703, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.7}
+22:03:43.26 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 19.831, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.7}
+22:03:43.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:03:44.07 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 19.997, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 40.6}
+22:03:44.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:03:44.46 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 19.937, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.1}
+22:03:44.77 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 20.146, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.2}
+22:03:45.06 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 20.378, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.9}
+22:03:45.27 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:03:45.86 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.586, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.1}
+22:03:45.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:46.66 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.653, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.5}
+22:03:46.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:03:47.06 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.489, "v_tope": 0.4, "v_motivo": "escalon", "ms": 27.5}
+22:03:47.77 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.733, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.0}
+22:03:48.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:03:48.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.248
+22:03:48.76 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.97, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.7}
+22:03:49.67 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.103, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.3}
+22:03:49.77 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.145, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.9}
+22:03:49.90 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:03:50.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:50.57 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.434, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 41.8}
+22:03:50.66 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.452, "v_tope": 0.4, "v_motivo": "escalon", "ms": 27.9}
+22:03:51.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.255
+22:03:51.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:03:52.97 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 20.107, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.0}
+22:03:53.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:03:53.26 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.06, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.9}
+22:03:53.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:53.77 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.651, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.2}
+22:03:54.06 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.617, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.4}
+22:03:54.26 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.642, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.2}
+22:03:54.56 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.728, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.4}
+22:03:54.97 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.672, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.9}
+22:03:55.48 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:03:55.67 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.971, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.3}
+22:03:55.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.245
+22:03:56.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:03:56.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:03:57.59 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.433, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 61.8}
+22:03:57.70 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.262
+22:03:58.17 PLANLOCAL {"holgura": 0.243, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.924, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.6}
+22:03:58.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:03:59.36 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 19.8, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.0}
+22:03:59.46 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 19.923, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.7}
+22:04:00.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:04:00.86 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.958, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.2}
+22:04:00.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:00.96 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.716, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.9}
+22:04:02.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.253
+22:04:03.27 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.978, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.0}
+22:04:03.49 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 20.138, "v_tope": 0.4, "v_motivo": "escalon", "ms": 54.4}
+22:04:03.87 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.219, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.2}
+22:04:03.96 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.034, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.9}
+22:04:04.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.262
+22:04:05.57 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:04:06.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:04:07.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:04:07.36 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.422, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 26.8}
+22:04:07.97 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.633, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.9}
+22:04:08.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:04:08.47 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 13.539, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.5}
+22:04:08.86 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.418, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.3}
+22:04:08.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:04:09.06 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.42, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.4}
+22:04:09.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:04:09.26 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 13.276, "v_tope": 0.4, "v_motivo": "escalon", "ms": 26.7}
+22:04:09.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:04:09.67 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 13.483, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.4}
+22:04:09.76 PLANLOCAL {"holgura": 0.24, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.226, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.2}
+22:04:09.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:10.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:04:11.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:04:12.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:13.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:04:15.40 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:04:15.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.237
+22:04:15.77 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:04:15.77 PLANLOCAL {"holgura": 0.236, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.805, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 42.2}
+22:04:15.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:15.96 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.978, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.2}
+22:04:16.36 PLANLOCAL {"holgura": 0.267, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.713, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.0}
+22:04:17.07 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 16.175, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 34.5}
+22:04:17.47 PLANLOCAL {"holgura": 0.27, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.578, "v_tope": 0.4, "v_motivo": "escalon", "ms": 40.3}
+22:04:17.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.249
+22:04:19.56 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.895, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.1}
+22:04:19.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.249
+22:04:19.90 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:04:20.06 PLANLOCAL {"holgura": 0.211, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.119, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.5}
+22:04:20.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:04:21.47 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 16.002, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.9}
+22:04:21.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:21.98 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.917, "v_tope": 0.4, "v_motivo": "escalon", "ms": 49.2}
+22:04:22.06 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.837, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.4}
+22:04:22.17 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 16.012, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.5}
+22:04:22.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:04:22.66 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.504, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.4}
+22:04:23.36 PLANLOCAL {"holgura": 0.268, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.587, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 31.9}
+22:04:23.47 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.604, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 34.2}
+22:04:23.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:04:24.06 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.753, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.1}
+22:04:24.20 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.267
+22:04:24.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:25.77 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:04:26.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:04:27.17 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.808, "v_tope": 0.4, "v_motivo": "escalon", "ms": 41.8}
+22:04:28.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:04:28.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.254
+22:04:28.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:29.37 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.729, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 40.5}
+22:04:30.06 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.87, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.0}
+22:04:30.26 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.828, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.8}
+22:04:30.96 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.569, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 32.5}
+22:04:31.17 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.388, "modo": "omni", "giro_rumbo": 15.451, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.6}
+22:04:31.20 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.261
+22:04:31.97 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.951, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.8}
+22:04:32.17 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.95, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.9}
+22:04:33.70 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.253
+22:04:33.76 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.887, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.0}
+22:04:34.46 PLANLOCAL {"holgura": 0.271, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.668, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.6}
+22:04:34.66 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.517, "v_tope": 0.625, "v_motivo": "subiendo", "ms": 29.1}
+22:04:34.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:04:35.26 PLANLOCAL {"holgura": 0.243, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.548, "v_tope": 0.4, "v_motivo": "escalon", "ms": 27.3}
+22:04:35.77 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:04:35.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:04:36.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:04:37.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:38.17 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.671, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 37.2}
+22:04:38.37 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.969, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.5}
+22:04:38.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.266
+22:04:39.37 PLANLOCAL {"holgura": 0.272, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.389, "modo": "omni", "giro_rumbo": 15.527, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 43.0}
+22:04:39.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:04:40.46 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.535, "v_tope": 0.4, "v_motivo": "escalon", "ms": 26.8}
+22:04:40.66 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 13.778, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.2}
+22:04:40.97 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.542, "v_tope": 0.4, "v_motivo": "escalon", "ms": 39.5}
+22:04:41.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.246
+22:04:42.26 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 15.785, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.5}
+22:04:42.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:42.57 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.994, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.2}
+22:04:42.76 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.163, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.1}
+22:04:42.96 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.301, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.6}
+22:04:43.16 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.31, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.0}
+22:04:43.66 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.992, "v_tope": 0.4, "v_motivo": "escalon", "ms": 27.3}
+22:04:43.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:04:43.76 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.877, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.2}
+22:04:44.17 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.306, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.3}
+22:04:44.27 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.386, "modo": "omni", "giro_rumbo": 15.46, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 36.6}
+22:04:44.96 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.387, "modo": "omni", "giro_rumbo": 15.698, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.7}
+22:04:45.46 PLANLOCAL {"holgura": 0.243, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 16.005, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.5}
+22:04:45.56 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.798, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.4}
+22:04:45.70 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.246
+22:04:45.97 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:04:46.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:04:47.17 PLANLOCAL {"holgura": 0.289, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 20.321, "v_tope": 0.8, "v_motivo": "libre", "ms": 38.0}
+22:04:47.57 PLANLOCAL {"holgura": 0.281, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": true, "dist_meta": 1.388, "modo": "omni", "giro_rumbo": 20.04, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.6}
+22:04:48.20 ESTADO    pos (1.52, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:04:49.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:50.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.261
+22:04:51.26 PLANLOCAL {"holgura": 0.267, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.592, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.9}
+22:04:51.36 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.377, "modo": "omni", "giro_rumbo": 15.741, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.7}
+22:04:51.97 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.976, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 35.8}
+22:04:52.66 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 20.041, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.6}
+22:04:52.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:04:53.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:04:53.26 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.687, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.9}
+22:04:53.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:04:53.73 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:04:53.73 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:04:53.90 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:04:54.86 ROS-WARN  [go2_patas] no llega /lowstate: sin IMU del cuerpo FAST-LIO no arranca (cable? DDS?)
+22:04:55.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:04:55.70 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 2.5 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:04:58.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.8 s
+22:04:58.20 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 5.0 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:00.20 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 7.0 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:02.70 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 9.5 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 [VIEJO 2.7 s] | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:03.46 ROS-WARN  [go2_aruco] CAMARA: sin imagen: el videohub contesta con error 0. 'go2v2 camara' lo prueba
+22:05:03.51 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 6.8 s
+22:05:03.51 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 9.8 s
+22:05:05.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 11.8 s
+22:05:05.20 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 12.0 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:05.86 ROS-WARN  [go2_patas] no llega /lowstate: sin IMU del cuerpo FAST-LIO no arranca (cable? DDS?)
+22:05:07.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 13.8 s
+22:05:07.70 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 14.5 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:09.70 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 16.5 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:10.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 16.8 s
+22:05:12.20 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 19.0 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:13.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 19.8 s
+22:05:14.20 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 21.0 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:15.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 21.8 s
+22:05:16.20 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 23.0 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:17.01 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 23.8 s
+22:05:18.70 ESTADO    pos (1.53, 0.04) rumbo -79° [odom VIEJA 25.5 s] | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+22:05:19.57 ROS-WARN  [laserMapping] go2: 26.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:05:19.61 ROS-WARN  [go2_mapa_denso] la nube de Point-LIO se corto 26 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:05:19.62 ROS-WARN  [go2_mapa_denso] MAPA DENSO GUARDADO: /root/.go2_v2/mapas/denso_20261125_215951_tramo1.pcd (95888 puntos, 12.9 x 8.7 x 2.7 m, 0.0 s). Verlo: go2v3 ver
+22:05:19.68 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": 0.0, "puede_girar": true, "dist_meta": 1.388, "modo": "omni", "giro_rumbo": 14.639, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 46.3}
+22:05:19.78 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": 0.0, "puede_girar": true, "dist_meta": 1.4, "modo": "omni", "giro_rumbo": 15.676, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 44.7}
+22:05:19.90 GUARDIAN  {"omni": "usando (rumbo -61)"}
+22:05:20.19 TERRENO   {"nubes": 6, "ms": 14.5, "escaleras": 0, "sin_datos": 16, "puntos": 1546, "bordes": 5, "bloque": 16, "piso_robot": -0.25, "recordados": 0, "reflejos": 51, "celdas_reflejo": 0, "bordes_sueltos": 8, "caida": "a 0.80 m, 0.5 m de ancho, sin ver el fondo"}
+22:05:20.47 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.394, "modo": "omni", "giro_rumbo": 15.998, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.7}
+22:05:20.70 ESTADO    pos (1.51, 0.05) rumbo -78° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.254
+22:05:20.90 GUARDIAN  {"omni": "usando (rumbo -62)"}
+22:05:21.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:05:22.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.253
+22:05:23.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:05:23.46 PLANLOCAL {"holgura": 0.255, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.565, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.6}
+22:05:23.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:05:24.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:05:24.46 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.419, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.8}
+22:05:24.79 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:05:24.86 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.746, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.0}
+22:05:25.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:05:25.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:25.46 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.385, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.8}
+22:05:25.90 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:05:25.96 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 13.415, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.0}
+22:05:26.36 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.423, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.9}
+22:05:26.40 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:05:26.66 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 13.686, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 31.9}
+22:05:26.86 PLANLOCAL {"holgura": 0.256, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 13.612, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.0}
+22:05:26.90 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:05:27.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.252
+22:05:27.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:28.87 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 20.182, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.4}
+22:05:28.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:05:29.06 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 20.028, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.4}
+22:05:29.57 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 20.017, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 42.5}
+22:05:29.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:05:29.86 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 19.941, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.7}
+22:05:31.46 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.762, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.4}
+22:05:31.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:32.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.259
+22:05:32.26 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 16.114, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.2}
+22:05:32.86 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.376, "modo": "omni", "giro_rumbo": 16.062, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.0}
+22:05:33.76 PLANLOCAL {"holgura": 0.271, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.65, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.7}
+22:05:34.26 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.353, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.0}
+22:05:34.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.256
+22:05:34.78 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:05:34.78 PLANLOCAL {"holgura": 0.254, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.718, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 51.4}
+22:05:35.56 PLANLOCAL {"holgura": 0.243, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.699, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 30.6}
+22:05:35.87 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 20.016, "v_tope": 0.4, "v_motivo": "escalon", "ms": 36.7}
+22:05:35.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:05:36.06 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.876, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.9}
+22:05:36.26 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.843, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.9}
+22:05:36.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:37.18 PLANLOCAL {"holgura": 0.264, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.807, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 47.4}
+22:05:37.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.264
+22:05:37.96 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 16.08, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 34.0}
+22:05:39.26 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.764, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.2}
+22:05:39.36 PLANLOCAL {"holgura": 0.245, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.715, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.0}
+22:05:39.46 PLANLOCAL {"holgura": 0.243, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.87, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.7}
+22:05:39.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.246
+22:05:39.97 PLANLOCAL {"holgura": 0.248, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.485, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 42.3}
+22:05:40.07 PLANLOCAL {"holgura": 0.242, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 13.285, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.0}
+22:05:40.40 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:05:40.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:05:40.97 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.623, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.7}
+22:05:41.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:41.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.242
+22:05:41.78 PLANLOCAL {"holgura": 0.242, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.382, "modo": "omni", "giro_rumbo": 15.901, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 51.2}
+22:05:42.06 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 19.844, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.4}
+22:05:42.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:05:44.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:05:44.88 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:05:45.09 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.822, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 61.2}
+22:05:45.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:45.77 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.391, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.1}
+22:05:45.87 PLANLOCAL {"holgura": 0.25, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.63, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.7}
+22:05:45.96 PLANLOCAL {"holgura": 0.253, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 15.355, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.0}
+22:05:46.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:05:46.90 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:05:47.76 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.493, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.4}
+22:05:47.87 PLANLOCAL {"holgura": 0.252, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.35, "v_tope": 0.4, "v_motivo": "escalon", "ms": 37.8}
+22:05:47.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:48.06 PLANLOCAL {"holgura": 0.249, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.381, "modo": "omni", "giro_rumbo": 15.53, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 30.5}
+22:05:48.70 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.246
+22:05:48.78 PLANLOCAL {"holgura": 0.246, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 15.739, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 44.7}
+22:05:49.09 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 19.862, "v_tope": 0.4, "v_motivo": "escalon", "ms": 58.7}
+22:05:49.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:05:49.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:50.26 PLANLOCAL {"holgura": 0.263, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.523, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.3}
+22:05:50.47 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.247, "v_tope": 0.4, "v_motivo": "escalon", "ms": 35.1}
+22:05:50.76 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": 15.398, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.7}
+22:05:50.90 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:05:51.20 ESTADO    pos (1.53, 0.05) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.257
+22:05:51.26 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 15.595, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.3}
+22:05:51.40 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:51.96 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.38, "modo": "omni", "giro_rumbo": 15.836, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 33.8}
+22:05:52.66 PLANLOCAL {"holgura": 0.235, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.378, "modo": "omni", "giro_rumbo": 16.062, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.3}
+22:05:53.20 ESTADO    pos (1.53, 0.04) rumbo -79° | meta a 2.89 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+22:05:53.40 GUARDIAN  {"omni": "usando (rumbo -59)"}
+22:05:53.47 PLANLOCAL {"holgura": 0.265, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.383, "modo": "omni", "giro_rumbo": 15.643, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 34.8}
+22:05:53.90 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:05:53.96 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.127, "v_tope": 0.4, "v_motivo": "escalon", "ms": 33.2}
+22:05:54.06 PLANLOCAL {"holgura": 0.259, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.379, "modo": "omni", "giro_rumbo": 16.071, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 29.5}
+22:05:54.90 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:05:54.98 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:05:55.17 PLANLOCAL {"holgura": 0.258, "motivo": "ok", "largo": 1.16, "giro": 0.0, "puede_girar": true, "dist_meta": 1.384, "modo": "omni", "giro_rumbo": 13.801, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.8}
+22:05:55.20 ESTADO    pos (1.52, 0.04) rumbo -79° | meta a 2.90 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=el SLAM se movio 0.37 m en 1.0 s y las patas 0.21 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.258

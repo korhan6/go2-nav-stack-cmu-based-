@@ -1,0 +1,19 @@
+# probar_giro go2_20261104_224843 Thu Nov  5 01:30:37 AM -05 2026
+=== 22:48_como_ahora | rviz:=false calib_perro:=true
+    ? (sin estado del SLAM en /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true)
+    (cortes 'no coinciden': 0)
+=== 22:48_piso_0.8 | rviz:=false calib_perro:=true piso_r:=0.8
+    ? (sin estado del SLAM en /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true_piso_r-0.8)
+    (cortes 'no coinciden': 0)
+=== 22:48_piso_1.2 | rviz:=false calib_perro:=true piso_r:=1.2
+    ? (sin estado del SLAM en /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true_piso_r-1.2)
+    (cortes 'no coinciden': 0)
+=== 00:48_como_ahora | rviz:=false calib_perro:=true
+    ? (sin estado del SLAM en /home/korhan/.go2_v2/reproceso/go2_20261105_004850_rviz-false_calib_perro-true)
+    (cortes 'no coinciden': 0)
+=== 00:48_piso_0.8 | rviz:=false calib_perro:=true piso_r:=0.8
+    ? (sin estado del SLAM en /home/korhan/.go2_v2/reproceso/go2_20261105_004850_rviz-false_calib_perro-true_piso_r-0.8)
+    (cortes 'no coinciden': 0)
+=== 00:48_piso_1.2 | rviz:=false calib_perro:=true piso_r:=1.2
+    ? (sin estado del SLAM en /home/korhan/.go2_v2/reproceso/go2_20261105_004850_rviz-false_calib_perro-true_piso_r-1.2)
+    (cortes 'no coinciden': 0)

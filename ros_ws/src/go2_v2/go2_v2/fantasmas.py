@@ -4,11 +4,15 @@
   terrainAnalysisExt la leen en vez de la cruda; Point-LIO, FAR y el mapa siguen con la cruda)
 
 Regla (go2_v2/filtros.py): un punto cerca del perro se queda solo si en su vecindario de 30x30x30 cm
-hubo al menos 'min_puntos' puntos en las ultimas 'ventana' s. Lo real se repite nube tras nube en el
-mismo lugar; el ruido no. El piso nunca se toca (ver filtros.py). activo:=false -> pasa todo igual.
-Estado (JSON 1 Hz) en /go2/fantasmas_estado: puntos que entran, fantasmas sacados, ms.
-Calibracion: si existe ~/.go2_v2/fantasmas.yaml ('go2v2 calibrar-fantasmas') usa su min_puntos y ventana
-en vez de los del launch. /go2/fantasmas_recargar la vuelve a leer sin relanzar.
+hubo al menos 'min_puntos' puntos en las ultimas 'ventana' s (el punto mismo cuenta). Lo real se repite
+nube tras nube en el mismo lugar; el ruido no. El piso nunca se toca (ver filtros.py). activo:=false ->
+pasa todo igual. Estado (JSON 1 Hz) en /go2/fantasmas_estado: puntos que entran, fantasmas sacados, ms.
+
+27/10: SUAVE por defecto (min_puntos 2 = solo se va un punto sin NADA alrededor). Los fantasmas venian
+del domo del L1 sucio; limpio, un filtro fuerte se comia paredes ralas (lejos o de costado).
+Calibracion: ~/.go2_v2/fantasmas.yaml ('go2v2 calibrar-fantasmas') ya NO se usa sola: la que habia se
+hizo con el domo sucio. usar_calibracion:=true la vuelve a usar; /go2/fantasmas_recargar (lo llama
+'go2v2 calibrar-fantasmas' al terminar) la lee y la activa sin relanzar.
 """
 import os
 import array
@@ -32,13 +36,22 @@ class Fantasmas(Node):
         super().__init__("go2_fantasmas")
         P = self.declare_parameter
         self.activo = bool(P("activo", True).value)
-        self.f = FiltroFantasmas(tam=float(P("voxel", 0.1).value), min_puntos=int(P("min_puntos", 5).value),
+        self.f = FiltroFantasmas(tam=float(P("voxel", 0.1).value), min_puntos=int(P("min_puntos", 2).value),
                                  ventana=float(P("ventana", 0.5).value), radio=float(P("radio", 4.0).value),
                                  z_min_rel=float(P("z_min_rel", -0.2).value))
         self.archivo = os.path.expanduser(str(P("calibracion", "~/.go2_v2/fantasmas.yaml").value))
-        self.usar_calibracion = bool(P("usar_calibracion", True).value)
+        self.usar_calibracion = bool(P("usar_calibracion", False).value)
         self.calibrado = None
         self.cargar_calibracion()
+        # 08/11: medidas_robot.py (FANTASMAS_*) manda sobre el launch y la calibracion; se relee solo cada 3 s
+        self.base_med = None
+        self.vigia = None
+        try:
+            from .huella import Vigia
+            self.vigia = Vigia()
+            self.create_timer(3.0, self.revisar_medidas)
+        except ImportError:
+            pass
         from std_srvs.srv import Trigger
         self.create_service(Trigger, "/go2/fantasmas_recargar", self.srv_recargar)
         self.centro = None
@@ -70,13 +83,44 @@ class Fantasmas(Node):
                                    % (self.archivo, self.f.min_puntos, self.f.ventana))
             return True
         except FileNotFoundError:
-            self.get_logger().info("fantasmas sin calibrar (min_puntos %d, ventana %.2f s): 'go2v2 calibrar-fantasmas'"
+            self.get_logger().info("fantasmas sin calibrar (min_puntos %d, ventana %.2f s)"
                                    % (self.f.min_puntos, self.f.ventana))
         except Exception as e:      # archivo roto: sigue con los valores del launch
             self.get_logger().warn("no pude leer %s (%s): sigo con min_puntos %d" % (self.archivo, e, self.f.min_puntos))
         return False
 
+    def revisar_medidas(self):
+        # 09/11: un valor raro en medidas_robot.py nunca puede tumbar el nodo (si se cae, el perro no se mueve)
+        try:
+            self._revisar_medidas()
+        except Exception as e:  # noqa: BLE001
+            self.get_logger().error('medidas_robot.py / huella: no pude aplicar (%s: %s); sigo con lo de antes'
+                                    % (type(e).__name__, e))
+
+    def _revisar_medidas(self):
+        p = self.vigia.cambio()
+        for av in self.vigia.avisos:
+            self.get_logger().warn(av)
+        self.vigia.avisos = []
+        if p is None:
+            return
+        if self.base_med is None:      # lo de antes (launch o calibracion) la primera vez
+            self.base_med = {"FANTASMAS_ACTIVO": self.activo, "FANTASMAS_MIN_PUNTOS": self.f.min_puntos,
+                             "FANTASMAS_VENTANA": self.f.ventana, "FANTASMAS_VOXEL": self.f.tam}
+        med = p.get("_medidas", {})
+        v = lambda k: med.get(k, self.base_med[k])
+        self.activo = bool(v("FANTASMAS_ACTIVO"))
+        self.f.min_puntos = int(v("FANTASMAS_MIN_PUNTOS"))
+        self.f.ventana = float(v("FANTASMAS_VENTANA"))
+        tam = float(v("FANTASMAS_VOXEL"))
+        if tam != self.f.tam:
+            self.f.tam, self.f.hist = tam, []      # las claves viejas eran de otro voxel
+        self.get_logger().info("fantasmas (medidas_robot.py): %s, min %d puntos en %.2f s, voxel %.2f m" % (
+            "ACTIVO" if self.activo else "apagado", self.f.min_puntos, self.f.ventana, self.f.tam))
+
     def srv_recargar(self, _req, res):
+        # pedirlo es usarla: la calibracion recien hecha ('go2v2 calibrar-fantasmas') manda desde ahora
+        self.usar_calibracion = True
         res.success = self.cargar_calibracion()
         res.message = ("min_puntos %d, ventana %.2f s" % (self.f.min_puntos, self.f.ventana) if res.success
                        else "sin calibracion en %s" % self.archivo)

@@ -1,0 +1,604 @@
+21:28:50.32 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261125_212850.log (trabado = 6 s sin avanzar 10 cm con meta)
+21:28:50.33 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+21:28:50.49 ROS-INFO  [go2_patas] autocalibracion: cargada de /root/.go2_v2/autocalib.yaml: escala patas adelante 1.18, lado 1.06, giro 1.02; atraso IMU cuerpo -0 ms
+21:28:50.50 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+21:28:50.50 ROS-INFO  [go2_patas] go2_patas: IMU del cuerpo -> /go2/imu_cuerpo (FAST-LIO), /go2/quieto (ZUPT), /go2/mapa_ok
+21:28:50.54 ROS-INFO  [go2_fantasmas] go2_fantasmas ACTIVO: /registered_scan -> /registered_scan_limpia (min 2 puntos en 0.5 s, radio 4.0 m)
+21:28:50.57 ROS-WARN  [go2_guardian] RAGE auto: pasa a Rage cuando el perfil deja ir a >= 1.0 m/s y vuelve a FreeWalk debajo de 0.7
+21:28:50.66 ROS-INFO  [go2_terreno] go2_terreno listo: escalones de hasta 22 cm se pisan, mas es borde; escalera = 2+ escalones de 12+ cm (las bajadas las baja go2_escaleras en reversa)
+21:28:50.66 ROS-INFO  [go2_escaleras] go2_escaleras ACTIVO: sube de frente, baja en REVERSA (v 0.20 m/s, giro a 0.60 m del borde)
+21:28:50.66 ROS-WARN  [go2_sensores] rango del L1: la tabla de calibrar-ancho (51 cm +9.6, 76 cm -1.6) NO se usa (tabla_rango:=true para usarla)
+21:28:50.66 ROS-ERROR [go2_sensores] rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+21:28:50.66 ROS-WARN  [go2_sensores] calibracion del L1 (/root/.go2_v2/calib_lidar.yaml): montaje corregido rolido -0.41, cabeceo 0.58, rumbo -0.00 grados; sesgo del rango 0.0 cm
+21:28:50.67 ROS-WARN  [go2_sensores] RANGO del L1 corregido (/root/.go2_v2/rango_l1.yaml): real = 0.631 x medido +0.173 m (a 1 m: 0.80, a 3 m: 2.07)
+21:28:50.68 ROS-INFO  [go2_guardian] freno de cercania con el cuerpo de 70 x 33 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12...
+21:28:50.68 ROS-INFO  [go2_guardian] go2_guardian listo: /cmd_vel -> perro (Move a 50 Hz, StopMove si la orden se vence 0.25 s). PS4: CRUZ acostar, TRIANGULO levantar, CIRCULO pausa, SHARE+CUADRADO bloquear, SHARE+CIRCULO recuperar (CUADRADO = ir a la escalera y PS = ir a la base: go2_aruco)
+21:28:50.68 ROS-INFO  [go2_sensores] NIVELADO (inicio): vertical de la IMU del cuerpo (/lowstate) para Point-LIO; IMU del L1 rotada 58.6 grados (medida contra la IMU del cuerpo (/root/.go2_v2/imu_rot.yaml))
+21:28:50.68 ESC-ESTADO {"estado": "libre", "motivo": ""}
+21:28:50.72 ROS-INFO  [go2_sensores] go2_sensores listo: /utlidar/cloud + /utlidar/imu -> marco 'body' (Point-LIO)
+21:28:50.74 ROS-INFO  [go2_planlocal] cuerpo: circulos de 16.5 cm, centros a +18.5 / -18.5 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+21:28:50.74 ROS-INFO  [go2_planlocal] go2_planlocal listo: 3 circulos, holgura_min 0.05 m, camino cortado en la meta, para (camino de 1 punto) si no hay camino. OMNI: esquiva de costado (dirDiffThre omni 1.40)
+21:28:50.81 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+21:28:50.82 ROS-WARN  [go2_guardian] PARO: todavia no llega la nube del lidar (Point-LIO iria a ciegas)
+21:28:50.84 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+21:28:51.07 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+21:28:51.16 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+21:28:51.50 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+21:28:51.62 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+21:28:51.72 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+21:28:51.73 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+21:28:53.23 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.9 grados contra la IMU del cuerpo (sesgo -0.00 -0.15 -0.01 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+21:28:53.24 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.25 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.26 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.27 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.28 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.29 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.30 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.31 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.32 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.33 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.34 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.35 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.36 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.37 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.37 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+21:28:53.38 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.39 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.40 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.41 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.42 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.43 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.44 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.45 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.46 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:28:53.50 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+21:28:53.66 GUARDIAN  {"parado_por": null}
+21:29:02.64 META      nueva meta x=6.20 y=0.66 (a 6.17 m)
+21:29:02.65 META      nueva meta x=6.20 y=0.66 (a 6.17 m)
+21:29:02.80 WAYPOINT  x=0.91 y=0.15
+21:29:02.82 ESTADO    pos (0.06, 0.03) rumbo 2° | meta a 6.17 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: sin_meta holgura 0.0
+21:29:02.84 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 15.0, "puede_girar": true, "dist_meta": 1.161, "modo": "omni", "giro_rumbo": 4.326, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 29.6}
+21:29:03.07 METAS     {"planificador": "propio", "modo": "propio", "meta": [6.200858116149902, 0.6596935987472534, 0.06721893697977066], "distancia": 6.47, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false, "ruta_m": 6.72}
+21:29:03.16 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo 7)"}
+21:29:03.37 ROS-WARN  [go2_guardian] MARCHA: RAGE (rage auto, tope 1.00 m/s)
+21:29:03.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": -15.0, "puede_girar": true, "dist_meta": 0.995, "modo": "omni", "giro_rumbo": -5.952, "v_tope": 1.527, "v_motivo": "curva", "ms": 31.7}
+21:29:03.66 GUARDIAN  {"marcha": "rage", "omni": "usando (rumbo -1)"}
+21:29:04.16 GUARDIAN  {"quieto_patas": true}
+21:29:04.66 GUARDIAN  {"omni": "usando (rumbo -0)"}
+21:29:05.16 GUARDIAN  {"omni": "usando (rumbo -1)"}
+21:29:05.32 ESTADO    pos (0.21, 0.10) rumbo 7° | meta a 6.02 m | cmd_vel vx 2.49 vy -0.40 wz -0.24 | guardian: orden [2.488, -0.401, -0.24] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:05.98 ROS-ERROR [go2_guardian] RAGE: 1.5 s con la orden a 1.53 m/s y el perro se movio 2 cm: tampoco camina con las palancas virtuales (rt/wirelesscontroller; el control de Unitree prendido las pisa?). Vuelvo a FreeWalk y apago Rage hasta relanzar
+21:29:05.99 ROS-WARN  [go2_guardian] MARCHA: normal (FreeWalk) - Rage no camina
+21:29:06.16 GUARDIAN  {"quieto_patas": false, "marcha": "normal", "omni": "usando (rumbo -0)"}
+21:29:06.66 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo -1)"}
+21:29:07.16 GUARDIAN  {"quieto_patas": false}
+21:29:07.82 ESTADO    pos (0.47, 0.04) rumbo 2° | meta a 5.76 m | cmd_vel vx 1.67 vy -0.21 wz -0.19 | guardian: orden [1.343, -0.214, -0.237] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:07.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.72, "giro": 0.0, "puede_girar": true, "dist_meta": 0.753, "modo": "omni", "giro_rumbo": -1.201, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 34.5}
+21:29:08.00 WAYPOINT  x=1.44 y=0.14
+21:29:08.16 GUARDIAN  {"omni": "usando (rumbo 6)"}
+21:29:08.24 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.84, "giro": 0.0, "puede_girar": true, "dist_meta": 0.841, "modo": "omni", "giro_rumbo": 0.943, "v_tope": 2.5, "v_motivo": "libre", "ms": 28.1}
+21:29:08.41 WAYPOINT  x=1.90 y=0.30
+21:29:08.45 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": -15.0, "puede_girar": true, "dist_meta": 1.127, "modo": "omni", "giro_rumbo": 5.929, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 35.1}
+21:29:08.60 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1 hasta ahora
+21:29:08.67 GUARDIAN  {"omni": "usando (rumbo 8)"}
+21:29:08.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": 15.0, "puede_girar": true, "dist_meta": 1.008, "modo": "omni", "giro_rumbo": 2.844, "v_tope": 0.7, "v_motivo": "subiendo", "ms": 35.6}
+21:29:09.17 GUARDIAN  {"omni": "usando (rumbo 19)"}
+21:29:09.47 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": -30.0, "puede_girar": true, "dist_meta": 0.989, "modo": "omni", "giro_rumbo": 1.139, "v_tope": 0.4, "v_motivo": "escalon", "ms": 52.0}
+21:29:09.55 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": -30.0, "puede_girar": true, "dist_meta": 0.962, "modo": "omni", "giro_rumbo": 2.437, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 34.5}
+21:29:09.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": -45.0, "puede_girar": true, "dist_meta": 0.879, "modo": "omni", "giro_rumbo": 8.139, "v_tope": 0.4, "v_motivo": "curva", "ms": 31.1}
+21:29:09.81 WAYPOINT  x=2.34 y=0.24
+21:29:09.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": -15.0, "puede_girar": true, "dist_meta": 1.051, "modo": "omni", "giro_rumbo": 10.908, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 32.1}
+21:29:10.16 GUARDIAN  {"omni": "usando (rumbo 32)"}
+21:29:10.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.84, "giro": -30.0, "puede_girar": true, "dist_meta": 0.829, "modo": "omni", "giro_rumbo": -7.92, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 34.2}
+21:29:10.32 ESTADO    pos (1.99, -0.08) rumbo 21° | meta a 4.27 m | cmd_vel vx 2.38 vy -0.84 wz -0.51 | guardian: orden [2.434, 0.652, 0.393] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:10.35 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.76, "giro": -45.0, "puede_girar": true, "dist_meta": 0.758, "modo": "omni", "giro_rumbo": -9.225, "v_tope": 0.509, "v_motivo": "curva", "ms": 30.9}
+21:29:10.40 WAYPOINT  x=2.80 y=0.20
+21:29:10.45 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": -30.0, "puede_girar": true, "dist_meta": 1.116, "modo": "omni", "giro_rumbo": -7.657, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 36.7}
+21:29:10.64 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.96, "giro": -30.0, "puede_girar": true, "dist_meta": 0.987, "modo": "omni", "giro_rumbo": -19.82, "v_tope": 0.7, "v_motivo": "subiendo", "ms": 29.1}
+21:29:10.67 GUARDIAN  {"omni": "usando (rumbo 2)"}
+21:29:10.80 WAYPOINT  x=3.13 y=-0.05
+21:29:11.24 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.92, "giro": 0.0, "puede_girar": true, "dist_meta": 0.918, "modo": "omni", "giro_rumbo": -9.859, "v_tope": 1.527, "v_motivo": "curva", "ms": 29.9}
+21:29:11.48 PLANLOCAL {"holgura": 0.05, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.727, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 69.8}
+21:29:11.48 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+21:29:11.57 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 3 ms, rotacion 4 grados (eje [-0.27, 0.96, -0.02]), el L1 mide el giro +8.7 %
+21:29:11.59 PLANLOCAL {"holgura": -0.013, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.656, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 73.5}
+21:29:11.61 WAYPOINT  x=3.69 y=-0.15
+21:29:11.65 PLANLOCAL {"holgura": -0.143, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": false, "dist_meta": 1.073, "modo": "cerca", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 37.9}
+21:29:11.66 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+21:29:12.05 PLANLOCAL {"holgura": -0.083, "motivo": "ok", "largo": 1.2, "giro": -105.0, "puede_girar": false, "dist_meta": 0.984, "modo": "cerca", "v_tope": 0.35, "v_motivo": "subiendo", "ms": 36.4}
+21:29:12.15 PLANLOCAL {"holgura": -0.083, "motivo": "ok", "largo": 1.28, "giro": -105.0, "puede_girar": false, "dist_meta": 0.992, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 35.6}
+21:29:12.26 PLANLOCAL {"holgura": -0.066, "motivo": "ok", "largo": 1.04, "giro": -60.0, "puede_girar": false, "dist_meta": 1.001, "modo": "cerca", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 43.7}
+21:29:12.35 PLANLOCAL {"holgura": 0.061, "motivo": "ok", "largo": 1.24, "giro": -120.0, "puede_girar": true, "dist_meta": 1.001, "modo": "cerca", "v_tope": 0.35, "v_motivo": "subiendo", "ms": 35.1}
+21:29:12.45 PLANLOCAL {"holgura": 0.044, "motivo": "ok", "largo": 1.28, "giro": 120.0, "puede_girar": false, "dist_meta": 1.021, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 34.6}
+21:29:12.55 PLANLOCAL {"holgura": 0.059, "motivo": "ok", "largo": 1.32, "giro": 120.0, "puede_girar": true, "dist_meta": 1.039, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 33.5}
+21:29:12.82 ESTADO    pos (2.95, -0.25) rumbo -6° | meta a 3.37 m | cmd_vel vx -0.07 vy 1.56 wz 0.61 | guardian: orden [-0.104, 1.877, 0.611] parado_por=None freno=None | planlocal: ok holgura 0.041
+21:29:12.96 ROS-WARN  [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (PATINA: Unitree dice 0.58 m en 1.0 s y el lidar 0.21 m): FAST-LIO solo con el lidar
+21:29:13.45 PLANLOCAL {"holgura": 0.048, "motivo": "ok", "largo": 1.32, "giro": 105.0, "puede_girar": true, "dist_meta": 1.039, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "curva", "ms": 36.2}
+21:29:13.66 PLANLOCAL {"holgura": 0.063, "motivo": "ok", "largo": 1.32, "giro": 105.0, "puede_girar": true, "dist_meta": 1.04, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 42.8}
+21:29:14.77 PLANLOCAL {"holgura": 0.042, "motivo": "ok", "largo": 1.32, "giro": 60.0, "puede_girar": true, "dist_meta": 1.039, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "curva", "ms": 54.9}
+21:29:15.32 ESTADO    pos (2.77, 0.06) rumbo 67° | meta a 3.48 m | cmd_vel vx 2.39 vy 0.79 wz 0.48 | guardian: orden [2.064, 1.225, 0.611] parado_por=None freno=None | planlocal: ok holgura 0.053
+21:29:15.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": -90.0, "puede_girar": true, "dist_meta": 1.036, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 35.2}
+21:29:16.60 WAYPOINT  x=4.11 y=0.15
+21:29:16.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": -75.0, "puede_girar": true, "dist_meta": 1.174, "modo": "omni", "giro_rumbo": -66.256, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 36.6}
+21:29:16.66 GUARDIAN  {"omni": "usando (rumbo -1)"}
+21:29:16.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": -45.0, "puede_girar": true, "dist_meta": 1.108, "modo": "omni", "giro_rumbo": -55.528, "v_tope": 0.4, "v_motivo": "escalon", "ms": 32.9}
+21:29:17.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": -60.0, "puede_girar": true, "dist_meta": 1.055, "modo": "omni", "giro_rumbo": -52.917, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 35.3}
+21:29:17.16 GUARDIAN  {"omni": "usando (rumbo -3)"}
+21:29:17.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.96, "giro": -45.0, "puede_girar": true, "dist_meta": 0.994, "modo": "omni", "giro_rumbo": -44.924, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.9}
+21:29:17.67 GUARDIAN  {"omni": "usando (rumbo 2)"}
+21:29:17.79 WAYPOINT  x=4.51 y=0.05
+21:29:17.82 ESTADO    pos (3.59, 0.15) rumbo 25° | meta a 2.66 m | cmd_vel vx 2.35 vy -0.90 wz -0.55 | guardian: orden [1.94, -1.12, -0.611] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:18.00 ROS-WARN  [go2_metas] la meta (6.20, 0.66) no se alcanza (escalera, pared, algo cerrado): voy lo mas cerca que se puede, a 1.2 m de ella
+21:29:18.16 GUARDIAN  {"omni": "usando (rumbo 3)"}
+21:29:18.46 PLANLOCAL {"holgura": 0.036, "motivo": "ok", "largo": 1.16, "giro": 90.0, "puede_girar": false, "dist_meta": 0.965, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 43.3}
+21:29:18.55 PLANLOCAL {"holgura": -0.014, "motivo": "ok", "largo": 1.28, "giro": 90.0, "puede_girar": false, "dist_meta": 0.911, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 39.6}
+21:29:18.66 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+21:29:18.76 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.88, "giro": 0.0, "puede_girar": true, "dist_meta": 0.88, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 41.4}
+21:29:19.40 WAYPOINT  x=4.92 y=0.25
+21:29:19.59 WAYPOINT  x=4.95 y=0.25
+21:29:19.74 PLANLOCAL {"holgura": 0.119, "motivo": "ok", "largo": 0.76, "giro": -15.0, "puede_girar": true, "dist_meta": 1.032, "modo": "omni", "giro_rumbo": 2.869, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.6}
+21:29:19.82 ESTADO    pos (4.25, 0.10) rumbo 9° | meta a 2.03 m | cmd_vel vx 2.52 vy -0.08 wz -0.05 | guardian: orden [2.52, -0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.119
+21:29:20.17 GUARDIAN  {"omni": "usando (rumbo 12)"}
+21:29:20.96 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 0.56, "giro": -15.0, "puede_girar": true, "dist_meta": 0.81, "modo": "omni", "giro_rumbo": -0.319, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 40.7}
+21:29:21.05 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 1.164, "yaw": 0.307, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [5.185, 0.763], "piso": -0.254, "huella": null, "fondo_visto": false, "t": 1795642161.0234456}
+21:29:21.05 ROS-INFO  [go2_terreno] escalera: bajada a 1.16 m (0 escalones de ~15 cm, ancho 0.4 m)
+21:29:21.05 PLANLOCAL {"holgura": 0.118, "motivo": "ok", "largo": 0.52, "giro": -15.0, "puede_girar": true, "dist_meta": 0.797, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.509, "v_motivo": "curva", "ms": 37.5}
+21:29:21.08 ROS-WARN  [go2_escaleras] CAIDA a 1.16 m (no veo el fondo): me acerco, giro 180 y la bajo en reversa como una escalera
+21:29:21.08 ESC-ESTADO {"estado": "acercar", "motivo": "", "tipo": "bajada", "borde": [5.185, 0.763], "yaw": 0.307, "u": -1.16, "v": -0.34, "en_escalera": false, "rolido": -0.1, "cabeceo": -4.8, "corr_rumbo": 0.0, "vista": {"tipo": "bajada", "dist": 1.164, "escalones": 0, "escalon": 0.15}}
+21:29:21.10 ROS-WARN  [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (maniobra de escalera): FAST-LIO solo con el lidar
+21:29:21.15 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 0.52, "giro": 0.0, "puede_girar": true, "dist_meta": 0.776, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.4, "v_motivo": "escalon", "ms": 34.5}
+21:29:21.16 GUARDIAN  {"escalera": true, "omni": "como antes (pasillo / sin rumbo)"}
+21:29:21.62 TERRENO   {"nubes": 15, "ms": 19.7, "escaleras": 1, "bordes_sueltos": 7, "sin_datos": 8, "puntos": 4531, "bordes": 8, "bloque": 188, "piso_robot": -0.257, "recordados": 134, "reflejos": 13, "celdas_reflejo": 0, "caida": "a 0.91 m, 0.4 m de ancho, sin ver el fondo"}
+21:29:21.63 ESC-ESTADO {"estado": "acercar", "motivo": "", "tipo": "bajada", "borde": [5.1864258549999995, 0.771193201], "yaw": 0.307, "u": -1.09, "v": -0.33, "en_escalera": false, "rolido": -1.1, "cabeceo": -3.7, "corr_rumbo": 0.0, "vista": {"tipo": "bajada", "dist": 0.911, "escalones": 0, "escalon": 0.15}}
+21:29:21.82 ESTADO    pos (4.55, 0.24) rumbo 18° | meta a 1.70 m | cmd_vel vx 2.51 vy 0.18 wz 0.11 | guardian: orden [2.51, 0.221, 0.132] parado_por=None freno=None | planlocal: ok holgura 0.105
+21:29:22.06 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.901, "yaw": -0.0367, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [5.207, 0.921], "piso": -0.254, "huella": null, "fondo_visto": false, "t": 1795642162.045715}
+21:29:22.13 ESC-ESTADO {"estado": "acercar", "motivo": "", "tipo": "bajada", "borde": [5.201894942990426, 0.9013793254331143], "yaw": 0.307, "u": -1.1, "v": -0.42, "en_escalera": false, "rolido": -1.5, "cabeceo": -3.8, "corr_rumbo": 0.0, "vista": {"tipo": "bajada", "dist": 0.901, "escalones": 0, "escalon": 0.15}}
+21:29:22.28 ROS-WARN  [go2_escaleras] escalera: palancas: manda la persona (estaba en 'acercar')
+21:29:22.28 ESC-ESTADO {"estado": "libre", "motivo": "palancas: manda la persona", "vista": {"tipo": "bajada", "dist": 0.99, "escalones": 0, "escalon": 0.15}}
+21:29:22.59 WAYPOINT  x=4.95 y=0.35
+21:29:22.63 TERRENO   {"nubes": 15, "ms": 15.5, "escaleras": 1, "bordes_sueltos": 4, "sin_datos": 18, "puntos": 4099, "bordes": 10, "bloque": 198, "piso_robot": -0.255, "recordados": 108, "reflejos": 12, "celdas_reflejo": 0, "caida": "a 0.90 m, 0.4 m de ancho, sin ver el fondo"}
+21:29:22.63 ESC-ESTADO {"estado": "libre", "motivo": "palancas: manda la persona", "vista": {"tipo": "bajada", "dist": 0.901, "escalones": 0, "escalon": 0.15}}
+21:29:22.64 PLANLOCAL {"holgura": 0.097, "motivo": "ok", "largo": 0.48, "giro": 45.0, "puede_girar": true, "dist_meta": 0.724, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.4, "v_motivo": "curva", "ms": 29.8}
+21:29:22.66 GUARDIAN  {"manual": true, "escalera": false}
+21:29:22.79 WAYPOINT  x=4.95 y=0.25
+21:29:22.86 PLANLOCAL {"holgura": 0.084, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.733, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.4, "v_motivo": "escalon", "ms": 42.8}
+21:29:23.11 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.901, "yaw": -0.0257, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [5.204, 0.932], "piso": -0.255, "huella": null, "fondo_visto": false, "t": 1795642163.086734}
+21:29:23.25 PLANLOCAL {"holgura": 0.087, "motivo": "ok", "largo": 0.64, "giro": -30.0, "puede_girar": true, "dist_meta": 0.858, "modo": "omni", "giro_rumbo": -8.487, "v_tope": 0.4, "v_motivo": "curva", "ms": 29.6}
+21:29:23.65 PLANLOCAL {"holgura": 0.103, "motivo": "ok", "largo": 0.72, "giro": -15.0, "puede_girar": true, "dist_meta": 0.979, "modo": "omni", "giro_rumbo": -7.593, "v_tope": 0.4, "v_motivo": "escalon", "ms": 30.5}
+21:29:23.79 WAYPOINT  x=4.95 y=0.35
+21:29:23.85 PLANLOCAL {"holgura": 0.155, "motivo": "ok", "largo": 0.88, "giro": 45.0, "puede_girar": true, "dist_meta": 1.065, "modo": "omni", "giro_rumbo": -0.549, "v_tope": 0.4, "v_motivo": "curva", "ms": 31.1}
+21:29:23.85 ESCALERA  ve: {"tipo": null, "t": 1795642163.8302557}
+21:29:24.04 PLANLOCAL {"holgura": 0.168, "motivo": "ok", "largo": 0.88, "giro": 30.0, "puede_girar": true, "dist_meta": 1.118, "modo": "omni", "giro_rumbo": 0.516, "v_tope": 0.4, "v_motivo": "escalon", "ms": 24.6}
+21:29:24.13 ESC-ESTADO {"estado": "libre", "motivo": "palancas: manda la persona"}
+21:29:24.32 ESTADO    pos (4.07, 0.07) rumbo 23° | meta a 2.21 m | cmd_vel vx -2.50 vy 0.00 wz 0.00 | guardian: orden [-2.5, 0.0, 0.0] parado_por=None freno=None | planlocal: ok holgura 0.231
+21:29:24.44 PLANLOCAL {"holgura": 0.261, "motivo": "ok", "largo": 0.96, "giro": 0.0, "puede_girar": true, "dist_meta": 1.248, "modo": "omni", "giro_rumbo": 2.211, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 29.2}
+21:29:24.66 GUARDIAN  {"manual": false}
+21:29:24.74 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": true, "dist_meta": 1.308, "modo": "omni", "giro_rumbo": 3.26, "v_tope": 0.4, "v_motivo": "escalon", "ms": 29.4}
+21:29:24.84 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": -15.0, "puede_girar": true, "dist_meta": 1.316, "modo": "omni", "giro_rumbo": 2.238, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 27.3}
+21:29:25.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": -15.0, "puede_girar": true, "dist_meta": 1.334, "modo": "omni", "giro_rumbo": 1.022, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.0}
+21:29:25.66 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo 25)"}
+21:29:26.66 GUARDIAN  {"omni": "usando (rumbo 12)"}
+21:29:26.82 ESTADO    pos (3.94, 0.04) rumbo 26° | meta a 2.35 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:26.99 META      nueva meta x=-0.15 y=-0.93 (a 4.21 m)
+21:29:27.00 META      nueva meta x=-0.15 y=-0.93 (a 4.21 m)
+21:29:27.07 METAS     {"planificador": "propio", "modo": "propio", "meta": [-0.14618515968322754, -0.9324182271957397, 0.0937860906124115], "distancia": 3.91, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 36, "celdas_fantasma": 105, "explorando": false}
+21:29:27.16 GUARDIAN  {"quieto_patas": false}
+21:29:27.20 WAYPOINT  x=2.50 y=-0.10
+21:29:27.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 135.0, "puede_girar": true, "dist_meta": 1.18, "modo": "omni", "giro_rumbo": 154.72, "v_tope": 0.502, "v_motivo": "subiendo", "ms": 31.4}
+21:29:27.44 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.24, "giro": 135.0, "puede_girar": true, "dist_meta": 1.223, "modo": "omni", "giro_rumbo": 156.506, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 29.1}
+21:29:27.66 GUARDIAN  {"omni": "usando (rumbo 178)"}
+21:29:27.86 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 150.0, "puede_girar": true, "dist_meta": 1.225, "modo": "omni", "giro_rumbo": 150.434, "v_tope": 0.7, "v_motivo": "subiendo", "ms": 42.9}
+21:29:28.16 GUARDIAN  {"omni": "usando (rumbo 179)"}
+21:29:28.56 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.24, "giro": 135.0, "puede_girar": true, "dist_meta": 1.229, "modo": "omni", "giro_rumbo": 138.906, "v_tope": 1.527, "v_motivo": "curva", "ms": 41.6}
+21:29:28.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 135.0, "puede_girar": true, "dist_meta": 1.226, "modo": "omni", "giro_rumbo": 137.767, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 33.2}
+21:29:28.66 GUARDIAN  {"omni": "usando (rumbo 180)"}
+21:29:29.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 135.0, "puede_girar": true, "dist_meta": 1.225, "modo": "omni", "giro_rumbo": 133.169, "v_tope": 2.371, "v_motivo": "llegando", "ms": 30.7}
+21:29:29.16 GUARDIAN  {"omni": "usando (rumbo -178)"}
+21:29:29.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 120.0, "puede_girar": true, "dist_meta": 1.225, "modo": "omni", "giro_rumbo": 128.394, "v_tope": 1.527, "v_motivo": "curva", "ms": 34.5}
+21:29:29.32 ESTADO    pos (3.89, 0.24) rumbo 58° | meta a 4.20 m | cmd_vel vx 0.00 vy 0.00 wz 0.61 | guardian: orden [0.0, 0.0, 0.611] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:29.56 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 120.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 117.029, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 43.3}
+21:29:29.75 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 105.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 111.076, "v_tope": 1.527, "v_motivo": "curva", "ms": 34.1}
+21:29:30.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 105.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 104.842, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 31.1}
+21:29:30.36 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 90.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 98.723, "v_tope": 1.527, "v_motivo": "curva", "ms": 44.3}
+21:29:30.66 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 90.0, "puede_girar": true, "dist_meta": 1.226, "modo": "omni", "giro_rumbo": 90.602, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 43.3}
+21:29:30.95 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 90.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 80.285, "v_tope": 1.527, "v_motivo": "curva", "ms": 34.4}
+21:29:31.15 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 75.0, "puede_girar": true, "dist_meta": 1.223, "modo": "omni", "giro_rumbo": 73.418, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 38.8}
+21:29:31.36 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 60.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 68.447, "v_tope": 1.527, "v_motivo": "curva", "ms": 41.5}
+21:29:31.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 60.0, "puede_girar": true, "dist_meta": 1.223, "modo": "omni", "giro_rumbo": 59.902, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 38.6}
+21:29:31.82 ESTADO    pos (3.53, 0.22) rumbo 129° | meta a 3.86 m | cmd_vel vx 0.45 vy 0.71 wz 0.61 | guardian: orden [0.26, 0.45, 0.611] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:31.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 45.0, "puede_girar": true, "dist_meta": 1.223, "modo": "omni", "giro_rumbo": 52.748, "v_tope": 1.527, "v_motivo": "curva", "ms": 33.5}
+21:29:32.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 45.0, "puede_girar": true, "dist_meta": 1.224, "modo": "omni", "giro_rumbo": 44.847, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 31.0}
+21:29:32.10 ROS-WARN  [go2_patas] GIRO EN EL SITIO (120 grados): el SLAM movio el centro 8 cm (termino a 8), las patas 21 cm; el SLAM giro -1.5 % contra la IMU del cuerpo (IMU L1/cuerpo +2.3 %); circulo del L1 28 cm; patas a FAST-LIO 100 % -> el perro DE VERDAD no gira sobre su centro (las patas tambien dicen 21 cm): no es el SLAM
+21:29:32.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": true, "dist_meta": 1.176, "modo": "omni", "giro_rumbo": 37.917, "v_tope": 1.527, "v_motivo": "curva", "ms": 38.8}
+21:29:32.46 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": 30.0, "puede_girar": true, "dist_meta": 1.09, "modo": "omni", "giro_rumbo": 30.039, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 41.0}
+21:29:32.56 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": 15.0, "puede_girar": true, "dist_meta": 1.02, "modo": "omni", "giro_rumbo": 25.603, "v_tope": 1.527, "v_motivo": "curva", "ms": 43.8}
+21:29:32.62 TERRENO   {"nubes": 9, "ms": 17.1, "escaleras": 1, "bordes_sueltos": 4, "sin_datos": 6, "puntos": 3135, "bordes": 21, "bloque": 6, "piso_robot": -0.271, "recordados": 654, "reflejos": 45, "celdas_reflejo": 5, "caida": "a 1.06 m, 0.4 m de ancho, 14 cm abajo"}
+21:29:32.66 GUARDIAN  {"omni": "usando (rumbo -179)"}
+21:29:32.75 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.88, "giro": 15.0, "puede_girar": true, "dist_meta": 0.918, "modo": "omni", "giro_rumbo": 17.843, "v_tope": 1.727, "v_motivo": "subiendo", "ms": 38.8}
+21:29:32.95 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.72, "giro": 0.0, "puede_girar": true, "dist_meta": 0.754, "modo": "omni", "giro_rumbo": 13.197, "v_tope": 1.527, "v_motivo": "curva", "ms": 30.7}
+21:29:32.99 WAYPOINT  x=2.09 y=-0.11
+21:29:33.15 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": -15.0, "puede_girar": true, "dist_meta": 1.022, "modo": "omni", "giro_rumbo": 6.113, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 37.8}
+21:29:33.17 GUARDIAN  {"omni": "usando (rumbo 180)"}
+21:29:33.39 WAYPOINT  x=1.59 y=-0.15
+21:29:33.44 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.157, "modo": "omni", "giro_rumbo": -0.83, "v_tope": 0.7, "v_motivo": "subiendo", "ms": 28.6}
+21:29:33.66 GUARDIAN  {"omni": "usando (rumbo 178)"}
+21:29:34.15 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": -15.0, "puede_girar": true, "dist_meta": 1.061, "modo": "omni", "giro_rumbo": 7.379, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 39.4}
+21:29:34.16 GUARDIAN  {"omni": "usando (rumbo -175)"}
+21:29:34.26 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.011, "modo": "omni", "giro_rumbo": 10.457, "v_tope": 0.7, "v_motivo": "subiendo", "ms": 42.6}
+21:29:34.32 ESTADO    pos (2.15, 0.01) rumbo 179° | meta a 2.48 m | cmd_vel vx 2.50 vy 0.34 wz 0.20 | guardian: orden [2.516, -0.136, -0.081] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:29:34.45 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.8, "giro": -15.0, "puede_girar": true, "dist_meta": 0.811, "modo": "omni", "giro_rumbo": 10.53, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.9}
+21:29:34.66 GUARDIAN  {"omni": "usando (rumbo -171)"}
+21:29:34.70 ROS-WARN  [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (PATINA: Unitree dice 1.31 m en 1.0 s y el lidar 0.52 m): FAST-LIO solo con el lidar
+21:29:34.95 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.8, "giro": 15.0, "puede_girar": true, "dist_meta": 0.824, "modo": "omni", "giro_rumbo": 11.542, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 31.1}
+21:29:35.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.88, "giro": -15.0, "puede_girar": true, "dist_meta": 0.862, "modo": "omni", "giro_rumbo": 6.242, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.6}
+21:29:35.16 GUARDIAN  {"omni": "usando (rumbo -165)"}
+21:29:35.55 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 2.803, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 35.6}
+21:29:35.65 ROS-WARN  [go2_guardian] ERROR: el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+21:29:35.65 ROS-WARN  [go2_guardian] PARO: el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+21:29:35.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.24, "giro": -15.0, "puede_girar": true, "dist_meta": 1.237, "modo": "omni", "giro_rumbo": -0.605, "v_tope": 0.4, "v_motivo": "escalon", "ms": 38.3}
+21:29:35.66 GUARDIAN  {"parado_por": "el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "salto": "el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "omni": "usando (rumbo -167)"}
+21:29:35.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.36, "giro": 0.0, "puede_girar": true, "dist_meta": 1.365, "modo": "omni", "giro_rumbo": 8.691, "v_tope": 0.5, "v_motivo": "subiendo", "ms": 38.6}
+21:29:36.00 WAYPOINT  x=1.99 y=-0.11
+21:29:36.16 GUARDIAN  {"omni": "usando (rumbo -152)"}
+21:29:36.19 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 100 hasta ahora
+21:29:36.64 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.52, "giro": 0.0, "puede_girar": true, "dist_meta": 1.522, "modo": "omni", "giro_rumbo": 12.614, "v_tope": 1.527, "v_motivo": "curva", "ms": 29.6}
+21:29:36.66 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo -151)"}
+21:29:36.82 ESTADO    pos (3.07, 0.49) rumbo -163° | meta a 3.52 m | cmd_vel vx 2.50 vy 0.29 wz 0.18 | guardian: orden [2.506, 0.262, 0.156] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: ok holgura 0.3
+21:29:36.83 WAYPOINT  x=2.39 y=-0.01
+21:29:36.96 ROS-WARN  [go2_guardian] ACOSTADO: no camina hasta 'levantar' (L1+TRIANGULO o go2v2 levantar)
+21:29:37.16 GUARDIAN  {"acostado": true, "slam_dudoso": true, "omni": "usando (rumbo -152)"}
+21:29:37.66 GUARDIAN  {"quieto_patas": false}
+21:29:38.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.13, "modo": "omni", "giro_rumbo": 15.014, "v_tope": 0.6, "v_motivo": "esquivando", "ms": 33.2}
+21:29:38.31 ROS-INFO  [go2_patas] altura del cuerpo 0.22 m: ECHADO -> pose del SLAM congelada
+21:29:38.36 ROS-WARN  [laserMapping] go2: perro echado / levantandose: pose congelada en (3.09, 0.51)
+21:29:38.44 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.24, "giro": -15.0, "puede_girar": true, "dist_meta": 1.143, "modo": "omni", "giro_rumbo": 16.189, "v_tope": 0.509, "v_motivo": "curva", "ms": 29.7}
+21:29:38.66 GUARDIAN  {"omni": "usando (rumbo -154)"}
+21:29:39.31 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:29:39.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:29:39.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:39.66 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+21:29:40.16 GUARDIAN  {"quieto_patas": true}
+21:29:41.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:43.32 TRABADO   ============================================================
+21:29:43.32 TRABADO   7 s sin avanzar 10 cm con la meta puesta
+21:29:43.32 TRABADO   pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:43.32 TRABADO   guardian (hace 0.2 s): {"acostado": true, "sentado": false, "bloqueado": false, "pausa": false, "inclinado": false, "vel_max": 2.5, "cruceta_vel": false, "moviendo": false, "orden": [0.0, 0.0, 0.0], "orden_hace_s": 0.01, "cmd_hz": 50, "move_hz": 0, "stops": 7, "vencidas": 0, "evasion_unitree": false, "manual": false, "parado_por": "el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "edad_odom_s": 0.02, "slam_dudoso": true, "slam_corrido": null, "salto": "el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)", "vueltas": null, "incoherente": null, "freno_nube": 0, "deriva": null, "no_gira": null, "quieto_patas": true, "ubicacion": null, "piso_nube": -0.231, "meta_m": 3.834, "en_meta": false, "freno": null, "omni": "como antes (pasillo / sin rumbo)", "perfil": "tope de siempre", "escalera": false, "marcha": "normal", "marcha_por": "Rage no camina", "modo_robot": 1001, "docking": false, "orden_docking": null, "terreno_hace_s": 4.85, "lidar_hace_s": 4.87}
+21:29:43.32 TRABADO   planlocal (hace 0.0 s): {"motivo": "sin_terreno", "holgura": 0.0}
+21:29:43.32 TRABADO   metas (hace 0.2 s): {"planificador": "propio", "modo": "propio", "meta": [-0.14618515968322754, -0.9324182271957397, 0.0937860906124115], "distancia": 3.83, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 108, "celdas_fantasma": 110, "explorando": false, "ruta_m": 3.73}
+21:29:43.32 TRABADO   ultimo aviso: [go2_patas] GIRO EN EL SITIO (120 grados): el SLAM movio el centro 8 cm (termino a 8), las patas 21 cm; el SLAM giro -1.5 % contra la IMU del cuerpo (IMU L1/cuerpo +2.3 %); circulo del L1 28 cm; patas a FAST-LIO 100 % -> el perro DE VERDAD no gira sobre su centro (las patas tambien dicen 21 cm): no es el SLAM
+21:29:43.32 TRABADO   ultimo aviso: [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (PATINA: Unitree dice 1.31 m en 1.0 s y el lidar 0.52 m): FAST-LIO solo con el lidar
+21:29:43.32 TRABADO   ultimo aviso: [go2_guardian] ERROR: el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+21:29:43.32 TRABADO   ultimo aviso: [go2_guardian] PARO: el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset)
+21:29:43.32 TRABADO   ultimo aviso: [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 100 hasta ahora
+21:29:43.32 TRABADO   ultimo aviso: [go2_guardian] ACOSTADO: no camina hasta 'levantar' (L1+TRIANGULO o go2v2 levantar)
+21:29:43.32 TRABADO   ultimo aviso: [laserMapping] go2: perro echado / levantandose: pose congelada en (3.09, 0.51)
+21:29:43.32 TRABADO   ultimo aviso: [go2_planlocal] planlocal: quieto (sin_terreno)
+21:29:43.32 TRABADO   ============================================================
+21:29:43.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:45.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:46.43 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:47.13 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:47.59 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:47.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:48.43 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:48.72 ROS-WARN  [go2_sensores] el MAPA esta inclinado 8.5 grados respecto de la gravedad hace 10 s. Con el perro PARADO y quieto: go2v2 slam-reset
+21:29:48.95 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:49.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:50.31 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:29:50.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:29:51.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+21:29:52.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.6 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:29:53.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.0 s
+21:29:54.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 5.1 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:29:55.15 ROS-WARN  [laserMapping] go2: 5.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:55.21 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:29:55.21 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:29:56.20 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:56.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:29:56.71 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:29:56.72 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:56.81 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:29:56.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:29:56.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:59.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:29:59.47 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:29:59.92 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:01.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:03.31 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:30:03.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:30:03.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:30:04.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+21:30:05.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 3.1 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:30:06.35 ROS-WARN  [laserMapping] go2: 3.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:06.41 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:30:06.41 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:30:08.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:09.75 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:10.31 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:30:10.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:30:10.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:30:11.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+21:30:12.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.6 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:30:14.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 4.6 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:30:14.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.0 s
+21:30:15.79 ROS-ERROR [go2_sensores] el reloj del perro SALTO (6.0 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+21:30:15.80 ROS-WARN  [laserMapping] go2: 5.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:15.81 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:30:15.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:30:16.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:18.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:20.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:23.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:25.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:27.17 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:27.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:30:27.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:30:27.74 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:27.81 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:30:27.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:30:27.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:29.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:31.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:33.56 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:34.10 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:34.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:36.12 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:36.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:39.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:40.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:30:40.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:30:41.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+21:30:41.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 1.6 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:30:43.70 ROS-WARN  [laserMapping] go2: 3.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:30:43.72 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:30:43.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:30:44.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:46.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:48.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:50.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:51.72 ROS-WARN  [go2_sensores] el MAPA esta inclinado 8.4 grados respecto de la gravedad hace 60 s. Con el perro PARADO y quieto: go2v2 slam-reset
+21:30:52.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:54.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:57.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:30:58.01 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:30:58.01 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:30:58.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+21:30:59.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.4 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:01.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.3 s
+21:31:01.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 4.4 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:03.04 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:03.11 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:03.11 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:04.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:06.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:07.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:07.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:08.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+21:31:09.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.1 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:10.51 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:10.61 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:10.61 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:11.25 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:11.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:13.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:16.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:17.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:17.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:18.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+21:31:18.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 1.7 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:20.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.6 s
+21:31:20.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 3.7 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:22.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.6 s
+21:31:23.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 6.2 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:23.70 ROS-WARN  [laserMapping] go2: 6.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:23.81 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:23.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:24.85 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:25.35 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:25.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:27.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:28.08 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:28.61 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:28.62 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:28.64 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:28.71 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:28.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:29.41 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:29.42 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:30.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 1.4 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:30.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+21:31:32.41 ROS-WARN  [laserMapping] go2: 3.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:32.41 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:32.42 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:32.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:34.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:35.21 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:35.21 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:35.25 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:35.31 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:35.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:37.10 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:37.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:37.53 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:39.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:42.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:44.11 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:44.54 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:44.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:45.11 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:45.11 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:45.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+21:31:47.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.8 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:47.82 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:47.91 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:47.91 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:49.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:49.84 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:51.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:52.21 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:52.21 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:52.26 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:52.31 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:52.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:53.81 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:31:53.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:31:53.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:31:53.84 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:31:53.91 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:31:53.91 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:31:56.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:31:58.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:00.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:02.07 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:03.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:03.36 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:03.91 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:03.91 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:03.96 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:04.01 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:04.02 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:04.44 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:05.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:05.81 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:05.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:06.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+21:32:07.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.0 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:32:09.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 4.0 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:32:09.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.4 s
+21:32:10.87 ROS-WARN  [laserMapping] go2: 5.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:10.91 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:10.91 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:11.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:13.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:15.86 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:16.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:17.01 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:17.01 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:17.03 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:17.11 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:17.11 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:18.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:21.11 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:21.11 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:21.18 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:21.21 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:21.21 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:21.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:23.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:24.83 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:25.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:28.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:28.71 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:29.21 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:29.21 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:29.22 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:29.31 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:29.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:30.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:32.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:34.57 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:34.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:35.03 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:37.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:39.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:41.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:43.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:46.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:46.67 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:47.22 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:47.22 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:47.23 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:47.31 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:47.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:48.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:50.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:51.23 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:51.81 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:32:51.81 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:32:52.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+21:32:53.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.1 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:32:54.87 ROS-WARN  [laserMapping] go2: 3.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:32:54.91 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:32:54.91 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:32:55.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:32:57.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:00.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:02.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:04.69 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:05.14 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:05.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:07.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:33:07.71 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:33:07.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:33:08.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+21:33:09.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 2.7 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:33:10.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.6 s
+21:33:12.32 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 5.2 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:33:12.59 ROS-WARN  [laserMapping] go2: 5.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:12.61 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:33:12.62 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:33:14.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:16.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:16.90 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:17.41 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:33:17.42 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:33:17.43 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:17.51 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:33:17.51 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:33:18.71 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:33:18.71 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:33:18.76 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:18.81 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:33:18.82 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:33:18.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:20.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:22.70 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:22.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:23.22 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:33:23.22 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:33:23.23 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:23.32 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+21:33:23.32 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+21:33:24.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:27.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:29.00 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:29.79 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:29.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:32.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:34.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:36.18 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:36.70 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+21:33:36.82 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_terreno holgura 0.0
+21:33:39.31 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+21:33:39.31 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+21:33:39.32 ESTADO    pos (3.09, 0.51) rumbo -170° | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:33:39.72 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.0 s
+21:33:40.00 ROS-WARN  [go2_guardian] levantando
+21:33:40.16 GUARDIAN  {"acostado": false}
+21:33:41.16 GUARDIAN  {"quieto_patas": false}
+21:33:41.82 ESTADO    pos (3.09, 0.51) rumbo -170° [odom VIEJA 3.1 s] | meta a 3.54 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=el SLAM se movio 0.51 m en 1.0 s y las patas 0.46 m para el OTRO lado: el SLAM se perdio (la pose de RViz no es la del perro). Con el perro PARADO y quieto: SHARE + L1 (o go2v2 slam-reset) freno=None | planlocal: sin_pose holgura 0.0
+21:33:42.50 FIN       cierre

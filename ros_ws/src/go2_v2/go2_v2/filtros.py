@@ -84,44 +84,186 @@ class FiltroFantasmas(object):
 
 
 class AcumuladorMapa(object):
-    """Junta nubes en voxeles unicos de lado 'tam' (el mapa que se arma mientras camina)."""
+    """Junta nubes en voxeles de lado 'tam' (el mapa que se arma mientras camina) y CUENTA en cuantas nubes distintas
+    se vio cada voxel. 30/10: el L1 tira puntos sueltos (ruido, reflejos del domo, vidrios) que aparecen UNA vez; una
+    pared aparece nube tras nube. puntos(min_vistas=3) deja solo lo que se vio en 3+ nubes: el mapa limpio.
 
-    def __init__(self, tam=0.05, max_voxeles=5_000_000):
+    31/10 tarde: CELDAS. 'xq demora tanto haciendo el scan?': el L1 ve casi todo el piso a menos de 1 m (sesion
+    20261031_214749: de 492 puntos por barrido, 365 a < 1 m y solo 46 a > 2 m), asi que un voxel de 5 cm de una pared a
+    3 m tardaba 34 s (mediana) en juntar 5 vistas y el 72 % no llegaba nunca. Ahora tambien se cuenta en cuantas nubes se
+    vio cada CELDA de 'celda' m (3 voxeles de lado, 15 cm): un voxel se muestra si se vio en min_vistas nubes O si se vio
+    una vez y su celda en min_celda nubes. Una pared lejana junta vistas en la celda enseguida; un punto suelto de ruido
+    no (su celda tambien se ve una vez). Medido con esa sesion: las paredes aparecen al primer barrido (antes 24.5 s de
+    mediana), 3.2 veces mas pared, y lo que se agrega esta pegado a lo que ya habia (15 voxeles a mas de 30 cm del
+    mapa HD)."""
+
+    def __init__(self, tam=0.05, max_voxeles=5_000_000, celda=0.15):
         self.tam = float(tam)
         self.max_voxeles = int(max_voxeles)
-        self.claves = np.zeros(0, np.int64)
-        self.pendientes = []
-        self.lleno = False
+        # celda = k voxeles de lado (entero: los bordes de la celda coinciden con los de los voxeles); None/0 = sin celdas
+        self.k = max(1, int(round(float(celda) / self.tam))) if celda else 0
+        self.celda = self.k * self.tam
+        self.borrar()
 
     def agregar(self, xyz):
         if len(xyz):
-            self.pendientes.append(codificar(indices(xyz, self.tam)))
+            ijk = indices(xyz, self.tam)
+            self.pendientes.append(np.unique(codificar(ijk)))    # cada nube cuenta una vez
+            if self.k:
+                self.c_pendientes.append(np.unique(codificar(np.floor_divide(ijk, self.k))))
+
+    def _sumar(self, claves, cuentas, pendientes):
+        uk, cnt = np.unique(np.concatenate(pendientes), return_counts=True)
+        juntas = np.union1d(claves, uk)
+        if len(juntas) > self.max_voxeles:
+            # lleno: lo que ya estaba queda entero (sigue sumando vistas) y entra lo nuevo que quepa
+            nuevas = np.setdiff1d(uk, claves, assume_unique=True)
+            lugar = max(0, self.max_voxeles - len(claves))
+            juntas = np.union1d(claves, nuevas[:lugar])
+            self.lleno = True
+        c = np.zeros(len(juntas), np.int32)
+        if len(claves):
+            c[np.searchsorted(juntas, claves)] += cuentas
+        dentro = np.isin(uk, juntas, assume_unique=True)
+        c[np.searchsorted(juntas, uk[dentro])] += cnt[dentro].astype(np.int32)
+        return juntas, c
 
     def consolidar(self):
-        if not self.pendientes:
-            return len(self.claves)
-        nuevas = np.concatenate(self.pendientes)
-        self.pendientes = []
-        if self.lleno:
-            return len(self.claves)
-        self.claves = np.unique(np.concatenate([self.claves, nuevas]))
-        if len(self.claves) > self.max_voxeles:
-            self.claves = self.claves[:self.max_voxeles]
-            self.lleno = True
+        if self.pendientes:
+            viejas, fv = self.claves, self.fallas
+            vistas = np.unique(np.concatenate(self.pendientes))
+            self.claves, self.cuentas = self._sumar(self.claves, self.cuentas, self.pendientes)
+            # 01/11: las fallas (despejar) siguen a su voxel; lo que se volvio a ver vuelve a 0
+            f = np.zeros(len(self.claves), np.int16)
+            if len(viejas):
+                f[np.searchsorted(self.claves, viejas)] = fv
+            i = np.searchsorted(self.claves, vistas)
+            ok = i < len(self.claves)
+            i, v = i[ok], vistas[ok]
+            f[i[self.claves[i] == v]] = 0
+            self.fallas = f
+            self.pendientes = []
+        if self.c_pendientes:
+            self.c_claves, self.c_cuentas = self._sumar(self.c_claves, self.c_cuentas, self.c_pendientes)
+            self.c_pendientes = []
         return len(self.claves)
 
-    def puntos(self, tam_salida=None):
-        """Centros de los voxeles (m, float32). tam_salida > tam: version mas liviana (para RViz)."""
+    def visibles(self, min_vistas=1, min_celda=0):
+        """Mascara (sobre self.claves) de los voxeles a mostrar: vistos en >= min_vistas nubes, o (min_celda > 0) vistos y
+        con su celda vista en >= min_celda nubes."""
         self.consolidar()
+        ok = self.cuentas >= min_vistas
+        if min_celda and self.k and len(self.c_claves) and not ok.all():
+            resto = np.flatnonzero(~ok)
+            ck = codificar(np.floor_divide(decodificar(self.claves[resto]), self.k))
+            j = np.searchsorted(self.c_claves, ck)
+            j[j >= len(self.c_claves)] = 0
+            ok[resto[(self.c_claves[j] == ck) & (self.c_cuentas[j] >= min_celda)]] = True
+        return ok
+
+    def puntos(self, tam_salida=None, min_vistas=1, min_celda=0):
+        """Centros de los voxeles a mostrar (ver visibles) (m, float32). tam_salida > tam: mas liviano (RViz)."""
+        if min_vistas > 1 or min_celda:
+            ok = self.visibles(min_vistas, min_celda)          # (consolida: recien despues se lee self.claves)
+            claves = self.claves[ok]
+        else:
+            self.consolidar()
+            claves = self.claves
         if tam_salida and tam_salida > self.tam:
-            xyz = (decodificar(self.claves) + 0.5) * self.tam
+            xyz = (decodificar(claves) + 0.5) * self.tam
             claves = np.unique(codificar(indices(xyz, tam_salida)))
             return ((decodificar(claves) + 0.5) * tam_salida).astype(np.float32)
-        return ((decodificar(self.claves) + 0.5) * self.tam).astype(np.float32)
+        return ((decodificar(claves) + 0.5) * self.tam).astype(np.float32)
+
+    # 01/11: DESPEJAR LO QUE SE FUE. "me le pare al frente, y cuando me quite, me seguia viendo ahi": el mapa solo SUMABA
+    # (una persona quieta 1 s junta las 5 vistas y quedaba para siempre). Ahora cada rayo del L1 (del L1 al punto que vio)
+    # cruza voxeles VACIOS: si un voxel del mapa queda en el camino de un rayo es que ya no esta (una falla). Con 'fallas_max'
+    # fallas seguidas sin volver a verse, se borra. Para no comerse paredes: el rayo se corta 'margen' (o 'margen_rel' del
+    # largo) antes del punto (rayos rasantes a una pared lejana pasan pegados a la pared cercana), no cuenta el piso (todo
+    # rayo al piso pasa rasante por el piso de mas cerca) ni lo que esta al lado (en su misma capa) de algo que este rayo vio.
+    # Lo que el L1 no puede ver (fuera de su campo, detras de algo) no tiene rayos que lo crucen: queda como estaba.
+    def despejar(self, xyz, origen, piso_z, ciego=0.2, alcance=5.0, margen=0.25, margen_rel=0.12, sobre_piso=0.12,
+                 techo=2.0, fallas_max=2, max_rayos=2000, vecinos=True, rng=None):
+        """xyz: la nube de AHORA (marco del mapa), origen: el L1 en ese instante, piso_z: el piso bajo el perro.
+        Devuelve cuantos voxeles borro."""
+        if len(self.claves) == 0 or xyz is None or len(xyz) == 0 or piso_z is None:
+            return 0
+        o = np.asarray(origen, np.float64).reshape(3)
+        p = np.asarray(xyz, np.float64).reshape(-1, 3)
+        p = p[np.all(np.isfinite(p), axis=1)]
+        d = p - o
+        r = np.sqrt((d * d).sum(1))
+        fin = np.minimum(r - np.maximum(margen, margen_rel * r), alcance)
+        ok = fin > ciego
+        vistos = np.unique(codificar(indices(p, self.tam)))
+        if ok.any():
+            d, r, fin = d[ok], r[ok], fin[ok]
+            if len(d) > max_rayos:
+                sel = (rng or np.random.default_rng()).choice(len(d), max_rayos, replace=False)
+                d, r, fin = d[sel], r[sel], fin[sel]
+            u = d / r[:, None]
+            paso = 0.5 * self.tam
+            n = (np.floor((fin - ciego) / paso) + 1).astype(np.int64)
+            cual = np.repeat(np.arange(len(n)), n)
+            t = ciego + paso * (np.arange(int(n.sum())) - np.repeat(np.cumsum(n) - n, n))
+            q = o + u[cual] * t[:, None]
+            q = q[(q[:, 2] > piso_z + sobre_piso) & (q[:, 2] < piso_z + techo)]
+            cruzados = np.unique(codificar(indices(q, self.tam)))
+        else:
+            cruzados = np.zeros(0, np.int64)
+        if vecinos and len(vistos):     # al lado (misma capa) de lo que se vio ahora: no se toca
+            ijk = decodificar(vistos)
+            prot = np.unique(np.concatenate([codificar(ijk + (dx, dy, 0)) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]))
+        else:
+            prot = vistos
+        cruzados = np.setdiff1d(cruzados, prot, assume_unique=True)
+        en = self._donde(cruzados)
+        self.fallas[en] = np.minimum(self.fallas[en] + 1, 10000)
+        self.fallas[self._donde(vistos)] = 0
+        quitar = en[self.fallas[en] >= fallas_max]
+        if len(quitar):
+            self._quitar(quitar)
+        return int(len(quitar))
+
+    def _donde(self, claves, donde=None, pos=False):
+        """Indices (en 'donde', ordenado; por defecto self.claves) de las 'claves' que estan ahi. pos=True: en cambio, las
+        posiciones (en 'claves') de las que estan."""
+        donde = self.claves if donde is None else donde
+        claves = np.asarray(claves, np.int64)
+        if len(claves) == 0 or len(donde) == 0:
+            return np.zeros(0, np.int64)
+        i = np.searchsorted(donde, claves)
+        i[i >= len(donde)] = 0
+        esta = donde[i] == claves
+        return np.flatnonzero(esta) if pos else i[esta]
+
+    def _quitar(self, idx):
+        celdas = np.unique(codificar(np.floor_divide(decodificar(self.claves[idx]), self.k))) if self.k else None
+        queda = np.ones(len(self.claves), bool)
+        queda[idx] = False
+        self.claves, self.cuentas, self.fallas = self.claves[queda], self.cuentas[queda], self.fallas[queda]
+        if celdas is not None and len(self.c_claves):
+            # la celda sin ningun voxel: fuera (si no, un punto suelto de ruido ahi se mostraba enseguida: ver visibles)
+            k = self.k
+            offs = np.array([(a, b, c) for a in range(k) for b in range(k) for c in range(k)], np.int64)
+            vk = codificar((decodificar(celdas)[:, None, :] * k + offs[None]).reshape(-1, 3))
+            alguno = np.zeros(len(vk), bool)
+            alguno[self._donde(vk, pos=True)] = True
+            vacias = celdas[~alguno.reshape(len(celdas), -1).any(1)]
+            j = self._donde(vacias, self.c_claves)
+            if len(j):
+                queda = np.ones(len(self.c_claves), bool)
+                queda[j] = False
+                self.c_claves, self.c_cuentas = self.c_claves[queda], self.c_cuentas[queda]
 
     def borrar(self):
         self.claves = np.zeros(0, np.int64)
+        self.cuentas = np.zeros(0, np.int32)
+        self.fallas = np.zeros(0, np.int16)
         self.pendientes = []
+        self.c_claves = np.zeros(0, np.int64)
+        self.c_cuentas = np.zeros(0, np.int32)
+        self.c_pendientes = []
         self.lleno = False
 
 

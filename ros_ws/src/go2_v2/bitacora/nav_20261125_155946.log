@@ -1,0 +1,845 @@
+15:59:46.69 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261125_155946.log (trabado = 6 s sin avanzar 10 cm con meta)
+15:59:46.70 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+15:59:46.78 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+15:59:46.90 ROS-INFO  [go2_terreno] go2_terreno listo: escalones de hasta 22 cm se pisan, mas es borde; escalera = 2+ escalones de 12+ cm (las bajadas las baja go2_escaleras en reversa)
+15:59:46.92 ROS-WARN  [go2_sensores] rango del L1: la tabla de calibrar-ancho (51 cm +9.6, 76 cm -1.6) NO se usa (tabla_rango:=true para usarla)
+15:59:46.92 ROS-ERROR [go2_sensores] rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+15:59:46.92 ROS-WARN  [go2_sensores] calibracion del L1 (/root/.go2_v2/calib_lidar.yaml): montaje corregido rolido -0.41, cabeceo 0.58, rumbo -0.00 grados; sesgo del rango 0.0 cm
+15:59:46.92 ROS-WARN  [go2_sensores] RANGO del L1 corregido (/root/.go2_v2/rango_l1.yaml): real = 0.631 x medido +0.173 m (a 1 m: 0.80, a 3 m: 2.07)
+15:59:46.94 ROS-INFO  [go2_sensores] NIVELADO (inicio): vertical de la IMU del cuerpo (/lowstate) para Point-LIO; IMU del L1 rotada 58.3 grados (medida contra la IMU del cuerpo (/root/.go2_v2/imu_rot.yaml))
+15:59:46.99 ROS-INFO  [go2_sensores] go2_sensores listo: /utlidar/cloud + /utlidar/imu -> marco 'body' (Point-LIO)
+15:59:46.99 ROS-INFO  [go2_patas] autocalibracion: cargada de /root/.go2_v2/autocalib.yaml: escala patas adelante 1.16, lado 1.05, giro 1.01; atraso IMU cuerpo 3 ms
+15:59:46.99 ROS-INFO  [go2_patas] go2_patas: IMU del cuerpo -> /go2/imu_cuerpo (FAST-LIO), /go2/quieto (ZUPT), /go2/mapa_ok
+15:59:47.05 ROS-INFO  [go2_escaleras] go2_escaleras ACTIVO: sube de frente, baja en REVERSA (v 0.20 m/s, giro a 0.60 m del borde)
+15:59:47.05 ROS-INFO  [go2_guardian] freno de cercania con el cuerpo de 70 x 33 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12...
+15:59:47.06 ESC-ESTADO {"estado": "libre", "motivo": ""}
+15:59:47.06 ROS-INFO  [go2_guardian] go2_guardian listo: /cmd_vel -> perro (Move a 50 Hz, StopMove si la orden se vence 0.25 s). PS4: CRUZ acostar, TRIANGULO levantar, CIRCULO pausa, SHARE+CUADRADO bloquear, SHARE+CIRCULO recuperar (CUADRADO = ir a la escalera y PS = ir a la base: go2_aruco)
+15:59:47.08 ROS-INFO  [go2_fantasmas] go2_fantasmas ACTIVO: /registered_scan -> /registered_scan_limpia (min 2 puntos en 0.5 s, radio 4.0 m)
+15:59:47.12 ROS-INFO  [go2_planlocal] cuerpo: circulos de 16.5 cm, centros a +18.5 / -18.5 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+15:59:47.12 ROS-INFO  [go2_planlocal] go2_planlocal listo: 3 circulos, holgura_min 0.05 m, camino cortado en la meta, para (camino de 1 punto) si no hay camino. OMNI: esquiva de costado (dirDiffThre omni 1.40)
+15:59:47.20 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+15:59:47.23 ROS-WARN  [go2_guardian] PARO: todavia no llega la nube del lidar (Point-LIO iria a ciegas)
+15:59:47.24 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+15:59:47.39 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+15:59:47.52 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+15:59:47.85 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+15:59:47.98 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+15:59:47.99 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+15:59:47.99 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+15:59:49.49 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.9 grados contra la IMU del cuerpo (sesgo 0.11 -0.10 -0.01 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+15:59:49.50 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.51 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.52 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.53 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.54 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.55 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.56 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.57 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.58 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.59 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.60 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.61 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.62 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.63 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.64 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.65 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.66 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.67 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.68 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.69 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.70 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.71 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.72 ROS-WARN  [laserMapping] No point, skip this scan!
+
+15:59:49.76 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+15:59:49.98 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+15:59:50.02 GUARDIAN  {"parado_por": null}
+16:00:02.02 GUARDIAN  {"manual": true, "quieto_patas": false}
+16:00:02.60 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1 hasta ahora
+16:00:06.02 GUARDIAN  {"manual": false}
+16:00:06.52 GUARDIAN  {"manual": true}
+16:00:08.02 GUARDIAN  {"manual": false}
+16:00:08.52 GUARDIAN  {"manual": true}
+16:00:09.52 GUARDIAN  {"manual": false}
+16:00:10.52 GUARDIAN  {"manual": true}
+16:00:11.02 GUARDIAN  {"manual": false}
+16:00:12.02 GUARDIAN  {"quieto_patas": true}
+16:00:23.25 ROS-WARN  [go2_aruco] DOCKING: voy al punto guardado 'docking' (x 0.32, y -0.39)
+16:00:23.25 META      nueva meta x=0.32 y=-0.39 (a 0.00 m)
+16:00:23.27 ROS-WARN  [go2_aruco] DOCKING: veo el codigo 0 a 1.84 m: me acerco
+16:00:23.29 WAYPOINT  x=0.24 y=-0.68
+16:00:23.29 LLEGADA   llego en 0 s ({"d": 0.3, "llego": true})
+16:00:23.29 ROS-WARN  [go2_metas] llegue: a 0.30 m de la meta
+16:00:23.30 ROS-WARN  [go2_guardian] llego a la meta (a 0.30 m): quieto hasta otra meta
+16:00:23.31 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.0, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 12.0}
+16:00:23.38 METAS     {"planificador": "propio", "modo": "llego", "meta": [0.319, -0.386, 0.04542933791055056], "distancia": 0.3, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 25, "celdas_fantasma": 0, "explorando": false}
+16:00:23.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:00:23.53 GUARDIAN  {"quieto_patas": false, "en_meta": true, "docking": true}
+16:00:24.57 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 180.0, "puede_girar": true, "dist_meta": 0.265, "modo": "sin_camino_omni", "v_tope": 0.25, "v_motivo": "llegando", "ms": 68.9}
+16:00:24.64 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.28, "giro": 180.0, "puede_girar": true, "dist_meta": 0.307, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 41.9}
+16:00:25.18 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 19 cm adelante de la nariz, +14 cm de costado, 0.29 m de alto (nube L1), 19 cm adelante de la nariz, +13 cm de costado, 0.28 m de alto (nube L1), 19 cm adelante de la nariz, +13 cm de costado, 0.27 m de alto (nube L1), 19 cm adelante de la nariz, +13 cm de costado, 0.26 m de alto (nube L1), 19 cm adela...
+16:00:25.58 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:25.67 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.56, "giro": 180.0, "puede_girar": true, "dist_meta": 0.592, "modo": "sin_camino_omni", "v_tope": 0.347, "v_motivo": "llegando", "ms": 63.6}
+16:00:25.74 PLANLOCAL {"holgura": 0.086, "motivo": "ok", "largo": 0.76, "giro": 105.0, "puede_girar": true, "dist_meta": 0.61, "modo": "espera", "v_tope": 0.354, "v_motivo": "llegando", "ms": 33.6}
+16:00:26.02 GUARDIAN  {"freno": "adelante"}
+16:00:26.76 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 0.8, "giro": 105.0, "puede_girar": true, "dist_meta": 0.626, "modo": "sin_camino_omni", "v_tope": 0.361, "v_motivo": "llegando", "ms": 62.9}
+16:00:26.83 PLANLOCAL {"holgura": 0.096, "motivo": "ok", "largo": 0.8, "giro": 105.0, "puede_girar": true, "dist_meta": 0.625, "modo": "espera", "v_tope": 0.361, "v_motivo": "llegando", "ms": 31.6}
+16:00:27.03 GUARDIAN  {"freno": null}
+16:00:27.08 ROS-WARN  [go2_guardian] FRENO: algo a menos de 12 cm adelante del perro (el planificador queria ir para alla)
+16:00:27.13 PLANLOCAL {"holgura": 0.057, "motivo": "ok", "largo": 0.92, "giro": 90.0, "puede_girar": true, "dist_meta": 0.656, "modo": "cerca", "v_tope": 0.373, "v_motivo": "llegando", "ms": 30.6}
+16:00:27.18 ROS-WARN  [go2_guardian] DOCKING freno: 4 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 11 cm adelante de la nariz, +14 cm de costado, 0.28 m de alto (terreno), 13 cm adelante de la nariz, +13 cm de costado, 0.26 m de alto (terreno), 13 cm adelante de la nariz, +15 cm de costado, 0.25 m de alto (terreno), 14 cm adelante de la nariz, +13 cm de costado, 0.26 m de alto (terreno)
+16:00:27.73 PLANLOCAL {"holgura": 0.082, "motivo": "ok", "largo": 0.72, "giro": 120.0, "puede_girar": true, "dist_meta": 0.649, "modo": "espera", "v_tope": 0.37, "v_motivo": "llegando", "ms": 30.9}
+16:00:27.99 ROS-WARN  [go2_aruco] DOCKING: delante del codigo (7 cm y 5 grados de donde queria): lo miro quieto
+16:00:28.52 GUARDIAN  {"quieto_patas": true}
+16:00:28.77 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 0.72, "giro": 120.0, "puede_girar": true, "dist_meta": 0.635, "modo": "sin_camino_omni", "v_tope": 0.365, "v_motivo": "llegando", "ms": 66.6}
+16:00:28.83 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 0.72, "giro": 120.0, "puede_girar": true, "dist_meta": 0.636, "modo": "espera", "v_tope": 0.365, "v_motivo": "llegando", "ms": 27.0}
+16:00:29.02 ROS-WARN  [go2_aruco] DOCKING: medido (8 fotos, el codigo a 1.18 m, mira hacia: la camara (no es una pared derecha (3.4 cm de desparejo))). EJE de la caja: el codigo y el fondo (NO veo las paredes de los costados: pared izquierda de la caja despareja (2.2 cm); el codigo tiene que estar en el MEDIO del fondo). Me alineo afuera
+16:00:29.28 ROS-WARN  [go2_guardian] DOCKING freno: 4 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 7 cm adelante de la nariz, +16 cm de costado, 0.26 m de alto (terreno), 15 cm adelante de la nariz, +13 cm de costado, 0.27 m de alto (terreno), 17 cm adelante de la nariz, +11 cm de costado, 0.26 m de alto (terreno), 18 cm adelante de la nariz, +12 cm de costado, 0.25 m de alto (terreno)
+16:00:29.52 GUARDIAN  {"quieto_patas": false}
+16:00:29.68 ROS-WARN  [go2_guardian] FRENO: algo a menos de 8 cm adelante del perro (el planificador queria ir para alla)
+16:00:29.88 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.68, "giro": 120.0, "puede_girar": true, "dist_meta": 0.624, "modo": "sin_camino_omni", "v_tope": 0.36, "v_motivo": "llegando", "ms": 80.9}
+16:00:29.95 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.68, "giro": 120.0, "puede_girar": true, "dist_meta": 0.622, "modo": "espera", "v_tope": 0.359, "v_motivo": "llegando", "ms": 47.2}
+16:00:30.84 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:00:30.95 PLANLOCAL {"holgura": 0.114, "motivo": "ok", "largo": 0.68, "giro": 120.0, "puede_girar": true, "dist_meta": 0.619, "modo": "sin_camino_omni", "v_tope": 0.358, "v_motivo": "llegando", "ms": 52.2}
+16:00:31.04 PLANLOCAL {"holgura": 0.113, "motivo": "ok", "largo": 0.68, "giro": 120.0, "puede_girar": true, "dist_meta": 0.619, "modo": "espera", "v_tope": 0.358, "v_motivo": "llegando", "ms": 38.6}
+16:00:31.38 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 16 cm adelante de la nariz, +14 cm de costado, 0.26 m de alto (terreno), 18 cm adelante de la nariz, +12 cm de costado, 0.27 m de alto (terreno), 20 cm adelante de la nariz, +12 cm de costado, 0.31 m de alto (nube L1), 20 cm adelante de la nariz, +12 cm de costado, 0.31 m de alto (nube L1), 20 cm adela...
+16:00:31.79 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:32.02 GUARDIAN  {"freno": "adelante"}
+16:00:32.06 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.68, "giro": 120.0, "puede_girar": true, "dist_meta": 0.626, "modo": "sin_camino_omni", "v_tope": 0.361, "v_motivo": "llegando", "ms": 57.2}
+16:00:32.14 PLANLOCAL {"holgura": 0.107, "motivo": "ok", "largo": 0.68, "giro": 120.0, "puede_girar": true, "dist_meta": 0.624, "modo": "espera", "v_tope": 0.36, "v_motivo": "llegando", "ms": 36.6}
+16:00:32.52 GUARDIAN  {"freno": null}
+16:00:33.16 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 0.72, "giro": 120.0, "puede_girar": true, "dist_meta": 0.639, "modo": "sin_camino_omni", "v_tope": 0.366, "v_motivo": "llegando", "ms": 61.3}
+16:00:33.23 PLANLOCAL {"holgura": 0.067, "motivo": "ok", "largo": 0.72, "giro": 120.0, "puede_girar": true, "dist_meta": 0.657, "modo": "espera", "v_tope": 0.374, "v_motivo": "llegando", "ms": 28.6}
+16:00:33.33 PLANLOCAL {"holgura": 0.052, "motivo": "ok", "largo": 0.76, "giro": 120.0, "puede_girar": true, "dist_meta": 0.669, "modo": "cerca", "v_tope": 0.378, "v_motivo": "llegando", "ms": 28.5}
+16:00:33.38 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 3 cm adelante de la nariz, +16 cm de costado, 0.26 m de alto (terreno), 10 cm adelante de la nariz, +14 cm de costado, 0.27 m de alto (terreno), 12 cm adelante de la nariz, +12 cm de costado, 0.26 m de alto (terreno), 18 cm adelante de la nariz, +9 cm de costado, 0.26 m de alto (terreno), 19 cm adelant...
+16:00:33.44 PLANLOCAL {"holgura": 0.071, "motivo": "ok", "largo": 1.04, "giro": -105.0, "puede_girar": false, "dist_meta": 0.68, "modo": "cerca", "v_tope": 0.383, "v_motivo": "llegando", "ms": 33.9}
+16:00:33.63 PLANLOCAL {"holgura": 0.079, "motivo": "ok", "largo": 1.04, "giro": -105.0, "puede_girar": true, "dist_meta": 0.673, "modo": "cerca", "v_tope": 0.38, "v_motivo": "llegando", "ms": 31.5}
+16:00:33.83 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 0.92, "giro": -105.0, "puede_girar": true, "dist_meta": 0.656, "modo": "espera", "v_tope": 0.373, "v_motivo": "llegando", "ms": 26.7}
+16:00:34.88 PLANLOCAL {"holgura": 0.114, "motivo": "ok", "largo": 0.84, "giro": -105.0, "puede_girar": true, "dist_meta": 0.637, "modo": "sin_camino_omni", "v_tope": 0.365, "v_motivo": "llegando", "ms": 74.7}
+16:00:34.93 PLANLOCAL {"holgura": 0.114, "motivo": "ok", "largo": 0.84, "giro": -105.0, "puede_girar": true, "dist_meta": 0.636, "modo": "espera", "v_tope": 0.365, "v_motivo": "llegando", "ms": 32.7}
+16:00:35.39 ROS-WARN  [go2_guardian] DOCKING freno: 1 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 14 cm adelante de la nariz, +15 cm de costado, 0.27 m de alto (terreno)
+16:00:35.96 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.04, "giro": -105.0, "puede_girar": true, "dist_meta": 0.696, "modo": "sin_camino_omni", "v_tope": 0.389, "v_motivo": "llegando", "ms": 55.5}
+16:00:36.03 PLANLOCAL {"holgura": 0.125, "motivo": "ok", "largo": 1.04, "giro": -105.0, "puede_girar": true, "dist_meta": 0.699, "modo": "espera", "v_tope": 0.39, "v_motivo": "llegando", "ms": 33.1}
+16:00:37.02 GUARDIAN  {"quieto_patas": true}
+16:00:37.04 PLANLOCAL {"holgura": 0.119, "motivo": "ok", "largo": 0.92, "giro": 60.0, "puede_girar": true, "dist_meta": 0.656, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.373, "v_motivo": "llegando", "ms": 39.5}
+16:00:37.52 GUARDIAN  {"quieto_patas": false}
+16:00:37.78 ROS-WARN  [go2_guardian] DOCKING freno: 9 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 15 cm adelante de la nariz, +14 cm de costado, 0.30 m de alto (nube L1), 15 cm adelante de la nariz, +14 cm de costado, 0.30 m de alto (nube L1), 15 cm adelante de la nariz, +13 cm de costado, 0.29 m de alto (nube L1), 15 cm adelante de la nariz, +13 cm de costado, 0.29 m de alto (nube L1), 15 cm adela...
+16:00:38.33 ROS-WARN  [go2_guardian] FRENO: algo a menos de 7 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:38.46 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.671, "modo": "sin_camino_omni", "v_tope": 0.379, "v_motivo": "llegando", "ms": 57.4}
+16:00:38.53 PLANLOCAL {"holgura": 0.123, "motivo": "ok", "largo": 0.8, "giro": -135.0, "puede_girar": true, "dist_meta": 0.683, "modo": "espera", "v_tope": 0.384, "v_motivo": "llegando", "ms": 30.6}
+16:00:39.56 PLANLOCAL {"holgura": 0.156, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.667, "modo": "sin_camino_omni", "v_tope": 0.378, "v_motivo": "llegando", "ms": 54.3}
+16:00:39.63 PLANLOCAL {"holgura": 0.16, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.662, "modo": "espera", "v_tope": 0.376, "v_motivo": "llegando", "ms": 31.6}
+16:00:39.99 ROS-WARN  [go2_guardian] DOCKING freno: 7 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 17 cm adelante de la nariz, +13 cm de costado, 0.29 m de alto (nube L1), 17 cm adelante de la nariz, +13 cm de costado, 0.28 m de alto (nube L1), 18 cm adelante de la nariz, +14 cm de costado, 0.30 m de alto (nube L1), 19 cm adelante de la nariz, +14 cm de costado, 0.28 m de alto (nube L1), 19 cm adela...
+16:00:40.51 ROS-WARN  [go2_guardian] FRENO: algo a menos de 6 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:40.53 GUARDIAN  {"freno": "en diagonal"}
+16:00:40.65 PLANLOCAL {"holgura": 0.122, "motivo": "ok", "largo": 0.84, "giro": 60.0, "puede_girar": true, "dist_meta": 0.642, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.367, "v_motivo": "llegando", "ms": 43.6}
+16:00:40.78 ROS-WARN  [go2_guardian] FRENO: algo a menos de 7 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:40.97 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:00:40.97 PLANLOCAL {"holgura": 0.147, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.672, "modo": "sin_camino_omni", "v_tope": 0.379, "v_motivo": "llegando", "ms": 67.4}
+16:00:41.02 GUARDIAN  {"freno": null}
+16:00:41.03 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 0.8, "giro": -135.0, "puede_girar": true, "dist_meta": 0.695, "modo": "espera", "v_tope": 0.389, "v_motivo": "llegando", "ms": 27.0}
+16:00:42.03 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 0.92, "giro": 60.0, "puede_girar": true, "dist_meta": 0.657, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.374, "v_motivo": "llegando", "ms": 25.0}
+16:00:42.08 ROS-WARN  [go2_guardian] DOCKING freno: 9 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 16 cm adelante de la nariz, +12 cm de costado, 0.29 m de alto (nube L1), 16 cm adelante de la nariz, +12 cm de costado, 0.28 m de alto (nube L1), 16 cm adelante de la nariz, +12 cm de costado, 0.27 m de alto (nube L1), 16 cm adelante de la nariz, +12 cm de costado, 0.26 m de alto (nube L1), 16 cm adela...
+16:00:42.38 ROS-WARN  [go2_guardian] FRENO: algo a menos de 7 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:42.53 GUARDIAN  {"freno": "en diagonal"}
+16:00:42.66 PLANLOCAL {"holgura": 0.121, "motivo": "ok", "largo": 1.04, "giro": -90.0, "puede_girar": true, "dist_meta": 0.689, "modo": "sin_camino_omni", "v_tope": 0.386, "v_motivo": "llegando", "ms": 60.9}
+16:00:42.74 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 1.04, "giro": -90.0, "puede_girar": true, "dist_meta": 0.701, "modo": "espera", "v_tope": 0.391, "v_motivo": "llegando", "ms": 35.3}
+16:00:43.02 GUARDIAN  {"freno": null}
+16:00:43.74 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 0.92, "giro": 60.0, "puede_girar": true, "dist_meta": 0.659, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.375, "v_motivo": "llegando", "ms": 36.9}
+16:00:43.89 ROS-WARN  [go2_guardian] FRENO: algo a menos de 8 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:44.08 ROS-WARN  [go2_guardian] DOCKING freno: 8 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 13 cm adelante de la nariz, +12 cm de costado, 0.29 m de alto (nube L1), 13 cm adelante de la nariz, +12 cm de costado, 0.28 m de alto (nube L1), 13 cm adelante de la nariz, +11 cm de costado, 0.28 m de alto (nube L1), 13 cm adelante de la nariz, +11 cm de costado, 0.27 m de alto (nube L1), 13 cm adela...
+16:00:44.16 PLANLOCAL {"holgura": 0.142, "motivo": "ok", "largo": 1.04, "giro": -90.0, "puede_girar": true, "dist_meta": 0.674, "modo": "sin_camino_omni", "v_tope": 0.38, "v_motivo": "llegando", "ms": 59.6}
+16:00:44.25 PLANLOCAL {"holgura": 0.127, "motivo": "ok", "largo": 1.04, "giro": -90.0, "puede_girar": true, "dist_meta": 0.687, "modo": "espera", "v_tope": 0.386, "v_motivo": "llegando", "ms": 46.5}
+16:00:45.23 PLANLOCAL {"holgura": 0.137, "motivo": "ok", "largo": 1.0, "giro": 60.0, "puede_girar": true, "dist_meta": 0.667, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.377, "v_motivo": "llegando", "ms": 27.6}
+16:00:46.33 ROS-WARN  [go2_guardian] FRENO: algo a menos de 7 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:46.49 ROS-WARN  [go2_guardian] DOCKING freno: 9 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 13 cm adelante de la nariz, +11 cm de costado, 0.28 m de alto (nube L1), 13 cm adelante de la nariz, +11 cm de costado, 0.27 m de alto (nube L1), 14 cm adelante de la nariz, +11 cm de costado, 0.27 m de alto (nube L1), 14 cm adelante de la nariz, +11 cm de costado, 0.26 m de alto (nube L1), 14 cm adela...
+16:00:46.78 PLANLOCAL {"holgura": 0.144, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.67, "modo": "sin_camino_omni", "v_tope": 0.379, "v_motivo": "llegando", "ms": 75.2}
+16:00:46.84 PLANLOCAL {"holgura": 0.116, "motivo": "ok", "largo": 0.8, "giro": -135.0, "puede_girar": true, "dist_meta": 0.697, "modo": "espera", "v_tope": 0.389, "v_motivo": "llegando", "ms": 37.9}
+16:00:47.86 PLANLOCAL {"holgura": 0.149, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.676, "modo": "sin_camino_omni", "v_tope": 0.381, "v_motivo": "llegando", "ms": 61.2}
+16:00:47.93 PLANLOCAL {"holgura": 0.156, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.675, "modo": "espera", "v_tope": 0.381, "v_motivo": "llegando", "ms": 26.4}
+16:00:48.58 ROS-WARN  [go2_guardian] FRENO: algo a menos de 8 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:48.78 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 17 cm adelante de la nariz, +13 cm de costado, 0.32 m de alto (nube L1), 17 cm adelante de la nariz, +13 cm de costado, 0.31 m de alto (nube L1), 17 cm adelante de la nariz, +13 cm de costado, 0.30 m de alto (nube L1), 17 cm adelante de la nariz, +13 cm de costado, 0.30 m de alto (nube L1), 18 cm adela...
+16:00:48.93 ROS-WARN  [go2_guardian] FRENO: algo a menos de 9 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:48.96 PLANLOCAL {"holgura": 0.145, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.677, "modo": "sin_camino_omni", "v_tope": 0.382, "v_motivo": "llegando", "ms": 57.6}
+16:00:49.04 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 0.8, "giro": -135.0, "puede_girar": true, "dist_meta": 0.69, "modo": "espera", "v_tope": 0.387, "v_motivo": "llegando", "ms": 34.0}
+16:00:49.77 ROS-WARN  [go2_aruco] DOCKING: ALINEADO con la caja (2.1 cm de costado, 2.9 grados): entro derecho hasta 12 cm del fondo
+16:00:50.06 PLANLOCAL {"holgura": 0.148, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.681, "modo": "sin_camino_omni", "v_tope": 0.383, "v_motivo": "llegando", "ms": 54.1}
+16:00:50.13 PLANLOCAL {"holgura": 0.133, "motivo": "ok", "largo": 0.8, "giro": -135.0, "puede_girar": true, "dist_meta": 0.693, "modo": "espera", "v_tope": 0.388, "v_motivo": "llegando", "ms": 32.7}
+16:00:50.33 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 0.88, "giro": -135.0, "puede_girar": true, "dist_meta": 0.726, "modo": "espera", "v_tope": 0.4, "v_motivo": "curva", "ms": 26.2}
+16:00:50.68 ROS-WARN  [go2_guardian] FRENO: algo a menos de 6 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:50.73 PLANLOCAL {"holgura": 0.099, "motivo": "ok", "largo": 1.04, "giro": 105.0, "puede_girar": false, "dist_meta": 0.797, "modo": "espera", "v_tope": 0.4, "v_motivo": "curva", "ms": 29.6}
+16:00:50.84 PLANLOCAL {"holgura": 0.087, "motivo": "ok", "largo": 1.12, "giro": 105.0, "puede_girar": false, "dist_meta": 0.813, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "curva", "ms": 37.3}
+16:00:50.94 PLANLOCAL {"holgura": 0.057, "motivo": "ok", "largo": 1.28, "giro": 90.0, "puede_girar": false, "dist_meta": 0.852, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 40.4}
+16:00:51.40 PLANLOCAL {"holgura": 0.032, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.928, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 94.3}
+16:00:51.40 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:00:51.48 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:51.51 PLANLOCAL {"holgura": 0.027, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.95, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 109.2}
+16:00:51.51 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:00:51.53 GUARDIAN  {"freno": "a la derecha"}
+16:00:51.78 ROS-WARN  [go2_guardian] DOCKING freno: 1 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 20 cm adelante de la nariz, +14 cm de costado, 0.31 m de alto (terreno)
+16:00:51.85 PLANLOCAL {"holgura": 0.016, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.041, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 50.8}
+16:00:51.85 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:00:51.88 ROS-WARN  [go2_guardian] FRENO: algo a menos de 6 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:52.00 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:52.02 GUARDIAN  {"freno": "adelante"}
+16:00:52.05 PLANLOCAL {"holgura": -0.011, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.106, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 47.2}
+16:00:52.26 PLANLOCAL {"holgura": 0.003, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.159, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 54.9}
+16:00:52.35 PLANLOCAL {"holgura": 0.011, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.161, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 47.0}
+16:00:52.35 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:00:52.68 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:52.99 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:53.50 ROS-WARN  [go2_guardian] FRENO: algo a menos de 6 cm en diagonal del perro (el planificador queria ir para alla)
+16:00:53.52 GUARDIAN  {"freno": "en diagonal"}
+16:00:53.78 ROS-WARN  [go2_guardian] DOCKING freno: 8 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 13 cm adelante de la nariz, +11 cm de costado, 0.29 m de alto (nube L1), 13 cm adelante de la nariz, +11 cm de costado, 0.28 m de alto (nube L1), 13 cm adelante de la nariz, +11 cm de costado, 0.28 m de alto (nube L1), 14 cm adelante de la nariz, +11 cm de costado, 0.30 m de alto (nube L1), 15 cm adela...
+16:00:53.99 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:54.02 GUARDIAN  {"freno": "a la derecha"}
+16:00:54.03 PLANLOCAL {"holgura": 0.041, "motivo": "ok", "largo": 1.04, "giro": 90.0, "puede_girar": false, "dist_meta": 1.29, "modo": "cerca", "v_tope": 0.4, "v_motivo": "curva", "ms": 31.5}
+16:00:54.08 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:54.17 PLANLOCAL {"holgura": 0.057, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.304, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 69.0}
+16:00:54.17 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:00:54.50 ROS-WARN  [go2_guardian] FRENO: algo a menos de 4 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:54.53 PLANLOCAL {"holgura": 0.015, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": false, "dist_meta": 1.345, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 27.3}
+16:00:54.85 PLANLOCAL {"holgura": 0.026, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.356, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 52.4}
+16:00:54.85 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:00:54.93 ROS-WARN  [go2_guardian] FRENO: algo a menos de 4 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:55.03 PLANLOCAL {"holgura": 0.014, "motivo": "ok", "largo": 1.6, "giro": 75.0, "puede_girar": false, "dist_meta": 1.388, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 32.3}
+16:00:55.16 PLANLOCAL {"holgura": 0.026, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.399, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 54.0}
+16:00:55.16 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:00:55.24 PLANLOCAL {"holgura": 0.005, "motivo": "ok", "largo": 1.28, "giro": 60.0, "puede_girar": false, "dist_meta": 1.401, "modo": "pasillo", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 32.3}
+16:00:55.30 WAYPOINT  x=0.32 y=-0.39
+16:00:55.38 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:55.38 METAS     {"planificador": "propio", "modo": "propio", "meta": [0.319, -0.386, 0.04542933791055056], "distancia": 1.1, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 25, "celdas_fantasma": 0, "explorando": false, "ruta_m": 1.17}
+16:00:55.46 PLANLOCAL {"holgura": 0.02, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.124, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 57.3}
+16:00:55.46 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:00:55.50 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:55.52 GUARDIAN  {"en_meta": false}
+16:00:55.58 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:55.78 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:00:55.88 ROS-WARN  [go2_guardian] DOCKING freno: 25 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 14 cm adelante de la nariz, +15 cm de costado, 0.27 m de alto (terreno), 14 cm adelante de la nariz, +9 cm de costado, 0.26 m de alto (nube L1), 14 cm adelante de la nariz, +9 cm de costado, 0.25 m de alto (nube L1), 16 cm adelante de la nariz, +9 cm de costado, 0.27 m de alto (nube L1), 17 cm adelant...
+16:00:56.18 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:56.45 PLANLOCAL {"holgura": -0.001, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.189, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 49.8}
+16:00:56.53 GUARDIAN  {"freno": null}
+16:00:56.56 PLANLOCAL {"holgura": 0.016, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.184, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 56.4}
+16:00:56.58 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:56.88 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:00:56.94 PLANLOCAL {"holgura": 0.015, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": false, "dist_meta": 1.17, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 33.7}
+16:00:57.02 GUARDIAN  {"freno": "adelante"}
+16:00:57.03 PLANLOCAL {"holgura": -0.0, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": false, "dist_meta": 1.182, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 26.3}
+16:00:57.13 PLANLOCAL {"holgura": 0.015, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": false, "dist_meta": 1.183, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 31.3}
+16:00:57.42 ROS-ERROR [go2_aruco] DOCKING EN CAJA: me pare con la nariz a 24 cm del fondo y NO puedo avanzar (guardian: freno adelante, parado por -): no me acuesto aca. 'go2v2 dock-salir' para salir derecho
+16:00:57.52 GUARDIAN  {"freno": null}
+16:00:57.63 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.165, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 29.8}
+16:00:57.73 PLANLOCAL {"holgura": 0.092, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 29.9}
+16:00:57.83 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.9}
+16:00:58.02 GUARDIAN  {"docking": false}
+16:00:58.03 PLANLOCAL {"holgura": 0.097, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 29.8}
+16:00:58.36 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.627, "yaw": 1.2339, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.429, 1.465], "piso": -0.261, "huella": null, "fondo_visto": false, "t": 1795622458.3373947}
+16:00:58.36 ROS-INFO  [go2_terreno] escalera: bajada a 0.63 m (0 escalones de ~15 cm, ancho 0.4 m)
+16:00:58.44 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 36.7}
+16:00:58.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.627, "escalones": 0, "escalon": 0.15}}
+16:00:58.52 GUARDIAN  {"quieto_patas": true}
+16:00:58.85 TERRENO   {"nubes": 15, "ms": 12.6, "escaleras": 1, "bordes_sueltos": 4, "sin_datos": 53, "puntos": 1983, "bordes": 0, "bloque": 234, "piso_robot": -0.256, "recordados": 89, "reflejos": 10, "celdas_reflejo": 18, "caida": "a 0.61 m, 0.4 m de ancho, sin ver el fondo"}
+16:00:58.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.613, "escalones": 0, "escalon": 0.15}}
+16:00:59.14 PLANLOCAL {"holgura": 0.096, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.154, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 36.8}
+16:00:59.38 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.613, "yaw": 1.1848, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.43, 1.475], "piso": -0.256, "huella": null, "fondo_visto": false, "t": 1795622459.3562799}
+16:01:00.35 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:01:00.42 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.613, "yaw": 1.1848, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.43, 1.475], "piso": -0.256, "huella": null, "fondo_visto": false, "t": 1795622460.3951974}
+16:01:00.62 ESCALERA  ve: {"tipo": null, "t": 1795622460.59533}
+16:01:00.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:01:01.63 PLANLOCAL {"holgura": 0.038, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": false, "dist_meta": 1.147, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 27.9}
+16:01:03.73 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.2}
+16:01:04.85 PLANLOCAL {"holgura": 0.141, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 43.2}
+16:01:05.03 PLANLOCAL {"holgura": 0.14, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.15, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 28.4}
+16:01:05.43 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.149, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 28.9}
+16:01:05.83 PLANLOCAL {"holgura": 0.148, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.149, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 25.8}
+16:01:06.54 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.15, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 35.2}
+16:01:06.86 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.15, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 52.2}
+16:01:07.53 PLANLOCAL {"holgura": 0.12, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.15, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 29.6}
+16:01:08.24 PLANLOCAL {"holgura": 0.135, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.149, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 33.8}
+16:01:08.64 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.149, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 37.4}
+16:01:08.83 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 32.1}
+16:01:09.03 PLANLOCAL {"holgura": 0.136, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 26.6}
+16:01:09.24 PLANLOCAL {"holgura": 0.137, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.152, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 35.8}
+16:01:10.23 PLANLOCAL {"holgura": 0.133, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 31.6}
+16:01:10.44 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:01:10.45 PLANLOCAL {"holgura": 0.135, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.152, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 42.2}
+16:01:10.83 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.154, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 29.9}
+16:01:11.33 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.153, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.7}
+16:01:20.34 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 37.0}
+16:01:20.54 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:01:20.73 PLANLOCAL {"holgura": 0.122, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.152, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 26.4}
+16:01:21.43 PLANLOCAL {"holgura": 0.133, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.153, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 30.3}
+16:01:21.64 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.154, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 40.4}
+16:01:23.14 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 35.9}
+16:01:23.35 PLANLOCAL {"holgura": 0.126, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 44.9}
+16:01:25.23 PLANLOCAL {"holgura": 0.123, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 29.3}
+16:01:25.45 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 43.7}
+16:01:26.14 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 32.7}
+16:01:26.33 PLANLOCAL {"holgura": 0.128, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 29.2}
+16:01:26.43 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 26.6}
+16:01:26.83 PLANLOCAL {"holgura": 0.127, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 31.3}
+16:01:29.84 PLANLOCAL {"holgura": 0.119, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 36.9}
+16:01:30.23 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 32.4}
+16:01:30.65 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:01:31.13 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 32.4}
+16:01:31.23 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.7}
+16:01:35.73 PLANLOCAL {"holgura": 0.137, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 27.2}
+16:01:35.93 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 28.3}
+16:01:39.63 PLANLOCAL {"holgura": 0.128, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 31.8}
+16:01:39.83 PLANLOCAL {"holgura": 0.128, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 28.4}
+16:01:40.65 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:01:41.03 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 26.8}
+16:01:41.43 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 31.2}
+16:01:42.45 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 41.4}
+16:01:42.73 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 30.4}
+16:01:43.14 PLANLOCAL {"holgura": 0.123, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 40.7}
+16:01:43.34 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 34.9}
+16:01:43.74 PLANLOCAL {"holgura": 0.124, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 36.9}
+16:01:43.85 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 48.2}
+16:01:45.17 PLANLOCAL {"holgura": 0.126, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 66.1}
+16:01:45.36 PLANLOCAL {"holgura": 0.128, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 52.4}
+16:01:46.26 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 57.6}
+16:01:46.67 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 69.7}
+16:01:47.56 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 54.4}
+16:01:47.76 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 61.5}
+16:01:49.12 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.295, "yaw": 0.7276, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.416, 1.469], "piso": -0.255, "huella": null, "fondo_visto": false, "t": 1795622509.0848496}
+16:01:49.13 ROS-INFO  [go2_terreno] escalera: bajada a 0.29 m (0 escalones de ~15 cm, ancho 0.4 m)
+16:01:49.47 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.295, "escalones": 0, "escalon": 0.15}}
+16:01:49.85 TERRENO   {"nubes": 15, "ms": 21.5, "escaleras": 2, "bordes_sueltos": 2, "sin_datos": 43, "puntos": 2087, "bordes": 0, "bloque": 223, "piso_robot": -0.256, "recordados": 0, "reflejos": 25, "celdas_reflejo": 44, "caida": "a 0.29 m, 0.4 m de ancho, sin ver el fondo"}
+16:01:50.17 PLANLOCAL {"holgura": 0.069, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "cerca", "v_tope": 0.4, "v_motivo": "cerca", "ms": 66.3}
+16:01:50.19 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.295, "yaw": 0.7276, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.416, 1.469], "piso": -0.255, "huella": null, "fondo_visto": false, "t": 1795622510.1521015}
+16:01:50.47 PLANLOCAL {"holgura": 0.07, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 65.9}
+16:01:50.66 ESCALERA  ve: {"tipo": null, "t": 1795622510.6247308}
+16:01:50.77 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:01:50.97 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:01:51.05 PLANLOCAL {"holgura": 0.123, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 43.4}
+16:01:51.48 PLANLOCAL {"holgura": 0.125, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 74.1}
+16:01:51.67 PLANLOCAL {"holgura": 0.125, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 64.1}
+16:01:51.85 PLANLOCAL {"holgura": 0.125, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 43.8}
+16:01:52.86 PLANLOCAL {"holgura": 0.135, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 59.9}
+16:01:53.25 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 47.5}
+16:01:57.96 PLANLOCAL {"holgura": 0.135, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 58.9}
+16:01:58.44 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 36.8}
+16:01:58.53 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 28.9}
+16:01:58.93 PLANLOCAL {"holgura": 0.133, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 28.9}
+16:01:59.23 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 29.7}
+16:01:59.84 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 38.9}
+16:02:00.14 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 42.1}
+16:02:00.53 PLANLOCAL {"holgura": 0.123, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.7}
+16:02:00.74 PLANLOCAL {"holgura": 0.122, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 39.5}
+16:02:00.86 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:02:01.03 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 32.2}
+16:02:02.24 PLANLOCAL {"holgura": 0.12, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 40.4}
+16:02:02.64 PLANLOCAL {"holgura": 0.136, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 37.8}
+16:02:02.94 PLANLOCAL {"holgura": 0.135, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 35.9}
+16:02:03.23 PLANLOCAL {"holgura": 0.134, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.8}
+16:02:03.65 PLANLOCAL {"holgura": 0.13, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 42.5}
+16:02:03.74 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 35.6}
+16:02:05.24 PLANLOCAL {"holgura": 0.141, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 33.1}
+16:02:06.23 PLANLOCAL {"holgura": 0.128, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 176.059, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 26.9}
+16:02:06.52 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -107)"}
+16:02:06.74 PLANLOCAL {"holgura": 0.127, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 36.4}
+16:02:06.84 PLANLOCAL {"holgura": 0.125, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 33.9}
+16:02:07.02 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:07.83 PLANLOCAL {"holgura": 0.136, "motivo": "ok", "largo": 1.2, "giro": -165.0, "puede_girar": true, "dist_meta": 1.162, "modo": "omni", "giro_rumbo": 171.649, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 27.4}
+16:02:08.02 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:02:08.46 PLANLOCAL {"holgura": 0.125, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "omni", "giro_rumbo": 167.507, "v_tope": 0.561, "v_motivo": "llegando", "ms": 56.8}
+16:02:09.17 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.172, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 69.3}
+16:02:09.52 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:10.03 PLANLOCAL {"holgura": 0.08, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.173, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 28.0}
+16:02:10.14 PLANLOCAL {"holgura": 0.082, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.172, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 35.8}
+16:02:10.52 GUARDIAN  {"quieto_patas": true}
+16:02:10.97 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:02:11.14 PLANLOCAL {"holgura": 0.092, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.172, "modo": "omni", "giro_rumbo": 157.649, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 39.5}
+16:02:11.52 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -105)"}
+16:02:11.84 PLANLOCAL {"holgura": 0.111, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.168, "modo": "omni", "giro_rumbo": 150.371, "v_tope": 0.573, "v_motivo": "llegando", "ms": 39.6}
+16:02:12.02 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:02:13.02 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:13.82 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.6, "yaw": 1.1872, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [-0.017, 1.65], "piso": -0.279, "huella": null, "fondo_visto": false, "t": 1795622533.7937891}
+16:02:13.82 ROS-INFO  [go2_terreno] escalera: bajada a 0.60 m (0 escalones de ~15 cm, ancho 0.4 m)
+16:02:13.85 TERRENO   {"nubes": 15, "ms": 20.5, "escaleras": 3, "bordes_sueltos": 8, "sin_datos": 55, "puntos": 2332, "bordes": 1, "bloque": 236, "piso_robot": -0.279, "recordados": 4, "reflejos": 22, "celdas_reflejo": 7, "caida": "a 0.60 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:13.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.6, "escalones": 0, "escalon": 0.15}}
+16:02:14.32 ROS-WARN  [go2_guardian] PARO: no llega la nube del lidar hace 0.5 s (Point-LIO va solo con la IMU y se corre)
+16:02:14.40 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+16:02:14.40 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+16:02:14.52 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 0.7 s de atraso", "omni": "como antes (pasillo / sin rumbo)"}
+16:02:14.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:02:14.98 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+16:02:15.02 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 1.2 s de atraso"}
+16:02:15.52 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 1.7 s de atraso", "quieto_patas": true}
+16:02:16.02 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 2.2 s de atraso"}
+16:02:16.12 ROS-WARN  [laserMapping] go2: 2.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+16:02:16.14 ESCALERA  ve: {"tipo": null, "t": 1795622536.1097536}
+16:02:16.15 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+16:02:16.24 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.166, "modo": "omni", "giro_rumbo": 151.474, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 38.7}
+16:02:16.52 GUARDIAN  {"parado_por": null, "quieto_patas": false, "omni": "usando (rumbo -105)"}
+16:02:16.94 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.168, "modo": "omni", "giro_rumbo": 150.797, "v_tope": 0.576, "v_motivo": "llegando", "ms": 38.0}
+16:02:17.14 PLANLOCAL {"holgura": 0.207, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.166, "modo": "omni", "giro_rumbo": 150.433, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 35.0}
+16:02:17.33 PLANLOCAL {"holgura": 0.21, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.163, "modo": "omni", "giro_rumbo": 150.241, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 27.4}
+16:02:18.02 GUARDIAN  {"omni": "usando (rumbo -108)"}
+16:02:18.41 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.528, "yaw": 1.0963, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.097, 1.596], "piso": -0.275, "huella": null, "fondo_visto": false, "t": 1795622538.3837962}
+16:02:18.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.528, "escalones": 0, "escalon": 0.15}}
+16:02:18.53 PLANLOCAL {"holgura": 0.122, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.146, "modo": "omni", "giro_rumbo": 147.028, "v_tope": 0.554, "v_motivo": "llegando", "ms": 31.4}
+16:02:18.85 TERRENO   {"nubes": 14, "ms": 15.3, "escaleras": 4, "bordes_sueltos": 6, "sin_datos": 44, "puntos": 2228, "bordes": 3, "bloque": 222, "piso_robot": -0.275, "recordados": 0, "reflejos": 11, "celdas_reflejo": 5, "caida": "a 0.53 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:19.02 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:19.42 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.528, "yaw": 1.0961, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.098, 1.602], "piso": -0.279, "huella": null, "fondo_visto": false, "t": 1795622539.3997002}
+16:02:19.52 GUARDIAN  {"omni": "usando (rumbo -105)"}
+16:02:20.31 ESCALERA  ve: {"tipo": null, "t": 1795622540.2897904}
+16:02:20.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:02:20.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:20.73 PLANLOCAL {"holgura": 0.113, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "omni", "giro_rumbo": 149.617, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 32.5}
+16:02:21.24 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:02:21.94 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.146, "modo": "omni", "giro_rumbo": 147.43, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 41.1}
+16:02:22.02 GUARDIAN  {"omni": "usando (rumbo -108)"}
+16:02:22.03 PLANLOCAL {"holgura": 0.12, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.151, "modo": "pasillo", "v_tope": 0.3, "v_motivo": "subiendo", "ms": 30.0}
+16:02:22.13 PLANLOCAL {"holgura": 0.117, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "pasillo", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 31.6}
+16:02:22.33 PLANLOCAL {"holgura": 0.145, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "pasillo", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 28.3}
+16:02:22.52 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:22.83 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.164, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 32.4}
+16:02:23.02 GUARDIAN  {"quieto_patas": true}
+16:02:23.63 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.161, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 31.0}
+16:02:23.94 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.162, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "curva", "ms": 35.1}
+16:02:24.03 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 1.28, "giro": -165.0, "puede_girar": true, "dist_meta": 1.162, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 28.7}
+16:02:24.14 PLANLOCAL {"holgura": 0.111, "motivo": "ok", "largo": 1.28, "giro": -165.0, "puede_girar": true, "dist_meta": 1.161, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 40.4}
+16:02:24.64 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 1.28, "giro": -165.0, "puede_girar": true, "dist_meta": 1.161, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 33.0}
+16:02:25.05 PLANLOCAL {"holgura": 0.106, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "omni", "giro_rumbo": 151.689, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 46.0}
+16:02:25.52 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -106)"}
+16:02:25.64 PLANLOCAL {"holgura": 0.107, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.163, "modo": "omni", "giro_rumbo": 149.985, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 32.6}
+16:02:25.94 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.163, "modo": "omni", "giro_rumbo": 150.143, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 34.9}
+16:02:26.02 GUARDIAN  {"omni": "usando (rumbo -105)"}
+16:02:26.23 PLANLOCAL {"holgura": 0.109, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.164, "modo": "omni", "giro_rumbo": 150.166, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 30.1}
+16:02:26.34 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.162, "modo": "omni", "giro_rumbo": 150.186, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 36.4}
+16:02:26.44 PLANLOCAL {"holgura": 0.112, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 150.125, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 34.9}
+16:02:26.83 PLANLOCAL {"holgura": 0.143, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 149.657, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 27.7}
+16:02:26.94 PLANLOCAL {"holgura": 0.143, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "omni", "giro_rumbo": 149.621, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 39.7}
+16:02:27.02 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:28.12 ROS-WARN  [go2_guardian] PARO: no llega la nube del lidar hace 0.5 s (Point-LIO va solo con la IMU y se corre)
+16:02:28.14 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "omni", "giro_rumbo": 149.62, "v_tope": 0.573, "v_motivo": "llegando", "ms": 33.0}
+16:02:28.20 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+16:02:28.20 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+16:02:28.52 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 0.9 s de atraso", "omni": "como antes (pasillo / sin rumbo)"}
+16:02:28.98 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+16:02:29.02 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 1.4 s de atraso", "quieto_patas": true}
+16:02:29.52 GUARDIAN  {"parado_por": "la odometria (Point-LIO) tiene 1.9 s de atraso"}
+16:02:29.93 ROS-WARN  [laserMapping] go2: 2.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+16:02:29.96 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+16:02:30.02 GUARDIAN  {"parado_por": null}
+16:02:30.03 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "omni", "giro_rumbo": 151.732, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 25.5}
+16:02:30.14 PLANLOCAL {"holgura": 0.098, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "omni", "giro_rumbo": 151.898, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 41.0}
+16:02:30.52 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -105)"}
+16:02:31.33 PLANLOCAL {"holgura": 0.205, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.154, "modo": "omni", "giro_rumbo": 149.782, "v_tope": 0.573, "v_motivo": "llegando", "ms": 27.3}
+16:02:31.45 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:02:31.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:31.64 PLANLOCAL {"holgura": 0.117, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.146, "modo": "omni", "giro_rumbo": 149.333, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 35.3}
+16:02:31.72 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.604, "yaw": 1.1804, "escalon": 0.15, "escalones": 0, "ancho": 0.5, "borde": [0.043, 1.617], "piso": -0.27, "huella": null, "fondo_visto": false, "t": 1795622551.6975634}
+16:02:31.72 ROS-INFO  [go2_terreno] escalera: bajada a 0.60 m (0 escalones de ~15 cm, ancho 0.5 m)
+16:02:31.74 PLANLOCAL {"holgura": 0.116, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.146, "modo": "omni", "giro_rumbo": 147.512, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 37.6}
+16:02:31.85 TERRENO   {"nubes": 15, "ms": 15.4, "escaleras": 5, "bordes_sueltos": 5, "sin_datos": 53, "puntos": 2314, "bordes": 4, "bloque": 250, "piso_robot": -0.27, "recordados": 0, "reflejos": 23, "celdas_reflejo": 11, "caida": "a 0.75 m, 0.5 m de ancho, sin ver el fondo"}
+16:02:31.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.72, "escalones": 0, "escalon": 0.15}}
+16:02:32.02 GUARDIAN  {"omni": "usando (rumbo -108)"}
+16:02:32.14 PLANLOCAL {"holgura": 0.123, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.138, "modo": "omni", "giro_rumbo": 147.006, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 40.7}
+16:02:32.74 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.72, "yaw": 1.2843, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.09, 1.628], "piso": -0.27, "huella": null, "fondo_visto": false, "t": 1795622552.7125032}
+16:02:32.74 PLANLOCAL {"holgura": 0.137, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.149, "modo": "omni", "giro_rumbo": 147.689, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 39.7}
+16:02:32.85 TERRENO   {"nubes": 14, "ms": 14.2, "escaleras": 5, "bordes_sueltos": 2, "sin_datos": 53, "puntos": 2252, "bordes": 6, "bloque": 233, "piso_robot": -0.272, "recordados": 0, "reflejos": 22, "celdas_reflejo": 11, "caida": "a 0.72 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:33.02 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:33.52 GUARDIAN  {"omni": "usando (rumbo -105)"}
+16:02:33.74 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.72, "yaw": 1.2843, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.09, 1.628], "piso": -0.27, "huella": null, "fondo_visto": false, "t": 1795622553.7108836}
+16:02:34.03 PLANLOCAL {"holgura": 0.168, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "omni", "giro_rumbo": 150.468, "v_tope": 0.575, "v_motivo": "llegando", "ms": 29.8}
+16:02:34.20 ESCALERA  ve: {"tipo": null, "t": 1795622554.1806092}
+16:02:34.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:02:34.83 PLANLOCAL {"holgura": 0.07, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.162, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 26.3}
+16:02:35.03 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:35.20 PLANLOCAL {"holgura": 0.032, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.165, "modo": "angosto", "v_tope": 0.4, "v_motivo": "curva", "ms": 96.0}
+16:02:35.48 PLANLOCAL {"holgura": 0.04, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.16, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "curva", "ms": 51.1}
+16:02:36.02 GUARDIAN  {"quieto_patas": true}
+16:02:36.38 PLANLOCAL {"holgura": 0.049, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.161, "modo": "angosto", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 75.3}
+16:02:36.84 PLANLOCAL {"holgura": 0.104, "motivo": "ok", "largo": 1.28, "giro": -165.0, "puede_girar": true, "dist_meta": 1.159, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 36.3}
+16:02:37.34 PLANLOCAL {"holgura": 0.133, "motivo": "ok", "largo": 1.28, "giro": -165.0, "puede_girar": true, "dist_meta": 1.16, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 39.2}
+16:02:37.83 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "omni", "giro_rumbo": 151.527, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 27.0}
+16:02:38.02 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -106)"}
+16:02:38.44 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.164, "modo": "omni", "giro_rumbo": 149.905, "v_tope": 0.574, "v_motivo": "llegando", "ms": 40.6}
+16:02:38.71 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.599, "yaw": 1.4892, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.907, 1.301], "piso": -0.265, "huella": null, "fondo_visto": false, "t": 1795622558.6807015}
+16:02:38.85 TERRENO   {"nubes": 15, "ms": 18.9, "escaleras": 6, "bordes_sueltos": 2, "sin_datos": 17, "puntos": 2215, "bordes": 4, "bloque": 198, "piso_robot": -0.265, "recordados": 3, "reflejos": 33, "celdas_reflejo": 15, "caida": "a 0.60 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:38.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.599, "escalones": 0, "escalon": 0.15}}
+16:02:39.72 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.599, "yaw": 1.4891, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.908, 1.302], "piso": -0.265, "huella": null, "fondo_visto": false, "t": 1795622559.697749}
+16:02:40.40 ESCALERA  ve: {"tipo": null, "t": 1795622560.3812454}
+16:02:40.43 PLANLOCAL {"holgura": 0.119, "motivo": "ok", "largo": 1.24, "giro": 180.0, "puede_girar": true, "dist_meta": 1.152, "modo": "omni", "giro_rumbo": 148.641, "v_tope": 0.509, "v_motivo": "curva", "ms": 30.9}
+16:02:40.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:02:40.52 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:02:40.64 PLANLOCAL {"holgura": 0.12, "motivo": "ok", "largo": 1.24, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "omni", "giro_rumbo": 148.608, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 33.4}
+16:02:40.73 PLANLOCAL {"holgura": 0.12, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.15, "modo": "omni", "giro_rumbo": 147.045, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 28.2}
+16:02:41.02 GUARDIAN  {"omni": "usando (rumbo -108)"}
+16:02:41.52 GUARDIAN  {"omni": "usando (rumbo -109)"}
+16:02:41.55 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:02:41.84 PLANLOCAL {"holgura": 0.156, "motivo": "ok", "largo": 1.08, "giro": 150.0, "puede_girar": true, "dist_meta": 1.109, "modo": "omni", "giro_rumbo": 144.593, "v_tope": 0.545, "v_motivo": "llegando", "ms": 33.1}
+16:02:41.85 TERRENO   {"nubes": 14, "ms": 12.3, "escaleras": 6, "bordes_sueltos": 6, "sin_datos": 72, "puntos": 2204, "bordes": 11, "bloque": 72, "piso_robot": -0.274, "recordados": 1, "reflejos": 34, "celdas_reflejo": 1, "caida": "a 0.65 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:42.02 GUARDIAN  {"omni": "usando (rumbo -110)"}
+16:02:42.52 GUARDIAN  {"omni": "usando (rumbo -109)"}
+16:02:42.94 PLANLOCAL {"holgura": 0.097, "motivo": "ok", "largo": 1.24, "giro": 180.0, "puede_girar": true, "dist_meta": 1.152, "modo": "omni", "giro_rumbo": 149.331, "v_tope": 0.509, "v_motivo": "curva", "ms": 42.5}
+16:02:43.03 GUARDIAN  {"omni": "usando (rumbo -105)"}
+16:02:43.04 PLANLOCAL {"holgura": 0.096, "motivo": "ok", "largo": 1.24, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 37.9}
+16:02:43.14 PLANLOCAL {"holgura": 0.096, "motivo": "ok", "largo": 1.28, "giro": 105.0, "puede_girar": false, "dist_meta": 1.164, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 33.7}
+16:02:43.33 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 1.28, "giro": 105.0, "puede_girar": false, "dist_meta": 1.171, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 27.2}
+16:02:43.44 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.173, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 31.9}
+16:02:43.52 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:43.85 TERRENO   {"nubes": 14, "ms": 25.4, "escaleras": 6, "bordes_sueltos": 4, "sin_datos": 82, "puntos": 2465, "bordes": 9, "bloque": 82, "piso_robot": -0.267, "recordados": 2, "reflejos": 35, "celdas_reflejo": 6, "caida": "a 0.72 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:44.02 GUARDIAN  {"quieto_patas": true}
+16:02:44.33 PLANLOCAL {"holgura": 0.103, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.172, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 30.9}
+16:02:45.33 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.169, "modo": "omni", "giro_rumbo": 152.017, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.7}
+16:02:45.52 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -105)"}
+16:02:46.03 PLANLOCAL {"holgura": 0.136, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.168, "modo": "omni", "giro_rumbo": 150.246, "v_tope": 0.577, "v_motivo": "llegando", "ms": 29.0}
+16:02:46.52 GUARDIAN  {"omni": "usando (rumbo -104)"}
+16:02:47.52 GUARDIAN  {"omni": "usando (rumbo -105)"}
+16:02:48.00 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con la ultima velocidad (0.01 m/s), no con el acelerometro
+16:02:48.74 PLANLOCAL {"holgura": 0.104, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.172, "modo": "omni", "giro_rumbo": 149.911, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 40.1}
+16:02:49.05 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.174, "modo": "omni", "giro_rumbo": 150.186, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 43.0}
+16:02:49.94 PLANLOCAL {"holgura": 0.115, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.162, "modo": "omni", "giro_rumbo": 150.514, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 41.3}
+16:02:50.64 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.155, "modo": "omni", "giro_rumbo": 150.457, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 36.4}
+16:02:51.65 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:02:51.94 PLANLOCAL {"holgura": 0.121, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.171, "modo": "omni", "giro_rumbo": 151.177, "v_tope": 0.577, "v_motivo": "llegando", "ms": 35.3}
+16:02:52.52 GUARDIAN  {"omni": "usando (rumbo -104)"}
+16:02:52.75 PLANLOCAL {"holgura": 0.136, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.165, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 51.5}
+16:02:52.75 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:02:52.83 PLANLOCAL {"holgura": 0.121, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.165, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 27.8}
+16:02:53.02 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:53.15 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 1.2, "giro": 120.0, "puede_girar": false, "dist_meta": 1.16, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 44.4}
+16:02:53.24 PLANLOCAL {"holgura": 0.106, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.159, "modo": "no_gira", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 40.0}
+16:02:53.44 PLANLOCAL {"holgura": 0.126, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.154, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 35.5}
+16:02:53.49 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.669, "yaw": 1.2556, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.03, 1.622], "piso": -0.3, "huella": null, "fondo_visto": false, "t": 1795622573.4724464}
+16:02:53.49 ROS-INFO  [go2_terreno] escalera: bajada a 0.67 m (0 escalones de ~15 cm, ancho 0.4 m)
+16:02:53.53 PLANLOCAL {"holgura": 0.143, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.151, "modo": "no_gira", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 30.3}
+16:02:53.64 PLANLOCAL {"holgura": 0.147, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.147, "modo": "espera", "v_tope": 0.3, "v_motivo": "subiendo", "ms": 40.3}
+16:02:53.85 TERRENO   {"nubes": 15, "ms": 13.4, "escaleras": 7, "bordes_sueltos": 6, "sin_datos": 46, "puntos": 2078, "bordes": 11, "bloque": 227, "piso_robot": -0.291, "recordados": 0, "reflejos": 8, "celdas_reflejo": 1, "caida": "a 0.67 m, 0.4 m de ancho, sin ver el fondo"}
+16:02:53.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.669, "escalones": 0, "escalon": 0.15}}
+16:02:54.02 GUARDIAN  {"quieto_patas": true}
+16:02:54.03 PLANLOCAL {"holgura": 0.138, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.136, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 30.6}
+16:02:54.25 PLANLOCAL {"holgura": 0.138, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.135, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 42.0}
+16:02:54.50 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.669, "yaw": 1.2556, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.03, 1.622], "piso": -0.3, "huella": null, "fondo_visto": false, "t": 1795622574.4460962}
+16:02:54.66 PLANLOCAL {"holgura": 0.138, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.139, "modo": "omni", "giro_rumbo": 148.565, "v_tope": 0.375, "v_motivo": "subiendo", "ms": 50.6}
+16:02:55.02 ESCALERA  ve: {"tipo": null, "t": 1795622574.9991362}
+16:02:55.02 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -108)"}
+16:02:55.23 PLANLOCAL {"holgura": 0.12, "motivo": "ok", "largo": 1.24, "giro": 180.0, "puede_girar": true, "dist_meta": 1.15, "modo": "omni", "giro_rumbo": 148.058, "v_tope": 0.509, "v_motivo": "curva", "ms": 31.5}
+16:02:55.33 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 1.24, "giro": 105.0, "puede_girar": false, "dist_meta": 1.157, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 26.3}
+16:02:55.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:02:55.52 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:02:55.63 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.167, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 31.6}
+16:02:55.74 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.169, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 37.4}
+16:02:56.52 GUARDIAN  {"quieto_patas": true}
+16:02:56.73 PLANLOCAL {"holgura": 0.112, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.168, "modo": "omni", "giro_rumbo": 151.885, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 28.3}
+16:02:57.02 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -105)"}
+16:02:57.34 PLANLOCAL {"holgura": 0.126, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.169, "modo": "omni", "giro_rumbo": 149.589, "v_tope": 0.574, "v_motivo": "llegando", "ms": 38.2}
+16:02:57.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:02:58.33 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.164, "modo": "omni", "giro_rumbo": 149.149, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 27.7}
+16:02:58.84 PLANLOCAL {"holgura": 0.131, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "omni", "giro_rumbo": 149.462, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 36.6}
+16:02:59.76 PLANLOCAL {"holgura": 0.136, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.155, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 58.3}
+16:02:59.76 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:03:00.02 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:03:00.14 PLANLOCAL {"holgura": 0.143, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 32.2}
+16:03:00.44 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 37.1}
+16:03:00.54 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.156, "modo": "pasillo", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 33.3}
+16:03:00.95 PLANLOCAL {"holgura": 0.108, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.158, "modo": "pasillo", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 43.2}
+16:03:01.02 GUARDIAN  {"quieto_patas": true}
+16:03:01.54 PLANLOCAL {"holgura": 0.106, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 34.4}
+16:03:01.73 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.161, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 28.2}
+16:03:01.85 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:03:01.85 TERRENO   {"nubes": 15, "ms": 14.6, "escaleras": 7, "bordes_sueltos": 3, "sin_datos": 81, "puntos": 2214, "bordes": 4, "bloque": 81, "piso_robot": -0.27, "recordados": 4, "reflejos": 20, "celdas_reflejo": 2, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo"}
+16:03:01.91 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.807, "yaw": 1.3666, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.023, 1.674], "piso": -0.269, "huella": null, "fondo_visto": false, "t": 1795622581.8836884}
+16:03:01.93 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 32.6}
+16:03:01.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.807, "escalones": 0, "escalon": 0.15}}
+16:03:02.53 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 32.3}
+16:03:02.74 PLANLOCAL {"holgura": 0.104, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 151.46, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 40.0}
+16:03:02.94 PLANLOCAL {"holgura": 0.103, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 151.278, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 38.7}
+16:03:02.97 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.807, "yaw": 1.3678, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.024, 1.673], "piso": -0.27, "huella": null, "fondo_visto": false, "t": 1795622582.945807}
+16:03:03.03 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -106)"}
+16:03:03.24 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.163, "modo": "omni", "giro_rumbo": 149.939, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 34.8}
+16:03:03.65 ESCALERA  ve: {"tipo": null, "t": 1795622583.6288457}
+16:03:03.84 PLANLOCAL {"holgura": 0.104, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.16, "modo": "omni", "giro_rumbo": 149.48, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 35.5}
+16:03:03.96 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:03:04.32 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.6, "yaw": 1.1774, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [-0.005, 1.652], "piso": -0.268, "huella": null, "fondo_visto": false, "t": 1795622584.295373}
+16:03:04.32 ROS-INFO  [go2_terreno] escalera: bajada a 0.60 m (0 escalones de ~15 cm, ancho 0.4 m)
+16:03:04.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.6, "escalones": 0, "escalon": 0.15}}
+16:03:04.85 TERRENO   {"nubes": 14, "ms": 11.5, "escaleras": 9, "bordes_sueltos": 3, "sin_datos": 55, "puntos": 2282, "bordes": 6, "bloque": 235, "piso_robot": -0.267, "recordados": 2, "reflejos": 14, "celdas_reflejo": 14, "caida": "a 0.60 m, 0.4 m de ancho, sin ver el fondo"}
+16:03:05.04 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 1.2, "giro": 180.0, "puede_girar": true, "dist_meta": 1.157, "modo": "omni", "giro_rumbo": 149.641, "v_tope": 0.572, "v_motivo": "llegando", "ms": 35.5}
+16:03:05.24 PLANLOCAL {"holgura": 0.004, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.149, "modo": "cerca", "v_tope": 0.4, "v_motivo": "cerca", "ms": 33.7}
+16:03:05.36 PLANLOCAL {"holgura": 0.092, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.146, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 54.3}
+16:03:05.36 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:03:05.37 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.6, "yaw": 1.1773, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [-0.006, 1.65], "piso": -0.267, "huella": null, "fondo_visto": false, "t": 1795622585.350896}
+16:03:05.52 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:03:05.86 PLANLOCAL {"holgura": 0.098, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.148, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 57.5}
+16:03:05.86 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:03:06.14 ESCALERA  ve: {"tipo": null, "t": 1795622586.123408}
+16:03:06.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:03:06.52 GUARDIAN  {"quieto_patas": true}
+16:03:06.53 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.161, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 27.9}
+16:03:06.64 PLANLOCAL {"holgura": 0.015, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.161, "modo": "cerca", "v_tope": 0.4, "v_motivo": "cerca", "ms": 40.0}
+16:03:06.73 PLANLOCAL {"holgura": 0.018, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.161, "modo": "pasillo", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 27.3}
+16:03:07.03 PLANLOCAL {"holgura": 0.017, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.162, "modo": "pasillo", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 30.9}
+16:03:07.23 PLANLOCAL {"holgura": 0.012, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.162, "modo": "cerca", "v_tope": 0.325, "v_motivo": "subiendo", "ms": 33.0}
+16:03:07.33 PLANLOCAL {"holgura": 0.115, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.163, "modo": "espera", "v_tope": 0.35, "v_motivo": "subiendo", "ms": 29.7}
+16:03:07.38 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.76, "yaw": 1.3239, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.025, 1.667], "piso": -0.266, "huella": null, "fondo_visto": false, "t": 1795622587.340373}
+16:03:07.46 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2", "vista": {"tipo": "bajada", "dist": 0.76, "escalones": 0, "escalon": 0.15}}
+16:03:07.56 PLANLOCAL {"holgura": 0.115, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.162, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 58.0}
+16:03:07.85 TERRENO   {"nubes": 15, "ms": 18.8, "escaleras": 10, "bordes_sueltos": 3, "sin_datos": 59, "puntos": 2266, "bordes": 4, "bloque": 236, "piso_robot": -0.266, "recordados": 2, "reflejos": 17, "celdas_reflejo": 18, "caida": "a 0.76 m, 0.4 m de ancho, sin ver el fondo"}
+16:03:08.33 PLANLOCAL {"holgura": 0.114, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.161, "modo": "omni", "giro_rumbo": 145.491, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 32.1}
+16:03:08.44 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.76, "yaw": 1.3235, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [0.024, 1.667], "piso": -0.267, "huella": null, "fondo_visto": false, "t": 1795622588.411024}
+16:03:08.52 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -112)"}
+16:03:08.96 PLANLOCAL {"holgura": 0.111, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.165, "modo": "omni", "giro_rumbo": 143.692, "v_tope": 0.562, "v_motivo": "llegando", "ms": 61.6}
+16:03:09.18 ESCALERA  ve: {"tipo": null, "t": 1795622589.1458569}
+16:03:09.47 ESC-ESTADO {"estado": "libre", "motivo": "orden de go2v2"}
+16:03:10.74 PLANLOCAL {"holgura": 0.116, "motivo": "ok", "largo": 1.24, "giro": -150.0, "puede_girar": true, "dist_meta": 1.154, "modo": "omni", "giro_rumbo": 143.263, "v_tope": 0.4, "v_motivo": "curva", "ms": 34.3}
+16:03:10.94 PLANLOCAL {"holgura": -0.012, "motivo": "ok", "largo": 1.12, "giro": 150.0, "puede_girar": true, "dist_meta": 1.15, "modo": "cerca", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 40.5}
+16:03:11.02 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+16:03:11.37 PLANLOCAL {"holgura": -0.013, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.139, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 65.4}
+16:03:11.37 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:03:11.46 PLANLOCAL {"holgura": -0.014, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.136, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 62.7}
+16:03:11.46 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+16:03:11.66 PLANLOCAL {"holgura": 0.101, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.136, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 55.8}
+16:03:11.99 ROS-WARN  [go2_planlocal] TRABADO 5 s sin poder girar: voy en REVERSA 0.50 m derecho a un lugar donde el giro de 15 grados cabe (holgura 8 cm) y giro ahi
+16:03:11.99 PLANLOCAL {"motivo": "lugar_giro", "holgura": 0.095, "giro": 15.0, "largo": -0.5, "modo": "reversa"}
+16:03:12.00 PLANLOCAL {"motivo": "lugar_giro", "holgura": 0.0, "giro": 15.0, "largo": -0.5, "modo": "reversa"}
+16:03:12.02 GUARDIAN  {"quieto_patas": true, "docking": true}
+16:03:12.08 ROS-WARN  [go2_guardian] DOCKING freno: 17 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 15 cm adelante de la nariz, -7 cm de costado, 0.28 m de alto (nube L1), 15 cm adelante de la nariz, -7 cm de costado, 0.25 m de alto (nube L1), 16 cm adelante de la nariz, -8 cm de costado, 0.29 m de alto (nube L1), 17 cm adelante de la nariz, -8 cm de costado, 0.28 m de alto (nube L1), 17 cm adelante...
+16:03:12.52 GUARDIAN  {"quieto_patas": false}
+16:03:13.85 TERRENO   {"nubes": 14, "ms": 14.1, "escaleras": 10, "bordes_sueltos": 4, "sin_datos": 74, "puntos": 2186, "bordes": 3, "bloque": 74, "piso_robot": -0.281, "recordados": 2, "reflejos": 29, "celdas_reflejo": 3, "caida": "a 0.54 m, 0.4 m de ancho, sin ver el fondo"}
+16:03:14.58 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 16 cm adelante de la nariz, +1 cm de costado, 0.25 m de alto (nube L1), 18 cm adelante de la nariz, +1 cm de costado, 0.27 m de alto (nube L1), 18 cm adelante de la nariz, +1 cm de costado, 0.26 m de alto (nube L1), 19 cm adelante de la nariz, +1 cm de costado, 0.28 m de alto (nube L1), 19 cm adelante ...
+16:03:16.68 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 19 cm adelante de la nariz, +2 cm de costado, 0.29 m de alto (nube L1), 19 cm adelante de la nariz, +2 cm de costado, 0.28 m de alto (nube L1), 19 cm adelante de la nariz, +2 cm de costado, 0.27 m de alto (nube L1), 19 cm adelante de la nariz, +2 cm de costado, 0.27 m de alto (nube L1), 19 cm adelante ...
+16:03:16.80 ROS-WARN  [go2_planlocal] lugar para girar: no avanza (freno?) tras 0.10 m
+16:03:16.83 PLANLOCAL {"holgura": 0.163, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.061, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 28.7}
+16:03:17.52 GUARDIAN  {"docking": false}
+16:03:17.83 PLANLOCAL {"holgura": 0.143, "motivo": "ok", "largo": 1.08, "giro": 165.0, "puede_girar": true, "dist_meta": 1.074, "modo": "omni", "giro_rumbo": 153.206, "v_tope": 0.425, "v_motivo": "subiendo", "ms": 27.4}
+16:03:18.02 GUARDIAN  {"omni": "usando (rumbo -108)"}
+16:03:18.33 PLANLOCAL {"holgura": 0.148, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.069, "modo": "omni", "giro_rumbo": 149.352, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 31.6}
+16:03:19.52 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:03:24.33 PLANLOCAL {"holgura": 0.144, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.078, "modo": "omni", "giro_rumbo": 148.016, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 29.9}
+16:03:24.53 PLANLOCAL {"holgura": 0.161, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.078, "modo": "omni", "giro_rumbo": 147.934, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 27.5}
+16:03:25.74 PLANLOCAL {"holgura": 0.156, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.074, "modo": "omni", "giro_rumbo": 147.886, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 34.4}
+16:03:26.14 PLANLOCAL {"holgura": 0.158, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.072, "modo": "omni", "giro_rumbo": 147.786, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 39.1}
+16:03:28.05 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:03:29.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:03:30.52 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:03:34.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:03:35.52 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:03:38.24 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:03:46.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:03:47.02 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:03:48.44 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:03:52.02 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:03:53.02 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:03:53.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:03:54.02 GUARDIAN  {"omni": "usando (rumbo -107)"}
+16:03:54.52 GUARDIAN  {"omni": "usando (rumbo -106)"}
+16:03:55.02 GUARDIAN  {"manual": true, "omni": "como antes (pasillo / sin rumbo)"}
+16:03:55.03 PLANLOCAL {"holgura": 0.197, "motivo": "ok", "largo": 1.04, "giro": 150.0, "puede_girar": true, "dist_meta": 1.08, "modo": "omni", "giro_rumbo": 148.837, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 28.0}
+16:03:56.14 PLANLOCAL {"holgura": 0.129, "motivo": "ok", "largo": 1.08, "giro": 165.0, "puede_girar": true, "dist_meta": 1.089, "modo": "omni", "giro_rumbo": 165.457, "v_tope": 0.542, "v_motivo": "llegando", "ms": 40.5}
+16:03:56.84 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 1.08, "giro": -165.0, "puede_girar": true, "dist_meta": 1.091, "modo": "no_gira", "v_tope": 0.4, "v_motivo": "no_gira", "ms": 34.5}
+16:03:57.03 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 1.08, "giro": -165.0, "puede_girar": true, "dist_meta": 1.091, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 27.9}
+16:03:57.45 PLANLOCAL {"holgura": 0.127, "motivo": "ok", "largo": 1.08, "giro": -150.0, "puede_girar": true, "dist_meta": 1.065, "modo": "pasillo", "v_tope": 0.4, "v_motivo": "pasillo", "ms": 46.1}
+16:03:57.54 PLANLOCAL {"holgura": 0.137, "motivo": "ok", "largo": 1.08, "giro": -150.0, "puede_girar": true, "dist_meta": 1.058, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 33.4}
+16:03:57.64 PLANLOCAL {"holgura": 0.174, "motivo": "ok", "largo": 1.04, "giro": -150.0, "puede_girar": true, "dist_meta": 1.018, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 33.5}
+16:03:57.83 PLANLOCAL {"holgura": 0.237, "motivo": "ok", "largo": 0.96, "giro": -150.0, "puede_girar": true, "dist_meta": 0.951, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 27.2}
+16:03:57.93 PLANLOCAL {"holgura": 0.26, "motivo": "ok", "largo": 0.92, "giro": -150.0, "puede_girar": true, "dist_meta": 0.926, "modo": "no_gira", "v_tope": 0.3, "v_motivo": "subiendo", "ms": 32.0}
+16:03:58.14 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.88, "giro": -150.0, "puede_girar": true, "dist_meta": 0.859, "modo": "espera", "v_tope": 0.35, "v_motivo": "subiendo", "ms": 35.5}
+16:03:58.33 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.8, "giro": -165.0, "puede_girar": true, "dist_meta": 0.793, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 29.4}
+16:03:58.63 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.72, "giro": -150.0, "puede_girar": true, "dist_meta": 0.681, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 28.9}
+16:03:58.69 WAYPOINT  x=0.55 y=0.23
+16:03:58.69 ROS-WARN  [go2_metas] llegue: a 0.66 m de la meta
+16:03:58.71 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.0, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 8.0}
+16:03:58.89 METAS     {"planificador": "propio", "modo": "llego", "meta": [0.319, -0.386, 0.04542933791055056], "distancia": 0.59, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 42, "celdas_fantasma": 0, "explorando": false}
+16:03:59.02 GUARDIAN  {"en_meta": true}
+16:03:59.53 PLANLOCAL {"holgura": 0.166, "motivo": "ok", "largo": 0.24, "giro": 0.0, "puede_girar": true, "dist_meta": 0.278, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 26.8}
+16:03:59.75 PLANLOCAL {"holgura": 0.251, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.343, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 49.8}
+16:03:59.75 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:03:59.86 PLANLOCAL {"holgura": 0.042, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": true, "dist_meta": 0.369, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 57.2}
+16:03:59.98 PLANLOCAL {"holgura": 0.058, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": true, "dist_meta": 0.417, "modo": "sin_camino_omni", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 76.3}
+16:04:00.07 PLANLOCAL {"holgura": 0.036, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": true, "dist_meta": 0.434, "modo": "angosto", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 64.0}
+16:04:00.23 PLANLOCAL {"holgura": 0.053, "motivo": "ok", "largo": 0.4, "giro": 0.0, "puede_girar": true, "dist_meta": 0.505, "modo": "espera", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 26.7}
+16:04:00.44 PLANLOCAL {"holgura": 0.051, "motivo": "ok", "largo": 0.52, "giro": 0.0, "puede_girar": true, "dist_meta": 0.579, "modo": "espera", "v_tope": 0.275, "v_motivo": "subiendo", "ms": 34.5}
+16:04:00.52 GUARDIAN  {"manual": false}
+16:04:00.83 PLANLOCAL {"holgura": 0.051, "motivo": "ok", "largo": 0.56, "giro": 0.0, "puede_girar": true, "dist_meta": 0.65, "modo": "espera", "v_tope": 0.371, "v_motivo": "llegando", "ms": 27.9}
+16:04:01.04 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.66, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.375, "v_motivo": "llegando", "ms": 34.8}
+16:04:01.33 ROS-WARN  [go2_guardian] llego a la meta (a 0.10 m): quieto hasta otra meta
+16:04:01.52 GUARDIAN  {"quieto_patas": true}
+16:04:02.04 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.672, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 41.5}
+16:04:02.14 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.672, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "llegando", "ms": 35.7}
+16:04:03.83 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.672, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 33.5}
+16:04:04.23 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.673, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.38, "v_motivo": "llegando", "ms": 29.7}
+16:04:04.93 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.675, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 31.6}
+16:04:05.44 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 35.6}
+16:04:05.64 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.677, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 42.8}
+16:04:05.96 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:04:06.14 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.679, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.382, "v_motivo": "llegando", "ms": 33.5}
+16:04:06.23 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.678, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 32.3}
+16:04:06.64 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 37.6}
+16:04:06.73 PLANLOCAL {"holgura": 0.108, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.677, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 28.9}
+16:04:07.03 PLANLOCAL {"holgura": 0.084, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 32.7}
+16:04:07.53 PLANLOCAL {"holgura": 0.103, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.675, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 32.2}
+16:04:08.03 PLANLOCAL {"holgura": 0.082, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.675, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 31.4}
+16:04:08.14 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.674, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 41.0}
+16:04:08.73 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.675, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 31.2}
+16:04:08.83 PLANLOCAL {"holgura": 0.106, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.674, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 30.7}
+16:04:09.34 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 35.1}
+16:04:09.44 PLANLOCAL {"holgura": 0.102, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 37.8}
+16:04:09.94 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 37.5}
+16:04:10.04 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 34.7}
+16:04:12.14 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.676, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 37.5}
+16:04:12.83 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.674, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 29.8}
+16:04:13.64 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.674, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.38, "v_motivo": "llegando", "ms": 42.9}
+16:04:16.05 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:04:16.64 PLANLOCAL {"holgura": 0.111, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.672, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 40.0}
+16:04:16.73 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.671, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "llegando", "ms": 29.2}
+16:04:17.84 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.674, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 40.9}
+16:04:18.83 PLANLOCAL {"holgura": 0.081, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.675, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 30.8}
+16:04:19.74 PLANLOCAL {"holgura": 0.098, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.673, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 37.6}
+16:04:20.26 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.674, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.38, "v_motivo": "llegando", "ms": 54.1}
+16:04:21.03 PLANLOCAL {"holgura": 0.104, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.677, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 30.9}
+16:04:22.14 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.675, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 42.2}
+16:04:22.34 PLANLOCAL {"holgura": 0.1, "motivo": "ok", "largo": 0.44, "giro": 0.0, "puede_girar": true, "dist_meta": 0.677, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.379, "v_motivo": "algo_adelante", "ms": 37.1}
+16:04:22.74 PLANLOCAL {"holgura": 0.096, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.677, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.381, "v_motivo": "llegando", "ms": 34.3}
+16:04:26.15 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:04:35.87 ESCALERA  ve: {"tipo": "subida", "dist": 1.473, "yaw": 1.2541, "escalon": 0.157, "escalones": 2, "ancho": 1.0, "borde": [0.624, 1.044], "piso": -0.321, "huella": 0.3, "t": 1795622675.8410811}
+16:04:35.87 ROS-INFO  [go2_terreno] escalera: subida a 1.47 m (2 escalones de ~16 cm, ancho 1.0 m)
+16:04:35.94 ESCALERA  ve: {"tipo": null, "t": 1795622675.9135523}
+16:04:36.16 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:04:46.34 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:04:56.35 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:05:06.54 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:05:16.74 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:05:26.85 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:05:36.95 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:05:47.05 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:05:57.16 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:06:07.35 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:06:17.45 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:06:27.55 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:06:37.66 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:06:47.76 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:06:57.85 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:07:07.95 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:07:18.05 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:07:28.15 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:07:38.25 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:07:48.25 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:07:58.45 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:08:08.56 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:08:18.66 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:08:25.18 ROS-WARN  [go2_aruco] DOCKING: veo el codigo 0 a 1.55 m
+16:08:25.53 GUARDIAN  {"quieto_patas": false, "docking": true}
+16:08:25.75 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 0.48, "giro": 0.0, "puede_girar": true, "dist_meta": 0.609, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.33, "v_motivo": "algo_adelante", "ms": 49.5}
+16:08:26.52 PLANLOCAL {"holgura": 0.037, "motivo": "ok", "largo": 0.44, "giro": -15.0, "puede_girar": true, "dist_meta": 0.462, "modo": "angosto", "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 119.0}
+16:08:26.59 ROS-WARN  [go2_guardian] DOCKING freno: 2 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 19 cm adelante de la nariz, +12 cm de costado, 0.27 m de alto (terreno), 19 cm adelante de la nariz, +12 cm de costado, 0.26 m de alto (terreno)
+16:08:26.68 PLANLOCAL {"holgura": 0.21, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.408, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 77.3}
+16:08:26.68 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:26.88 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:08:27.03 GUARDIAN  {"freno": "adelante"}
+16:08:27.52 GUARDIAN  {"freno": null}
+16:08:28.23 ROS-WARN  [go2_aruco] DOCKING: delante del codigo (5 cm y 5 grados de donde queria): lo miro quieto
+16:08:28.52 GUARDIAN  {"quieto_patas": true}
+16:08:28.68 ROS-WARN  [go2_guardian] DOCKING freno: 8 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 10 cm adelante de la nariz, +15 cm de costado, 0.26 m de alto (terreno), 10 cm adelante de la nariz, +16 cm de costado, 0.32 m de alto (terreno), 11 cm adelante de la nariz, +16 cm de costado, 0.30 m de alto (terreno), 14 cm adelante de la nariz, +14 cm de costado, 0.31 m de alto (terreno), 15 cm adela...
+16:08:29.31 ROS-WARN  [go2_aruco] DOCKING: medido (8 fotos, el codigo a 1.13 m, mira hacia: la camara (no es una pared derecha (3.2 cm de desparejo))). EJE de la caja: el codigo y el fondo (NO veo las paredes de los costados: pared derecha de la caja despareja (2.0 cm); el codigo tiene que estar en el MEDIO del fondo). Me alineo afuera
+16:08:29.53 GUARDIAN  {"quieto_patas": false}
+16:08:30.69 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 13 cm adelante de la nariz, +10 cm de costado, 0.26 m de alto (terreno), 14 cm adelante de la nariz, +10 cm de costado, 0.25 m de alto (terreno), 15 cm adelante de la nariz, +11 cm de costado, 0.32 m de alto (terreno), 18 cm adelante de la nariz, +9 cm de costado, 0.26 m de alto (terreno), 19 cm adelan...
+16:08:31.02 GUARDIAN  {"quieto_patas": true}
+16:08:31.52 GUARDIAN  {"quieto_patas": false}
+16:08:32.19 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:08:32.69 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:08:32.78 ROS-WARN  [go2_guardian] DOCKING freno: 7 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 9 cm adelante de la nariz, +14 cm de costado, 0.27 m de alto (terreno), 9 cm adelante de la nariz, +14 cm de costado, 0.25 m de alto (terreno), 10 cm adelante de la nariz, +15 cm de costado, 0.32 m de alto (terreno), 13 cm adelante de la nariz, +12 cm de costado, 0.26 m de alto (terreno), 13 cm adelant...
+16:08:33.82 ROS-WARN  [go2_guardian] FRENO: algo a menos de 12 cm adelante del perro (el planificador queria ir para alla)
+16:08:34.02 GUARDIAN  {"freno": "adelante"}
+16:08:34.89 ROS-WARN  [go2_guardian] DOCKING freno: 14 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 12 cm adelante de la nariz, +14 cm de costado, 0.27 m de alto (terreno), 12 cm adelante de la nariz, +14 cm de costado, 0.25 m de alto (terreno), 13 cm adelante de la nariz, +15 cm de costado, 0.32 m de alto (terreno), 15 cm adelante de la nariz, +7 cm de costado, 0.27 m de alto (nube L1), 15 cm adela...
+16:08:35.52 GUARDIAN  {"freno": null}
+16:08:36.01 ROS-WARN  [go2_guardian] FRENO: algo a menos de 12 cm adelante del perro (el planificador queria ir para alla)
+16:08:36.02 GUARDIAN  {"freno": "adelante"}
+16:08:36.52 GUARDIAN  {"freno": null}
+16:08:36.86 PLANLOCAL {"holgura": 0.033, "motivo": "ok", "largo": 0.28, "giro": -30.0, "puede_girar": true, "dist_meta": 0.303, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 61.9}
+16:08:37.16 PLANLOCAL {"holgura": 0.215, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.309, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 62.8}
+16:08:37.16 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:37.58 ROS-WARN  [go2_guardian] DOCKING freno: 6 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 15 cm adelante de la nariz, +8 cm de costado, 0.28 m de alto (nube L1), 15 cm adelante de la nariz, +8 cm de costado, 0.28 m de alto (nube L1), 15 cm adelante de la nariz, +8 cm de costado, 0.27 m de alto (nube L1), 15 cm adelante de la nariz, +8 cm de costado, 0.27 m de alto (nube L1), 15 cm adelante ...
+16:08:38.17 PLANLOCAL {"holgura": 0.031, "motivo": "ok", "largo": 0.28, "giro": -15.0, "puede_girar": true, "dist_meta": 0.297, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 65.9}
+16:08:38.52 GUARDIAN  {"quieto_patas": true}
+16:08:39.02 GUARDIAN  {"quieto_patas": false}
+16:08:39.47 PLANLOCAL {"holgura": 0.196, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.315, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 66.3}
+16:08:39.47 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:39.97 PLANLOCAL {"holgura": 0.033, "motivo": "ok", "largo": 0.28, "giro": -15.0, "puede_girar": true, "dist_meta": 0.31, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 64.4}
+16:08:39.99 ROS-WARN  [go2_guardian] DOCKING freno: 10 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 12 cm adelante de la nariz, +13 cm de costado, 0.27 m de alto (nube L1), 15 cm adelante de la nariz, +7 cm de costado, 0.27 m de alto (nube L1), 15 cm adelante de la nariz, +7 cm de costado, 0.27 m de alto (nube L1), 15 cm adelante de la nariz, +7 cm de costado, 0.26 m de alto (nube L1), 15 cm adelant...
+16:08:40.01 ROS-WARN  [go2_guardian] FRENO: algo a menos de 12 cm adelante del perro (el planificador queria ir para alla)
+16:08:41.02 GUARDIAN  {"quieto_patas": true}
+16:08:41.52 GUARDIAN  {"quieto_patas": false}
+16:08:41.61 PLANLOCAL {"holgura": 0.158, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.247, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 10.8}
+16:08:41.87 PLANLOCAL {"holgura": 0.168, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.254, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 70.6}
+16:08:41.87 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:41.94 PLANLOCAL {"holgura": 0.082, "motivo": "ok", "largo": 0.24, "giro": 0.0, "puede_girar": true, "dist_meta": 0.266, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 38.8}
+16:08:42.38 PLANLOCAL {"holgura": 0.03, "motivo": "ok", "largo": 0.28, "giro": -30.0, "puede_girar": true, "dist_meta": 0.283, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 80.4}
+16:08:42.58 ROS-WARN  [go2_guardian] DOCKING freno: 3 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 15 cm adelante de la nariz, +7 cm de costado, 0.26 m de alto (nube L1), 15 cm adelante de la nariz, +7 cm de costado, 0.26 m de alto (nube L1), 15 cm adelante de la nariz, +7 cm de costado, 0.25 m de alto (nube L1)
+16:08:42.86 PLANLOCAL {"holgura": 0.191, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.296, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 57.2}
+16:08:42.86 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:43.13 PLANLOCAL {"holgura": 0.168, "motivo": "ok", "largo": 0.28, "giro": 15.0, "puede_girar": true, "dist_meta": 0.306, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 33.5}
+16:08:43.28 PLANLOCAL {"holgura": 0.039, "motivo": "ok", "largo": 0.28, "giro": -15.0, "puede_girar": true, "dist_meta": 0.308, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 82.5}
+16:08:43.71 PLANLOCAL {"holgura": 0.214, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.321, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 106.1}
+16:08:43.71 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:44.11 PLANLOCAL {"holgura": 0.036, "motivo": "ok", "largo": 0.28, "giro": -15.0, "puede_girar": true, "dist_meta": 0.307, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 69.2}
+16:08:44.67 PLANLOCAL {"holgura": 0.188, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.28, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 66.9}
+16:08:44.67 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:45.03 PLANLOCAL {"holgura": 0.056, "motivo": "ok", "largo": 0.28, "giro": 0.0, "puede_girar": true, "dist_meta": 0.285, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 31.2}
+16:08:45.68 ROS-WARN  [go2_guardian] DOCKING freno: 8 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 14 cm adelante de la nariz, +9 cm de costado, 0.27 m de alto (nube L1), 14 cm adelante de la nariz, +9 cm de costado, 0.26 m de alto (nube L1), 14 cm adelante de la nariz, +9 cm de costado, 0.26 m de alto (nube L1), 14 cm adelante de la nariz, +9 cm de costado, 0.25 m de alto (nube L1), 15 cm adelante ...
+16:08:45.91 PLANLOCAL {"holgura": 0.172, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.248, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 9.7}
+16:08:46.26 PLANLOCAL {"holgura": 0.067, "motivo": "ok", "largo": 0.24, "giro": 0.0, "puede_girar": true, "dist_meta": 0.254, "modo": "sin_camino_omni", "v_tope": 0.25, "v_motivo": "llegando", "ms": 58.6}
+16:08:46.33 PLANLOCAL {"holgura": 0.066, "motivo": "ok", "largo": 0.24, "giro": 0.0, "puede_girar": true, "dist_meta": 0.262, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 30.3}
+16:08:46.87 PLANLOCAL {"holgura": 0.045, "motivo": "ok", "largo": 0.24, "giro": 0.0, "puede_girar": true, "dist_meta": 0.279, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 64.8}
+16:08:46.96 PLANLOCAL {"holgura": 0.2, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.28, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 54.5}
+16:08:46.96 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+16:08:47.16 PLANLOCAL {"holgura": 0.034, "motivo": "ok", "largo": 0.28, "giro": -15.0, "puede_girar": true, "dist_meta": 0.282, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 57.9}
+16:08:48.08 ROS-WARN  [go2_guardian] DOCKING freno: 5 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 14 cm adelante de la nariz, +12 cm de costado, 0.28 m de alto (nube L1), 16 cm adelante de la nariz, +12 cm de costado, 0.29 m de alto (nube L1), 16 cm adelante de la nariz, +12 cm de costado, 0.28 m de alto (nube L1), 16 cm adelante de la nariz, +12 cm de costado, 0.27 m de alto (nube L1), 16 cm adela...
+16:08:48.31 PLANLOCAL {"holgura": 0.163, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.244, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 9.9}
+16:08:48.55 PLANLOCAL {"holgura": 0.034, "motivo": "ok", "largo": 0.24, "giro": -15.0, "puede_girar": true, "dist_meta": 0.252, "modo": "angosto", "v_tope": 0.25, "v_motivo": "llegando", "ms": 52.6}
+16:08:49.05 ROS-WARN  [go2_aruco] DOCKING: ALINEADO con la caja (1.0 cm de costado, 3.0 grados): entro derecho hasta 12 cm del fondo
+16:08:49.51 PLANLOCAL {"holgura": 0.167, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.229, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 8.6}
+16:08:50.08 ROS-WARN  [go2_guardian] DOCKING freno: 1 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 16 cm adelante de la nariz, +14 cm de costado, 0.27 m de alto (terreno)
+16:08:50.28 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:08:50.52 GUARDIAN  {"freno": "adelante"}
+16:08:51.02 GUARDIAN  {"freno": null}
+16:08:51.28 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:08:51.38 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:08:51.52 GUARDIAN  {"freno": "a la derecha"}
+16:08:51.68 ROS-WARN  [go2_guardian] FRENO: algo a menos de 5 cm a la derecha del perro (el planificador queria ir para alla)
+16:08:51.78 ROS-WARN  [go2_guardian] FRENO: algo a menos de 13 cm adelante del perro (el planificador queria ir para alla)
+16:08:52.02 GUARDIAN  {"freno": "adelante"}
+16:08:52.19 ROS-WARN  [go2_guardian] DOCKING freno: 2 puntos en el pasillo de adelante (hasta 20 cm de la nariz, SIN la caja medida): 8 cm adelante de la nariz, +16 cm de costado, 0.28 m de alto (terreno), 8 cm adelante de la nariz, +16 cm de costado, 0.27 m de alto (terreno)
+16:08:53.04 ROS-ERROR [go2_aruco] DOCKING EN CAJA: me pare con la nariz a 58 cm del fondo y NO puedo avanzar (guardian: freno adelante, parado por -): no me acuesto aca. 'go2v2 dock-salir' para salir derecho
+16:08:53.52 GUARDIAN  {"freno": null, "docking": false}
+16:08:54.02 GUARDIAN  {"quieto_patas": true}
+16:09:26.52 GUARDIAN  {"quieto_patas": false}
+16:09:27.52 GUARDIAN  {"manual": true}
+16:09:29.11 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 100 hasta ahora
+16:09:29.34 PLANLOCAL {"holgura": 0.159, "motivo": "ok", "largo": 0.24, "giro": -15.0, "puede_girar": true, "dist_meta": 0.266, "modo": "espera", "v_tope": 0.25, "v_motivo": "llegando", "ms": 34.7}
+16:09:29.54 PLANLOCAL {"holgura": 0.15, "motivo": "ok", "largo": 0.32, "giro": 45.0, "puede_girar": true, "dist_meta": 0.353, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.25, "v_motivo": "llegando", "ms": 36.0}
+16:09:29.63 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 0.36, "giro": -15.0, "puede_girar": true, "dist_meta": 0.408, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.25, "v_motivo": "algo_adelante", "ms": 28.8}
+16:09:30.04 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 0.4, "giro": 15.0, "puede_girar": true, "dist_meta": 0.551, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.275, "v_motivo": "subiendo", "ms": 42.0}
+16:09:30.13 PLANLOCAL {"holgura": 0.11, "motivo": "ok", "largo": 0.4, "giro": 15.0, "puede_girar": true, "dist_meta": 0.571, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.283, "v_motivo": "algo_adelante", "ms": 30.7}
+16:09:30.24 PLANLOCAL {"holgura": 0.117, "motivo": "ok", "largo": 0.44, "giro": 15.0, "puede_girar": true, "dist_meta": 0.612, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.308, "v_motivo": "subiendo", "ms": 36.7}
+16:09:30.63 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.6, "giro": 15.0, "puede_girar": true, "dist_meta": 0.735, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.4, "v_motivo": "escalon", "ms": 31.1}
+16:09:32.02 GUARDIAN  {"manual": false}
+16:09:33.02 GUARDIAN  {"quieto_patas": true}
+16:09:37.15 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+16:09:37.86 FIN       cierre

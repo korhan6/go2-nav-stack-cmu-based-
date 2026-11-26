@@ -1,0 +1,1057 @@
+22:32:07.24 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261110_223207.log (trabado = 6 s sin avanzar 10 cm con meta)
+22:32:07.27 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+22:32:07.31 ROS-INFO  [go2_terreno] go2_terreno listo: escalones de hasta 22 cm se pisan, mas es borde; escalera = 2+ escalones de 12+ cm (las bajadas las baja go2_escaleras en reversa)
+22:32:07.31 ROS-INFO  [go2_guardian] freno de cercania con el cuerpo de 70 x 33 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12...
+22:32:07.31 ROS-INFO  [go2_guardian] go2_guardian listo: /cmd_vel -> perro (Move a 50 Hz, StopMove si la orden se vence 0.25 s). PS4: CRUZ acostar, TRIANGULO levantar, CIRCULO pausa, SHARE+CUADRADO bloquear, SHARE+CIRCULO recuperar (CUADRADO = ir a la escalera y PS = ir a la base: go2_aruco)
+22:32:07.40 ROS-WARN  [go2_sensores] rango del L1: la tabla de calibrar-ancho (51 cm +9.6, 76 cm -1.6) NO se usa (tabla_rango:=true para usarla)
+22:32:07.40 ROS-ERROR [go2_sensores] rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+22:32:07.40 ROS-WARN  [go2_sensores] calibracion del L1 (/root/.go2_v2/calib_lidar.yaml): montaje corregido rolido -0.41, cabeceo 0.58, rumbo -0.00 grados; sesgo del rango 0.0 cm
+22:32:07.42 ROS-INFO  [go2_sensores] NIVELADO (inicio): vertical de la IMU del cuerpo (/lowstate) para Point-LIO; IMU del L1 rotada 58.1 grados (medida contra la IMU del cuerpo (/root/.go2_v2/imu_rot.yaml))
+22:32:07.43 ROS-INFO  [go2_escaleras] go2_escaleras apagado: sube de frente, baja en REVERSA (v 0.20 m/s, giro a 0.60 m del borde)
+22:32:07.49 ROS-INFO  [go2_sensores] go2_sensores listo: /utlidar/cloud + /utlidar/imu -> marco 'body' (Point-LIO)
+22:32:07.63 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+22:32:07.63 ROS-INFO  [go2_fantasmas] go2_fantasmas ACTIVO: /registered_scan -> /registered_scan_limpia (min 2 puntos en 0.5 s, radio 4.0 m)
+22:32:07.65 ROS-INFO  [go2_planlocal] cuerpo: circulos de 16.5 cm, centros a +18.5 / -18.5 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:32:07.65 ROS-INFO  [go2_planlocal] go2_planlocal listo: 3 circulos, holgura_min 0.05 m, camino cortado en la meta, para (camino de 1 punto) si no hay camino. OMNI: esquiva de costado (dirDiffThre omni 1.40)
+22:32:07.69 ROS-INFO  [go2_patas] autocalibracion: cargada de /root/.go2_v2/autocalib.yaml: escala patas adelante 1.70, lado 1.12, giro 1.01; atraso IMU cuerpo 2 ms
+22:32:07.69 ROS-INFO  [go2_patas] go2_patas: IMU del cuerpo -> /go2/imu_cuerpo (FAST-LIO), /go2/quieto (ZUPT), /go2/mapa_ok
+22:32:07.69 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+22:32:07.70 ROS-WARN  [go2_guardian] PARO: todavia no llega la nube del lidar (Point-LIO iria a ciegas)
+22:32:07.72 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:32:07.76 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+22:32:07.91 ESC-ESTADO {"estado": "libre", "motivo": ""}
+22:32:08.16 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+22:32:08.22 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+22:32:08.26 GUARDIAN  {"quieto_patas": true}
+22:32:08.48 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+22:32:08.49 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+22:32:08.69 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+22:32:09.99 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.7 grados contra la IMU del cuerpo (sesgo 0.06 0.10 0.00 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+22:32:10.26 ROS-WARN  [go2_guardian] evasion de obstaculos de Unitree PRENDIDA: la apago (la hace CMU)
+22:32:10.42 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+22:32:10.52 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+22:32:10.76 GUARDIAN  {"parado_por": null}
+22:32:46.77 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:32:50.76 GUARDIAN  {"manual": false}
+22:32:51.76 GUARDIAN  {"quieto_patas": true}
+22:32:52.26 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:32:53.76 GUARDIAN  {"manual": false}
+22:32:54.27 GUARDIAN  {"manual": true}
+22:32:55.76 GUARDIAN  {"manual": false}
+22:32:56.76 GUARDIAN  {"quieto_patas": true}
+22:32:57.76 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:32:59.26 GUARDIAN  {"manual": false}
+22:33:00.27 GUARDIAN  {"manual": true}
+22:33:02.76 GUARDIAN  {"manual": false}
+22:33:03.76 GUARDIAN  {"quieto_patas": true}
+22:33:06.26 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:33:14.76 GUARDIAN  {"manual": false}
+22:33:16.26 GUARDIAN  {"manual": true}
+22:33:16.30 ROS-WARN  [go2_patas] GIRO EN EL SITIO (149 grados): el SLAM movio el centro 37 cm (termino a 34), las patas 3 cm; el SLAM giro -1.7 % contra la IMU del cuerpo; circulo del L1 46 cm; patas a FAST-LIO 100 % -> el SLAM giro 1.7 % de MENOS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+22:33:22.75 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 1 ms, rotacion 2 grados (eje [0.98, -0.05, -0.21]), el L1 mide el giro +1.9 %
+22:33:23.26 GUARDIAN  {"manual": false}
+22:33:24.26 GUARDIAN  {"quieto_patas": true}
+22:33:24.30 ROS-WARN  [go2_patas] GIRO EN EL SITIO (125 grados): el SLAM movio el centro 48 cm (termino a 45), las patas 6 cm; el SLAM giro -2.8 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 57 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 1.9 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+22:33:27.76 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:33:29.23 TERRENO   {"nubes": 15, "ms": 28.3, "escaleras": 0, "bordes_sueltos": 7, "sin_datos": 5, "puntos": 4346, "bordes": 25, "bloque": 5, "piso_robot": -0.408, "recordados": 0, "reflejos": 32, "celdas_reflejo": 40, "margen_sombra": -0.221, "bajadas_descartadas": 2, "descartada": "a 0.90 m: escalon 1 dentro de la sombra del borde (a 0.62 m del L1, se ve recien a 0.85): reflejo"}
+22:33:31.26 GUARDIAN  {"manual": false}
+22:33:32.26 GUARDIAN  {"quieto_patas": true}
+22:33:34.22 META      nueva meta x=0.81 y=-0.18 (a 3.33 m)
+22:33:34.23 META      nueva meta x=0.81 y=-0.18 (a 3.33 m)
+22:33:34.24 ESTADO    pos (-2.38, -1.12) rumbo -160° | meta a 3.33 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: sin_meta holgura 0.0
+22:33:34.28 WAYPOINT  x=-1.16 y=-0.46
+22:33:34.33 PLANLOCAL {"holgura": 0.232, "motivo": "ok", "largo": 1.08, "giro": 180.0, "puede_girar": true, "dist_meta": 1.104, "modo": "omni", "giro_rumbo": -165.0, "ms": 41.7}
+22:33:34.69 METAS     {"planificador": "propio", "modo": "propio", "meta": [0.8135145306587219, -0.17509174346923828, -0.12106958031654358], "distancia": 3.04, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 4, "explorando": false, "ruta_m": 3.3}
+22:33:34.76 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo 33)"}
+22:33:35.26 GUARDIAN  {"omni": "usando (rumbo 29)"}
+22:33:35.76 GUARDIAN  {"omni": "usando (rumbo 30)"}
+22:33:36.24 ESTADO    pos (-2.42, -1.02) rumbo 168° | meta a 3.34 m | cmd_vel vx 0.00 vy 0.00 wz -1.05 | guardian: orden [0.0, 0.0, -1.047] parado_por=None freno=None | planlocal: ok holgura 0.237
+22:33:36.76 GUARDIAN  {"omni": "usando (rumbo 31)"}
+22:33:37.26 GUARDIAN  {"omni": "usando (rumbo 26)"}
+22:33:37.76 GUARDIAN  {"omni": "usando (rumbo 30)"}
+22:33:38.26 GUARDIAN  {"omni": "usando (rumbo 26)"}
+22:33:38.74 ESTADO    pos (-2.09, -0.76) rumbo 106° | meta a 2.96 m | cmd_vel vx 0.00 vy 0.00 wz -1.05 | guardian: orden [0.0, 0.0, -1.047] parado_por=None freno=None | planlocal: ok holgura 0.3
+22:33:38.77 GUARDIAN  {"omni": "usando (rumbo 28)"}
+22:33:39.26 GUARDIAN  {"omni": "usando (rumbo 23)"}
+22:33:39.76 GUARDIAN  {"omni": "usando (rumbo 26)"}
+22:33:40.27 GUARDIAN  {"omni": "usando (rumbo 30)"}
+22:33:40.48 WAYPOINT  x=-0.67 y=-0.37
+22:33:40.54 ROS-WARN  [go2_patas] GIRO EN EL SITIO (144 grados): el SLAM movio el centro 52 cm (termino a 52), las patas 17 cm; el SLAM giro +0.6 % contra la IMU del cuerpo (IMU L1/cuerpo +1.9 %); circulo del L1 62 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 62 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+22:33:40.76 GUARDIAN  {"omni": "usando (rumbo 32)"}
+22:33:40.88 WAYPOINT  x=-0.29 y=-0.59
+22:33:41.24 ESTADO    pos (-0.91, -0.70) rumbo 34° | meta a 1.80 m | cmd_vel vx 0.21 vy -0.06 wz -0.44 | guardian: orden [0.0, 0.0, -0.631] parado_por=None freno=None | planlocal: ok holgura 0.128
+22:33:41.26 GUARDIAN  {"omni": "usando (rumbo 13)"}
+22:33:41.32 PLANLOCAL {"holgura": 0.067, "motivo": "ok", "largo": 0.88, "giro": 15.0, "puede_girar": false, "dist_meta": 0.886, "modo": "no_gira", "ms": 35.9}
+22:33:41.48 PLANLOCAL {"holgura": 0.044, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": false, "dist_meta": 0.849, "modo": "angosto", "ms": 90.4}
+22:33:41.58 PLANLOCAL {"holgura": 0.05, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.804, "modo": "sin_camino_omni", "ms": 93.7}
+22:33:41.58 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:33:41.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:33:41.88 WAYPOINT  x=0.11 y=-0.49
+22:33:41.95 PLANLOCAL {"holgura": -0.022, "motivo": "ok", "largo": 0.68, "giro": -15.0, "puede_girar": false, "dist_meta": 0.712, "modo": "cerca", "ms": 43.6}
+22:33:42.04 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": -30.0, "puede_girar": true, "dist_meta": 1.123, "modo": "espera", "ms": 49.5}
+22:33:43.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.96, "giro": -45.0, "puede_girar": true, "dist_meta": 0.915, "modo": "omni", "giro_rumbo": -10.149, "ms": 59.3}
+22:33:43.26 GUARDIAN  {"omni": "usando (rumbo 17)"}
+22:33:43.48 WAYPOINT  x=0.52 y=-0.38
+22:33:43.74 ESTADO    pos (-0.06, -0.76) rumbo 16° | meta a 1.05 m | cmd_vel vx 0.38 vy 0.01 wz 0.04 | guardian: orden [0.214, -0.053, -0.363] parado_por=None freno=None | planlocal: ok holgura 0.3
+22:33:43.77 GUARDIAN  {"omni": "usando (rumbo 30)"}
+22:33:44.26 GUARDIAN  {"omni": "usando (rumbo 39)"}
+22:33:44.29 WAYPOINT  x=0.81 y=-0.18
+22:33:44.76 GUARDIAN  {"omni": "usando (rumbo 34)"}
+22:33:45.26 GUARDIAN  {"omni": "usando (rumbo 37)"}
+22:33:45.27 WAYPOINT  x=0.36 y=-0.30
+22:33:45.27 LLEGADA   llego en 11 s ({"d": 0.476, "llego": true})
+22:33:45.27 ROS-WARN  [go2_metas] llegue: a 0.48 m de la meta
+22:33:45.29 ROS-WARN  [go2_guardian] llego a la meta (a 0.48 m): quieto hasta otra meta
+22:33:45.34 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.02, "ms": 41.8}
+22:33:45.67 METAS     {"planificador": "propio", "modo": "llego", "meta": [0.8135145306587219, -0.17509174346923828, -0.12106958031654358], "distancia": 0.4, "fantasmas_pisados_borrados": 99, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 59, "explorando": false}
+22:33:45.76 GUARDIAN  {"en_meta": true, "omni": "como antes (pasillo / sin rumbo)"}
+22:33:46.26 GUARDIAN  {"quieto_patas": true}
+22:34:04.97 ROS-ERROR [go2_sensores] el reloj del perro SALTO (-0.0 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+22:34:05.05 ROS-WARN  [go2_robot_state] Moved backwards in time, re-publishing joint transforms!
+22:34:05.68 ROS-WARN  [go2_guardian] PARO: no llega la nube del lidar hace 0.7 s (Point-LIO va solo con la IMU y se corre)
+22:34:05.72 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+22:34:15.76 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:34:19.60 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 135.0, "puede_girar": true, "dist_meta": 0.258, "modo": "sin_camino_omni", "ms": 114.1}
+22:34:19.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 135.0, "puede_girar": true, "dist_meta": 0.258, "modo": "espera", "ms": 44.2}
+22:34:20.41 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.247, "ms": 18.4}
+22:34:20.64 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 135.0, "puede_girar": true, "dist_meta": 0.257, "modo": "espera", "ms": 52.2}
+22:34:20.90 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 135.0, "puede_girar": true, "dist_meta": 0.276, "modo": "sin_camino_omni", "ms": 111.9}
+22:34:20.96 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.28, "giro": 135.0, "puede_girar": true, "dist_meta": 0.286, "modo": "espera", "ms": 59.3}
+22:34:21.98 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 165.0, "puede_girar": true, "dist_meta": 0.279, "modo": "sin_camino_omni", "ms": 87.4}
+22:34:22.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 165.0, "puede_girar": true, "dist_meta": 0.274, "modo": "espera", "ms": 55.9}
+22:34:23.02 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.243, "ms": 25.3}
+22:34:23.20 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 165.0, "puede_girar": true, "dist_meta": 0.253, "modo": "sin_camino_omni", "ms": 112.1}
+22:34:23.27 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 165.0, "puede_girar": true, "dist_meta": 0.253, "modo": "espera", "ms": 61.6}
+22:34:23.70 ROS-WARN  [go2_patas] GIRO EN EL SITIO (188 grados): el SLAM movio el centro 59 cm (termino a 59), las patas 13 cm; el SLAM giro -1.3 % contra la IMU del cuerpo (IMU L1/cuerpo +2.1 %); circulo del L1 49 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 2.0 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+22:34:24.08 WAYPOINT  x=0.72 y=-0.18
+22:34:24.14 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 180.0, "puede_girar": true, "dist_meta": 1.147, "modo": "no_gira", "ms": 44.8}
+22:34:24.16 METAS     {"planificador": "propio", "modo": "propio", "meta": [0.8135145306587219, -0.17509174346923828, -0.12106958031654358], "distancia": 1.21, "fantasmas_pisados_borrados": 31, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 63, "explorando": false, "ruta_m": 1.31}
+22:34:24.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.187, "modo": "espera", "ms": 56.4}
+22:34:24.27 GUARDIAN  {"en_meta": false}
+22:34:24.74 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 1 ms, rotacion 0 grados (eje [-0.79, -0.61, 0.09]), el L1 mide el giro +1.7 %
+22:34:24.89 WAYPOINT  x=0.39 y=-0.51
+22:34:25.23 TERRENO   {"nubes": 14, "ms": 35.3, "escaleras": 0, "bordes_sueltos": 7, "sin_datos": 2, "puntos": 5823, "bordes": 64, "bloque": 2, "piso_robot": -0.388, "recordados": 214, "reflejos": 30, "celdas_reflejo": 31, "margen_sombra": -0.268, "bajadas_descartadas": 5, "descartada": "a 1.07 m: escalon 1 dentro de la sombra del borde (a 0.80 m del L1, se ve recien a 1.07): reflejo"}
+22:34:25.24 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.28, "giro": 180.0, "puede_girar": true, "dist_meta": 1.31, "modo": "omni", "giro_rumbo": 175.944, "ms": 51.7}
+22:34:25.70 WAYPOINT  x=-0.18 y=-0.48
+22:34:26.23 TERRENO   {"nubes": 15, "ms": 41.2, "escaleras": 0, "bordes_sueltos": 6, "sin_datos": 0, "puntos": 5788, "bordes": 53, "bloque": 0, "piso_robot": -0.419, "recordados": 461, "reflejos": 71, "celdas_reflejo": 30, "margen_sombra": -0.19, "bajadas_descartadas": 8, "descartada": "a 0.90 m: escalon 1 dentro de la sombra del borde (a 0.62 m del L1, se ve recien a 0.81): reflejo"}
+22:34:26.48 WAYPOINT  x=-0.58 y=-0.68
+22:34:27.08 WAYPOINT  x=-1.06 y=-0.46
+22:34:27.83 PLANLOCAL {"holgura": 0.109, "motivo": "ok", "largo": 1.52, "giro": 180.0, "puede_girar": true, "dist_meta": 1.458, "modo": "pasillo", "ms": 40.8}
+22:34:27.88 WAYPOINT  x=-1.26 y=-0.86
+22:34:28.14 PLANLOCAL {"holgura": 0.073, "motivo": "ok", "largo": 1.04, "giro": 90.0, "puede_girar": false, "dist_meta": 1.203, "modo": "pasillo", "ms": 51.7}
+22:34:28.28 PLANLOCAL {"holgura": 0.139, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.273, "modo": "sin_camino_omni", "ms": 94.8}
+22:34:28.28 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:34:28.76 GUARDIAN  {"manual": false}
+22:34:29.22 TERRENO   {"nubes": 15, "ms": 30.0, "escaleras": 0, "bordes_sueltos": 5, "sin_datos": 21, "puntos": 4936, "bordes": 71, "bloque": 21, "piso_robot": -0.48, "recordados": 1412, "reflejos": 13, "celdas_reflejo": 18, "margen_sombra": -0.231, "bajadas_descartadas": 9, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.88): reflejo", "caida": "a 0.67 m, 0.5 m de ancho, 19 cm abajo"}
+22:34:29.76 GUARDIAN  {"quieto_patas": true}
+22:34:30.23 TERRENO   {"nubes": 14, "ms": 26.5, "escaleras": 0, "bordes_sueltos": 8, "sin_datos": 24, "puntos": 4362, "bordes": 69, "bloque": 24, "piso_robot": -0.495, "recordados": 1490, "reflejos": 18, "celdas_reflejo": 19, "margen_sombra": 0.577, "bajadas_descartadas": 10, "descartada": "a 1.00 m: escalon 1 dentro de la sombra del borde (a 0.72 m del L1, se ve recien a 0.95): reflejo", "caida": "a 0.67 m, 0.5 m de ancho, 19 cm abajo"}
+22:34:30.53 PLANLOCAL {"holgura": 0.094, "motivo": "ok", "largo": 1.4, "giro": 180.0, "puede_girar": true, "dist_meta": 1.401, "modo": "pasillo", "ms": 45.0}
+22:34:30.78 PLANLOCAL {"holgura": 0.19, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.396, "modo": "sin_camino_omni", "ms": 92.1}
+22:34:30.78 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:34:31.76 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:34:32.77 GUARDIAN  {"manual": false}
+22:34:33.76 GUARDIAN  {"quieto_patas": true}
+22:34:33.92 PLANLOCAL {"motivo": "lugar_giro", "holgura": 0.129, "giro": -165.0, "largo": 0.25, "modo": "adelante"}
+22:34:33.92 ROS-WARN  [go2_planlocal] TRABADO 5 s sin poder girar: voy ADELANTE 0.25 m derecho a un lugar donde el giro de -165 grados cabe (holgura 10 cm) y giro ahi
+22:34:33.92 PLANLOCAL {"motivo": "lugar_giro", "holgura": 0.0, "giro": -165.0, "largo": 0.25, "modo": "adelante"}
+22:34:34.26 GUARDIAN  {"quieto_patas": false, "docking": true}
+22:34:34.69 WAYPOINT  x=-1.64 y=-1.04
+22:34:35.06 ROS-WARN  [go2_guardian] FRENO: algo a menos de 10 cm adelante del perro (el planificador queria ir para alla)
+22:34:35.19 ROS-WARN  [go2_planlocal] lugar para girar: llego al lugar (0.22 m): ahora gira
+22:34:35.24 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 1.24, "giro": 165.0, "puede_girar": true, "dist_meta": 1.202, "modo": "no_gira", "ms": 52.1}
+22:34:35.43 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 1.24, "giro": 165.0, "puede_girar": true, "dist_meta": 1.21, "modo": "pasillo", "ms": 40.4}
+22:34:35.63 PLANLOCAL {"holgura": 0.04, "motivo": "ok", "largo": 1.2, "giro": 165.0, "puede_girar": true, "dist_meta": 1.172, "modo": "no_gira", "ms": 40.1}
+22:34:35.75 PLANLOCAL {"holgura": 0.128, "motivo": "ok", "largo": 1.6, "giro": -60.0, "puede_girar": false, "dist_meta": 1.153, "modo": "pasillo", "ms": 58.3}
+22:34:35.76 GUARDIAN  {"docking": false}
+22:34:36.22 TERRENO   {"nubes": 15, "ms": 24.7, "escaleras": 0, "bordes_sueltos": 4, "sin_datos": 28, "puntos": 3292, "bordes": 48, "bloque": 28, "piso_robot": -0.497, "recordados": 451, "reflejos": 18, "celdas_reflejo": 19, "margen_sombra": -0.271, "bajadas_descartadas": 11, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.92): reflejo", "caida": "a 0.67 m, 0.5 m de ancho, 19 cm abajo"}
+22:34:36.26 GUARDIAN  {"quieto_patas": true}
+22:34:36.33 PLANLOCAL {"holgura": 0.092, "motivo": "ok", "largo": 1.16, "giro": 165.0, "puede_girar": true, "dist_meta": 1.134, "modo": "espera", "ms": 44.4}
+22:34:36.84 PLANLOCAL {"holgura": 0.121, "motivo": "ok", "largo": 1.16, "giro": 165.0, "puede_girar": true, "dist_meta": 1.132, "modo": "no_gira", "ms": 49.5}
+22:34:37.03 PLANLOCAL {"holgura": 0.141, "motivo": "ok", "largo": 1.16, "giro": 165.0, "puede_girar": true, "dist_meta": 1.131, "modo": "espera", "ms": 40.9}
+22:34:37.64 PLANLOCAL {"holgura": 0.075, "motivo": "ok", "largo": 1.16, "giro": 165.0, "puede_girar": true, "dist_meta": 1.145, "modo": "no_gira", "ms": 48.6}
+22:34:39.26 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:34:39.73 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 1.32, "giro": 165.0, "puede_girar": true, "dist_meta": 1.262, "modo": "espera", "ms": 40.3}
+22:34:40.04 PLANLOCAL {"holgura": 0.156, "motivo": "ok", "largo": 1.44, "giro": 165.0, "puede_girar": true, "dist_meta": 1.383, "modo": "pasillo", "ms": 47.4}
+22:34:40.24 TERRENO   {"nubes": 14, "ms": 26.9, "escaleras": 0, "bordes_sueltos": 1, "sin_datos": 15, "puntos": 3070, "bordes": 50, "bloque": 15, "piso_robot": -0.509, "recordados": 2, "reflejos": 29, "celdas_reflejo": 18, "margen_sombra": -0.332, "bajadas_descartadas": 13, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.98): reflejo", "caida": "a 0.80 m, 0.5 m de ancho, 18 cm abajo"}
+22:34:40.24 PLANLOCAL {"holgura": 0.113, "motivo": "ok", "largo": 1.52, "giro": 165.0, "puede_girar": true, "dist_meta": 1.454, "modo": "no_gira", "ms": 51.3}
+22:34:40.28 WAYPOINT  x=-2.03 y=-1.15
+22:34:40.40 PLANLOCAL {"holgura": 0.197, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.128, "modo": "sin_camino_omni", "ms": 106.7}
+22:34:40.40 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:34:41.05 PLANLOCAL {"holgura": -0.03, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": false, "dist_meta": 1.487, "modo": "cerca", "ms": 56.6}
+22:34:41.08 WAYPOINT  x=-2.50 y=-1.15
+22:34:41.15 PLANLOCAL {"holgura": 0.005, "motivo": "ok", "largo": 1.28, "giro": 90.0, "puede_girar": false, "dist_meta": 1.129, "modo": "cerca", "ms": 57.2}
+22:34:41.22 TERRENO   {"nubes": 15, "ms": 35.7, "escaleras": 0, "bordes_sueltos": 2, "sin_datos": 4, "puntos": 3602, "bordes": 51, "bloque": 4, "piso_robot": -0.537, "recordados": 92, "reflejos": 42, "celdas_reflejo": 25, "margen_sombra": -0.146, "bajadas_descartadas": 17, "descartada": "a 0.80 m: escalon 1 dentro de la sombra del borde (a 0.52 m del L1, se ve recien a 0.67): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:34:41.28 PLANLOCAL {"holgura": -0.01, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.21, "modo": "sin_camino_omni", "ms": 90.7}
+22:34:41.28 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:34:41.68 WAYPOINT  x=-2.90 y=-1.05
+22:34:41.83 PLANLOCAL {"holgura": 0.019, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.51, "modo": "sin_camino_omni", "ms": 97.1}
+22:34:41.85 ROS-WARN  [go2_guardian] ERROR: el SLAM salto 0.40 m y 6 grados en 0.10 s (perdio el rastro: el mapa quedo doble). Con el perro PARADO y quieto: SHARE + L1 en el control (o go2v2 slam-reset)
+22:34:41.85 ROS-WARN  [go2_guardian] PARO: el SLAM salto 0.40 m y 6 grados en 0.10 s (perdio el rastro: el mapa quedo doble). Con el perro PARADO y quieto: SHARE + L1 en el control (o go2v2 slam-reset)
+22:34:42.25 PLANLOCAL {"holgura": -0.003, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.859, "modo": "sin_camino_omni", "ms": 107.3}
+22:34:42.26 TERRENO   {"nubes": 15, "ms": 33.9, "escaleras": 0, "bordes_sueltos": 12, "sin_datos": 8, "puntos": 2927, "bordes": 58, "bloque": 8, "piso_robot": -0.561, "recordados": 469, "reflejos": 104, "celdas_reflejo": 27, "margen_sombra": -0.196, "bajadas_descartadas": 22, "descartada": "a 0.75 m: escalon 1 dentro de la sombra del borde (a 0.50 m del L1, se ve recien a 0.70): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:34:42.26 GUARDIAN  {"parado_por": "el SLAM salto 0.40 m y 6 grados en 0.10 s (perdio el rastro: el mapa quedo doble). Con el perro PARADO y quieto: SHARE + L1 en el control (o go2v2 slam-reset)", "manual": false, "salto": "el SLAM salto 0.40 m y 6 grados en 0.10 s (perdio el rastro: el mapa quedo doble). Con el perro PARADO y quieto: SHARE + L1 en el control (o go2v2 slam-reset)"}
+22:34:42.28 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1 hasta ahora
+22:34:42.29 WAYPOINT  x=-2.45 y=-1.15
+22:34:42.55 PLANLOCAL {"holgura": 0.156, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.728, "modo": "sin_camino_omni", "ms": 91.7}
+22:34:42.61 PLANLOCAL {"holgura": 0.059, "motivo": "ok", "largo": 0.68, "giro": 135.0, "puede_girar": true, "dist_meta": 0.574, "modo": "no_gira", "ms": 49.9}
+22:34:42.66 PLANLOCAL {"holgura": 0.122, "motivo": "ok", "largo": 0.68, "giro": 135.0, "puede_girar": true, "dist_meta": 0.574, "modo": "espera", "ms": 48.9}
+22:34:42.70 WAYPOINT  x=-1.72 y=-1.02
+22:34:42.88 PLANLOCAL {"holgura": 0.149, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.896, "modo": "sin_camino_omni", "ms": 93.2}
+22:34:42.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:34:42.95 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (18 cm y 0.1 grados en 0.1 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:34:43.04 PLANLOCAL {"holgura": 0.133, "motivo": "ok", "largo": 0.68, "giro": 180.0, "puede_girar": true, "dist_meta": 0.645, "modo": "espera", "ms": 47.4}
+22:34:43.09 WAYPOINT  x=-1.18 y=-0.78
+22:34:43.26 GUARDIAN  {"deriva": "el SLAM se mueve con el perro QUIETO (18 cm y 0.1 grados en 0.1 s): el mapa se corre. No camino solo hasta que la pose quede firme", "quieto_patas": true}
+22:34:43.48 WAYPOINT  x=-0.89 y=-0.49
+22:34:44.04 PLANLOCAL {"holgura": 0.266, "motivo": "ok", "largo": 1.0, "giro": -150.0, "puede_girar": true, "dist_meta": 0.978, "modo": "omni", "giro_rumbo": -125.723, "ms": 51.1}
+22:34:44.26 GUARDIAN  {"omni": "usando (rumbo 25)"}
+22:34:44.76 GUARDIAN  {"omni": "usando (rumbo 28)"}
+22:34:45.26 GUARDIAN  {"omni": "usando (rumbo 14)"}
+22:34:45.76 GUARDIAN  {"omni": "usando (rumbo 3)"}
+22:34:46.26 GUARDIAN  {"omni": "usando (rumbo -0)"}
+22:34:46.76 GUARDIAN  {"omni": "usando (rumbo 5)"}
+22:34:48.27 GUARDIAN  {"omni": "usando (rumbo 12)"}
+22:34:48.76 GUARDIAN  {"omni": "usando (rumbo 13)"}
+22:34:49.01 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 100 hasta ahora
+22:34:49.27 GUARDIAN  {"manual": true, "quieto_patas": false, "omni": "como antes (pasillo / sin rumbo)"}
+22:34:50.13 PLANLOCAL {"holgura": 0.079, "motivo": "ok", "largo": 1.12, "giro": -120.0, "puede_girar": true, "dist_meta": 1.092, "modo": "cerca", "ms": 37.8}
+22:34:50.24 PLANLOCAL {"holgura": 0.197, "motivo": "ok", "largo": 1.08, "giro": -150.0, "puede_girar": true, "dist_meta": 1.083, "modo": "espera", "ms": 54.1}
+22:34:50.26 GUARDIAN  {"manual": false}
+22:34:51.24 PLANLOCAL {"holgura": 0.107, "motivo": "ok", "largo": 1.16, "giro": 180.0, "puede_girar": true, "dist_meta": 1.126, "modo": "omni", "giro_rumbo": -153.252, "ms": 52.5}
+22:34:51.26 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo 6)"}
+22:34:51.76 GUARDIAN  {"manual": true, "quieto_patas": false, "omni": "como antes (pasillo / sin rumbo)"}
+22:34:51.90 PLANLOCAL {"holgura": 0.024, "motivo": "ok", "largo": 1.48, "giro": -30.0, "puede_girar": false, "dist_meta": 1.084, "modo": "angosto", "ms": 110.7}
+22:34:51.96 PLANLOCAL {"holgura": 0.05, "motivo": "ok", "largo": 1.6, "giro": -30.0, "puede_girar": false, "dist_meta": 1.102, "modo": "no_gira", "ms": 51.9}
+22:34:52.34 PLANLOCAL {"holgura": 0.148, "motivo": "ok", "largo": 1.6, "giro": -60.0, "puede_girar": true, "dist_meta": 1.279, "modo": "no_gira", "ms": 54.1}
+22:34:52.44 PLANLOCAL {"holgura": 0.174, "motivo": "ok", "largo": 1.6, "giro": -60.0, "puede_girar": true, "dist_meta": 1.321, "modo": "espera", "ms": 54.4}
+22:34:52.48 WAYPOINT  x=-2.62 y=-1.35
+22:34:52.76 GUARDIAN  {"manual": false}
+22:34:53.24 PLANLOCAL {"holgura": 0.17, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": false, "dist_meta": 0.913, "modo": "no_gira", "ms": 51.0}
+22:34:53.55 PLANLOCAL {"holgura": 0.175, "motivo": "ok", "largo": 1.08, "giro": 0.0, "puede_girar": true, "dist_meta": 0.927, "modo": "espera", "ms": 54.2}
+22:34:53.76 GUARDIAN  {"quieto_patas": true}
+22:34:54.54 PLANLOCAL {"holgura": 0.113, "motivo": "ok", "largo": 0.36, "giro": 30.0, "puede_girar": true, "dist_meta": 0.934, "modo": "omni", "giro_rumbo": 90.349, "ms": 49.8}
+22:34:54.76 GUARDIAN  {"omni": "usando (rumbo -111)"}
+22:34:55.26 GUARDIAN  {"omni": "usando (rumbo -109)"}
+22:34:55.76 GUARDIAN  {"omni": "usando (rumbo -110)"}
+22:34:56.26 GUARDIAN  {"omni": "usando (rumbo -111)"}
+22:34:56.45 PLANLOCAL {"holgura": 0.056, "motivo": "ok", "largo": 1.16, "giro": 15.0, "puede_girar": false, "dist_meta": 0.965, "modo": "no_gira", "ms": 55.8}
+22:34:56.54 PLANLOCAL {"holgura": 0.066, "motivo": "ok", "largo": 1.16, "giro": 15.0, "puede_girar": true, "dist_meta": 0.963, "modo": "espera", "ms": 42.1}
+22:34:56.77 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:34:57.45 ROS-WARN  [go2_guardian] la pose del SLAM quedo firme otra vez: sigo
+22:34:57.54 PLANLOCAL {"holgura": 0.074, "motivo": "ok", "largo": 0.36, "giro": 45.0, "puede_girar": true, "dist_meta": 0.963, "modo": "omni", "giro_rumbo": 88.98, "ms": 51.7}
+22:34:57.76 GUARDIAN  {"deriva": null, "omni": "usando (rumbo -110)"}
+22:34:58.26 GUARDIAN  {"omni": "usando (rumbo -109)"}
+22:34:58.38 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:34:58.76 GUARDIAN  {"omni": "usando (rumbo -112)"}
+22:34:59.26 GUARDIAN  {"omni": "usando (rumbo -113)"}
+22:34:59.69 WAYPOINT  x=-2.25 y=-0.35
+22:34:59.69 ROS-WARN  [go2_metas] la meta (0.81, -0.18) no se alcanza (escalera, pared, algo cerrado): voy lo mas cerca que se puede, a 3.1 m de ella
+22:34:59.76 GUARDIAN  {"omni": "usando (rumbo -111)"}
+22:34:59.82 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.186, "ms": 25.2}
+22:35:00.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:35:00.70 WAYPOINT  x=-2.15 y=-0.35
+22:35:01.30 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 0.24, "giro": -150.0, "puede_girar": true, "dist_meta": 0.252, "modo": "sin_camino_omni", "ms": 104.3}
+22:35:01.31 WAYPOINT  x=-2.25 y=-0.35
+22:35:01.35 PLANLOCAL {"holgura": 0.269, "motivo": "ok", "largo": 0.24, "giro": -150.0, "puede_girar": true, "dist_meta": 0.252, "modo": "espera", "ms": 50.2}
+22:35:01.41 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.167, "ms": 15.6}
+22:35:01.50 WAYPOINT  x=-2.25 y=-0.45
+22:35:01.90 WAYPOINT  x=-2.25 y=-0.35
+22:35:02.49 WAYPOINT  x=-2.15 y=-0.35
+22:35:02.65 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -150.0, "puede_girar": true, "dist_meta": 0.252, "modo": "espera", "ms": 54.7}
+22:35:02.71 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.246, "ms": 18.7}
+22:35:02.89 WAYPOINT  x=-2.25 y=-0.35
+22:35:02.99 PLANLOCAL {"holgura": 0.294, "motivo": "ok", "largo": 0.24, "giro": -150.0, "puede_girar": true, "dist_meta": 0.254, "modo": "espera", "ms": 93.9}
+22:35:03.02 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.148, "ms": 21.4}
+22:35:03.09 WAYPOINT  x=-2.15 y=-0.35
+22:35:03.14 PLANLOCAL {"holgura": 0.287, "motivo": "ok", "largo": 0.24, "giro": -150.0, "puede_girar": true, "dist_meta": 0.252, "modo": "espera", "ms": 53.3}
+22:35:03.31 WAYPOINT  x=-2.25 y=-0.35
+22:35:03.41 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.166, "ms": 17.4}
+22:35:04.30 WAYPOINT  x=-2.15 y=-0.35
+22:35:04.68 WAYPOINT  x=-2.25 y=-0.35
+22:35:05.90 WAYPOINT  x=-2.15 y=-0.35
+22:35:06.45 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (9 cm y 0.2 grados en 1.9 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:35:06.76 GUARDIAN  {"deriva": "el SLAM se mueve con el perro QUIETO (9 cm y 0.2 grados en 1.9 s): el mapa se corre. No camino solo hasta que la pose quede firme"}
+22:35:06.95 PLANLOCAL {"holgura": 0.215, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": false, "dist_meta": 0.252, "modo": "espera", "ms": 54.2}
+22:35:07.05 PLANLOCAL {"holgura": 0.223, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.251, "modo": "espera", "ms": 55.6}
+22:35:07.09 WAYPOINT  x=-2.25 y=-0.35
+22:35:07.21 PLANLOCAL {"holgura": 0.247, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.166, "ms": 22.5}
+22:35:07.69 WAYPOINT  x=-2.15 y=-0.35
+22:35:07.86 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.253, "modo": "espera", "ms": 68.1}
+22:35:07.89 WAYPOINT  x=-2.25 y=-0.35
+22:35:08.00 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.255, "modo": "sin_camino_omni", "ms": 108.1}
+22:35:08.01 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.155, "ms": 12.1}
+22:35:08.29 WAYPOINT  x=-2.25 y=-0.25
+22:35:08.49 WAYPOINT  x=-2.15 y=-0.35
+22:35:09.84 PLANLOCAL {"holgura": 0.225, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.253, "modo": "espera", "ms": 50.1}
+22:35:09.86 ROS-WARN  [go2_guardian] la pose del SLAM quedo firme otra vez: sigo
+22:35:10.10 WAYPOINT  x=-2.25 y=-0.25
+22:35:10.22 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.163, "ms": 29.8}
+22:35:10.26 GUARDIAN  {"deriva": null}
+22:35:10.69 WAYPOINT  x=-2.15 y=-0.35
+22:35:12.04 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.251, "modo": "espera", "ms": 49.6}
+22:35:12.49 WAYPOINT  x=-2.25 y=-0.25
+22:35:12.61 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.151, "ms": 23.2}
+22:35:12.70 WAYPOINT  x=-2.15 y=-0.35
+22:35:12.91 PLANLOCAL {"holgura": 0.283, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.257, "modo": "sin_camino_omni", "ms": 115.5}
+22:35:12.98 PLANLOCAL {"holgura": 0.283, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.257, "modo": "espera", "ms": 74.3}
+22:35:13.10 WAYPOINT  x=-2.25 y=-0.25
+22:35:13.20 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.148, "ms": 12.6}
+22:35:13.29 WAYPOINT  x=-2.15 y=-0.35
+22:35:13.44 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.268, "modo": "espera", "ms": 47.5}
+22:35:13.71 PLANLOCAL {"holgura": 0.188, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.267, "modo": "sin_camino_omni", "ms": 123.6}
+22:35:13.72 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:35:14.70 PLANLOCAL {"holgura": 0.212, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.26, "modo": "espera", "ms": 57.3}
+22:35:14.82 PLANLOCAL {"holgura": 0.24, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.25, "ms": 30.8}
+22:35:15.15 PLANLOCAL {"holgura": 0.285, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.258, "modo": "espera", "ms": 59.2}
+22:35:15.69 PLANLOCAL {"holgura": 0.218, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.252, "modo": "sin_camino_omni", "ms": 101.7}
+22:35:15.74 PLANLOCAL {"holgura": 0.218, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.252, "modo": "espera", "ms": 52.1}
+22:35:15.91 PLANLOCAL {"holgura": 0.233, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.251, "modo": "sin_camino_omni", "ms": 118.3}
+22:35:15.91 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:35:16.03 PLANLOCAL {"holgura": 0.257, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.24, "ms": 12.5}
+22:35:17.04 PLANLOCAL {"holgura": 0.238, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.253, "modo": "espera", "ms": 46.2}
+22:35:17.30 WAYPOINT  x=-2.25 y=-0.25
+22:35:17.41 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.168, "ms": 14.7}
+22:35:18.28 WAYPOINT  x=-2.15 y=-0.35
+22:35:18.35 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.28, "giro": -165.0, "puede_girar": true, "dist_meta": 0.274, "modo": "espera", "ms": 56.6}
+22:35:18.75 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.257, "modo": "sin_camino_omni", "ms": 160.9}
+22:35:18.81 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.257, "modo": "espera", "ms": 58.5}
+22:35:19.80 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.265, "modo": "sin_camino_omni", "ms": 103.8}
+22:35:19.85 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.265, "modo": "espera", "ms": 58.4}
+22:35:20.91 PLANLOCAL {"holgura": 0.194, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.251, "modo": "sin_camino_omni", "ms": 115.4}
+22:35:20.97 PLANLOCAL {"holgura": 0.194, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.251, "modo": "espera", "ms": 62.3}
+22:35:22.00 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.28, "giro": -165.0, "puede_girar": true, "dist_meta": 0.275, "modo": "sin_camino_omni", "ms": 110.0}
+22:35:22.07 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.267, "modo": "espera", "ms": 67.6}
+22:35:22.90 WAYPOINT  x=-2.25 y=-0.25
+22:35:23.00 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.149, "ms": 12.2}
+22:35:23.09 WAYPOINT  x=-2.15 y=0.05
+22:35:23.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.36, "giro": -60.0, "puede_girar": true, "dist_meta": 0.357, "modo": "omni", "giro_rumbo": 0.0, "ms": 64.1}
+22:35:23.26 GUARDIAN  {"omni": "usando (rumbo 161)"}
+22:35:23.29 WAYPOINT  x=-2.15 y=-0.35
+22:35:23.50 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.257, "modo": "sin_camino_omni", "ms": 96.9}
+22:35:23.55 PLANLOCAL {"holgura": 0.298, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.252, "modo": "espera", "ms": 57.1}
+22:35:23.60 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.245, "ms": 12.6}
+22:35:23.77 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:35:23.94 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": -165.0, "puede_girar": true, "dist_meta": 0.258, "modo": "espera", "ms": 48.2}
+22:35:24.30 WAYPOINT  x=-2.15 y=0.05
+22:35:24.84 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.32, "giro": -60.0, "puede_girar": true, "dist_meta": 0.317, "modo": "omni", "giro_rumbo": 0.0, "ms": 54.8}
+22:35:25.27 GUARDIAN  {"omni": "usando (rumbo 161)"}
+22:35:29.56 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:35:29.77 GUARDIAN  {"omni": "usando (rumbo 160)"}
+22:35:31.27 GUARDIAN  {"omni": "usando (rumbo 161)"}
+22:35:31.32 PLANLOCAL {"holgura": 0.053, "motivo": "ok", "largo": 0.28, "giro": -120.0, "puede_girar": true, "dist_meta": 0.285, "modo": "sin_camino_omni", "ms": 125.7}
+22:35:31.38 PLANLOCAL {"holgura": 0.057, "motivo": "ok", "largo": 0.28, "giro": -120.0, "puede_girar": true, "dist_meta": 0.287, "modo": "espera", "ms": 59.0}
+22:35:31.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:35:32.43 PLANLOCAL {"holgura": 0.088, "motivo": "ok", "largo": 0.32, "giro": -120.0, "puede_girar": true, "dist_meta": 0.323, "modo": "sin_camino_omni", "ms": 137.1}
+22:35:32.48 PLANLOCAL {"holgura": 0.083, "motivo": "ok", "largo": 0.32, "giro": -120.0, "puede_girar": true, "dist_meta": 0.324, "modo": "espera", "ms": 51.5}
+22:35:32.76 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:35:33.09 WAYPOINT  x=-2.05 y=-0.25
+22:35:33.22 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.18, "ms": 27.1}
+22:35:33.70 WAYPOINT  x=-1.00 y=-0.45
+22:35:33.87 PLANLOCAL {"holgura": 0.251, "motivo": "ok", "largo": 1.12, "giro": 135.0, "puede_girar": true, "dist_meta": 0.955, "modo": "espera", "ms": 75.9}
+22:35:34.06 PLANLOCAL {"holgura": 0.247, "motivo": "ok", "largo": 0.92, "giro": 150.0, "puede_girar": true, "dist_meta": 0.837, "modo": "omni", "giro_rumbo": -163.846, "ms": 64.4}
+22:35:34.28 WAYPOINT  x=-0.61 y=-0.21
+22:35:34.90 WAYPOINT  x=-0.29 y=-0.49
+22:35:36.09 WAYPOINT  x=0.13 y=-0.47
+22:35:36.26 GUARDIAN  {"manual": false}
+22:35:37.26 GUARDIAN  {"manual": true}
+22:35:38.27 GUARDIAN  {"manual": false}
+22:35:39.27 GUARDIAN  {"manual": true}
+22:35:40.23 TERRENO   {"nubes": 15, "ms": 47.5, "escaleras": 0, "bordes_sueltos": 7, "sin_datos": 35, "puntos": 3150, "bordes": 24, "bloque": 35, "piso_robot": -0.416, "recordados": 0, "reflejos": 29, "celdas_reflejo": 9, "margen_sombra": -0.372, "bajadas_descartadas": 24, "descartada": "a 1.12 m: escalon 1 dentro de la sombra del borde (a 0.85 m del L1, se ve recien a 1.22): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:35:41.24 TERRENO   {"nubes": 15, "ms": 27.3, "escaleras": 0, "bordes_sueltos": 6, "sin_datos": 47, "puntos": 3090, "bordes": 26, "bloque": 47, "piso_robot": -0.432, "recordados": 6, "reflejos": 38, "celdas_reflejo": 11, "margen_sombra": -0.398, "bajadas_descartadas": 27, "descartada": "a 1.12 m: escalon 1 dentro de la sombra del borde (a 0.85 m del L1, se ve recien a 1.25): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:35:41.68 WAYPOINT  x=0.50 y=-0.30
+22:35:42.54 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.8, "giro": -165.0, "puede_girar": true, "dist_meta": 0.824, "modo": "no_gira", "ms": 50.4}
+22:35:42.76 GUARDIAN  {"manual": false}
+22:35:43.26 GUARDIAN  {"manual": true}
+22:35:43.76 GUARDIAN  {"manual": false}
+22:35:44.26 GUARDIAN  {"manual": true}
+22:35:44.48 WAYPOINT  x=0.81 y=-0.18
+22:35:44.54 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": -150.0, "puede_girar": true, "dist_meta": 1.08, "modo": "espera", "ms": 53.1}
+22:35:45.26 WAYPOINT  x=0.23 y=-0.53
+22:35:45.27 GUARDIAN  {"manual": false}
+22:35:45.27 ROS-WARN  [go2_metas] llegue: a 0.68 m de la meta
+22:35:45.31 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.005, "ms": 15.3}
+22:35:45.68 METAS     {"planificador": "propio", "modo": "llego", "meta": [0.8135145306587219, -0.17509174346923828, -0.12106958031654358], "distancia": 0.62, "fantasmas_pisados_borrados": 992, "pisadas_salteadas_slam_dudoso": 317, "celdas_fantasma": 75, "explorando": false}
+22:35:45.76 GUARDIAN  {"manual": true, "en_meta": true}
+22:35:46.75 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 0.0, "puede_girar": true, "dist_meta": 0.259, "modo": "espera", "ms": 63.6}
+22:35:46.95 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.32, "giro": 0.0, "puede_girar": true, "dist_meta": 0.342, "modo": "omni", "giro_rumbo": 0.0, "ms": 62.6}
+22:35:47.26 GUARDIAN  {"manual": false}
+22:35:47.77 GUARDIAN  {"manual": true}
+22:35:49.23 TERRENO   {"nubes": 15, "ms": 59.8, "escaleras": 0, "bordes_sueltos": 4, "sin_datos": 2, "puntos": 4340, "bordes": 30, "bloque": 2, "piso_robot": -0.373, "recordados": 0, "reflejos": 37, "celdas_reflejo": 21, "margen_sombra": -0.329, "bajadas_descartadas": 28, "descartada": "a 1.07 m: escalon 1 dentro de la sombra del borde (a 0.80 m del L1, se ve recien a 1.13): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:35:50.50 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1000 hasta ahora
+22:35:50.76 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 1 ms, rotacion 0 grados (eje [0.92, -0.38, -0.08]), el L1 mide el giro +2.6 %
+22:35:51.27 GUARDIAN  {"manual": false}
+22:35:51.76 GUARDIAN  {"manual": true}
+22:35:51.86 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:35:52.26 GUARDIAN  {"manual": false}
+22:35:52.77 GUARDIAN  {"manual": true}
+22:35:53.10 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.248, "ms": 13.3}
+22:35:54.25 TERRENO   {"nubes": 15, "ms": 54.2, "escaleras": 0, "bordes_sueltos": 5, "sin_datos": 3, "puntos": 4496, "bordes": 37, "bloque": 3, "piso_robot": -0.368, "recordados": 0, "reflejos": 51, "celdas_reflejo": 21, "margen_sombra": -0.324, "bajadas_descartadas": 29, "descartada": "a 1.02 m: escalon 1 dentro de la sombra del borde (a 0.75 m del L1, se ve recien a 1.07): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:35:54.27 GUARDIAN  {"manual": false}
+22:35:54.57 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 60.0, "puede_girar": true, "dist_meta": 0.254, "modo": "omni", "giro_rumbo": 0.0, "ms": 75.3}
+22:35:54.91 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.242, "ms": 16.6}
+22:35:55.77 GUARDIAN  {"quieto_patas": true}
+22:35:58.27 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:35:58.76 GUARDIAN  {"manual": false}
+22:35:59.23 ROS-WARN  [go2_terreno] el terreno tarda 89 ms por nube (el L1 manda cada ~70-100 ms)
+22:35:59.27 GUARDIAN  {"manual": true}
+22:35:59.76 GUARDIAN  {"manual": false}
+22:36:00.26 GUARDIAN  {"manual": true}
+22:36:00.44 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.24, "giro": 60.0, "puede_girar": true, "dist_meta": 0.267, "modo": "omni", "giro_rumbo": 0.0, "ms": 54.7}
+22:36:02.27 GUARDIAN  {"manual": false}
+22:36:02.76 GUARDIAN  {"manual": true}
+22:36:04.76 GUARDIAN  {"manual": false}
+22:36:05.76 GUARDIAN  {"manual": true}
+22:36:07.25 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.36, "giro": 135.0, "puede_girar": true, "dist_meta": 1.223, "modo": "no_gira", "ms": 58.7}
+22:36:07.44 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": 135.0, "puede_girar": true, "dist_meta": 1.263, "modo": "espera", "ms": 51.9}
+22:36:07.68 WAYPOINT  x=0.83 y=-0.11
+22:36:07.69 METAS     {"planificador": "propio", "modo": "propio", "meta": [0.8135145306587219, -0.17509174346923828, -0.12106958031654358], "distancia": 1.16, "fantasmas_pisados_borrados": 106, "pisadas_salteadas_slam_dudoso": 427, "celdas_fantasma": 75, "explorando": false, "ruta_m": 1.27}
+22:36:07.76 GUARDIAN  {"en_meta": false}
+22:36:08.22 TERRENO   {"nubes": 13, "ms": 65.3, "escaleras": 0, "bordes_sueltos": 25, "sin_datos": 4, "puntos": 5433, "bordes": 48, "bloque": 4, "piso_robot": -0.448, "recordados": 240, "reflejos": 45, "celdas_reflejo": 13, "margen_sombra": -0.307, "bajadas_descartadas": 30, "descartada": "a 1.07 m: escalon 1 dentro de la sombra del borde (a 0.80 m del L1, se ve recien a 1.11): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:36:08.26 GUARDIAN  {"manual": false}
+22:36:08.48 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": 180.0, "puede_girar": true, "dist_meta": 1.334, "modo": "omni", "giro_rumbo": -147.244, "ms": 83.4}
+22:36:09.26 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo -81)"}
+22:36:09.69 ROS-WARN  [go2_guardian] ACOSTADO: no camina hasta 'levantar' (L1+TRIANGULO o go2v2 levantar)
+22:36:09.76 GUARDIAN  {"acostado": true, "slam_dudoso": true, "omni": "usando (rumbo -80)"}
+22:36:10.23 TERRENO   {"nubes": 14, "ms": 31.2, "escaleras": 0, "bordes_sueltos": 18, "sin_datos": 2, "puntos": 3902, "bordes": 38, "bloque": 2, "piso_robot": -0.424, "recordados": 0, "reflejos": 47, "celdas_reflejo": 57, "margen_sombra": -0.346, "bajadas_descartadas": 31, "descartada": "a 1.17 m: escalon 1 dentro de la sombra del borde (a 0.90 m del L1, se ve recien a 1.25): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:36:10.26 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -83)"}
+22:36:10.77 GUARDIAN  {"omni": "usando (rumbo -81)"}
+22:36:11.02 ROS-INFO  [go2_patas] altura del cuerpo 0.22 m: ECHADO -> pose del SLAM congelada
+22:36:11.24 TERRENO   {"nubes": 16, "ms": 62.0, "escaleras": 0, "bordes_sueltos": 16, "sin_datos": 1, "puntos": 5213, "bordes": 62, "bloque": 1, "piso_robot": -0.446, "recordados": 0, "reflejos": 19, "celdas_reflejo": 75, "margen_sombra": -0.335, "bajadas_descartadas": 32, "descartada": "a 1.17 m: escalon 1 dentro de la sombra del borde (a 0.90 m del L1, se ve recien a 1.24): reflejo", "caida": "a 0.87 m, 0.4 m de ancho, 19 cm abajo"}
+22:36:11.76 GUARDIAN  {"omni": "usando (rumbo -80)"}
+22:36:12.76 GUARDIAN  {"quieto_patas": true, "omni": "usando (rumbo -81)"}
+22:36:13.65 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:36:13.76 GUARDIAN  {"omni": "usando (rumbo -80)"}
+22:36:14.54 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (10 cm y 0.3 grados en 1.8 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:36:14.76 GUARDIAN  {"deriva": "el SLAM se mueve con el perro QUIETO (10 cm y 0.3 grados en 1.8 s): el mapa se corre. No camino solo hasta que la pose quede firme", "omni": "usando (rumbo -78)"}
+22:36:15.26 GUARDIAN  {"omni": "usando (rumbo -82)"}
+22:36:16.26 GUARDIAN  {"omni": "usando (rumbo -68)"}
+22:36:16.67 WAYPOINT  x=0.81 y=-0.18
+22:36:16.76 GUARDIAN  {"omni": "usando (rumbo -63)"}
+22:36:17.26 GUARDIAN  {"omni": "usando (rumbo -89)"}
+22:36:17.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:17.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:17.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:17.82 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 165.0, "puede_girar": true, "dist_meta": 2.336, "modo": "no_gira", "ms": 34.6}
+22:36:17.87 WAYPOINT  x=1.05 y=1.05
+22:36:17.93 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": 165.0, "puede_girar": true, "dist_meta": 1.136, "modo": "espera", "ms": 38.6}
+22:36:18.48 WAYPOINT  x=1.42 y=0.82
+22:36:18.92 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.36, "giro": 150.0, "puede_girar": true, "dist_meta": 1.362, "modo": "omni", "giro_rumbo": 154.568, "ms": 30.0}
+22:36:19.26 GUARDIAN  {"omni": "usando (rumbo -130)"}
+22:36:19.76 GUARDIAN  {"omni": "usando (rumbo -99)"}
+22:36:20.05 ESCALERA  ve: {"tipo": "bajada", "dist": 0.844, "yaw": 1.1463, "escalon": 0.167, "escalones": 2, "ancho": 1.3, "borde": [1.735, 2.741], "piso": -0.602, "huella": 0.275, "t": 1794350180.0049193}
+22:36:20.05 ROS-INFO  [go2_terreno] escalera: bajada a 0.84 m (2 escalones de ~17 cm, ancho 1.3 m)
+22:36:20.13 ESCALERA  ve: {"tipo": null, "t": 1794350180.0684328}
+22:36:20.26 GUARDIAN  {"omni": "usando (rumbo -92)"}
+22:36:20.47 WAYPOINT  x=0.85 y=1.11
+22:36:20.67 ESCALERA  ve: {"tipo": "bajada", "dist": 0.785, "yaw": 1.2037, "escalon": 0.174, "escalones": 2, "ancho": 1.1, "borde": [1.266, 2.971], "piso": -0.605, "huella": 0.213, "t": 1794350180.6196418}
+22:36:20.91 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.874, "escalones": 2, "escalon": 0.172}}
+22:36:20.94 ESCALERA  ve: {"tipo": null, "t": 1794350180.8896184}
+22:36:21.03 ESCALERA  ve: {"tipo": "bajada", "dist": 0.912, "yaw": 1.1827, "escalon": 0.181, "escalones": 2, "ancho": 1.2, "borde": [0.967, 3.148], "piso": -0.606, "huella": 0.225, "t": 1794350180.9535768}
+22:36:21.24 ESCALERA  ve: {"tipo": null, "t": 1794350181.2114334}
+22:36:21.40 ESCALERA  ve: {"tipo": "bajada", "dist": 1.069, "yaw": 1.2011, "escalon": 0.169, "escalones": 2, "ancho": 1.2, "borde": [0.713, 3.251], "piso": -0.606, "huella": 0.275, "t": 1794350181.3423371}
+22:36:21.41 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 1.069, "escalones": 2, "escalon": 0.169}}
+22:36:21.76 GUARDIAN  {"omni": "usando (rumbo -81)"}
+22:36:21.90 ESCALERA  ve: {"tipo": null, "t": 1794350181.8770323}
+22:36:21.91 ESC-ESTADO {"estado": "libre", "motivo": ""}
+22:36:22.26 GUARDIAN  {"omni": "usando (rumbo -84)"}
+22:36:22.68 WAYPOINT  x=0.73 y=1.67
+22:36:22.76 GUARDIAN  {"omni": "usando (rumbo -48)"}
+22:36:23.08 WAYPOINT  x=-1.35 y=2.95
+22:36:23.26 GUARDIAN  {"omni": "usando (rumbo 171)"}
+22:36:23.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:23.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:23.63 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.92, "giro": -135.0, "puede_girar": true, "dist_meta": 0.825, "modo": "omni", "giro_rumbo": 163.301, "ms": 42.8}
+22:36:23.69 WAYPOINT  x=-1.95 y=3.18
+22:36:23.76 GUARDIAN  {"omni": "usando (rumbo -125)"}
+22:36:24.26 GUARDIAN  {"omni": "usando (rumbo -139)"}
+22:36:24.49 WAYPOINT  x=-1.47 y=2.83
+22:36:24.76 GUARDIAN  {"omni": "usando (rumbo -164)"}
+22:36:24.87 WAYPOINT  x=-0.08 y=3.01
+22:36:24.90 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.075, "ms": 13.0}
+22:36:25.07 WAYPOINT  x=0.15 y=2.65
+22:36:25.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:25.47 WAYPOINT  x=0.55 y=1.25
+22:36:25.52 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": -135.0, "puede_girar": true, "dist_meta": 1.19, "modo": "omni", "giro_rumbo": -146.541, "ms": 30.2}
+22:36:25.76 GUARDIAN  {"omni": "usando (rumbo -87)"}
+22:36:26.08 WAYPOINT  x=0.99 y=1.29
+22:36:26.26 GUARDIAN  {"omni": "usando (rumbo -95)"}
+22:36:26.52 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": 135.0, "puede_girar": true, "dist_meta": 1.264, "modo": "no_gira", "ms": 33.9}
+22:36:26.64 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.32, "giro": 135.0, "puede_girar": true, "dist_meta": 1.202, "modo": "espera", "ms": 44.9}
+22:36:26.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:27.09 WAYPOINT  x=1.34 y=0.64
+22:36:27.47 WAYPOINT  x=1.23 y=0.23
+22:36:27.62 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 165.0, "puede_girar": true, "dist_meta": 1.199, "modo": "omni", "giro_rumbo": 175.003, "ms": 32.6}
+22:36:27.76 GUARDIAN  {"omni": "usando (rumbo -136)"}
+22:36:27.87 WAYPOINT  x=0.81 y=-0.17
+22:36:28.26 GUARDIAN  {"omni": "usando (rumbo -148)"}
+22:36:28.60 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.50 m en 0.23 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:36:28.76 GUARDIAN  {"omni": "usando (rumbo -119)"}
+22:36:28.87 WAYPOINT  x=1.14 y=0.24
+22:36:29.13 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.24, "giro": 180.0, "puede_girar": true, "dist_meta": 1.252, "modo": "no_gira", "ms": 37.1}
+22:36:29.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:29.34 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.44, "giro": 180.0, "puede_girar": true, "dist_meta": 1.477, "modo": "espera", "ms": 48.0}
+22:36:29.48 WAYPOINT  x=1.36 y=0.76
+22:36:29.83 PLANLOCAL {"holgura": 0.016, "motivo": "ok", "largo": 1.6, "giro": -75.0, "puede_girar": false, "dist_meta": 1.603, "modo": "cerca", "ms": 42.6}
+22:36:29.88 WAYPOINT  x=2.05 y=2.15
+22:36:29.90 PLANLOCAL {"holgura": 0.072, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.232, "ms": 12.2}
+22:36:30.04 PLANLOCAL {"holgura": 0.108, "motivo": "ok", "largo": 0.24, "giro": -120.0, "puede_girar": true, "dist_meta": 0.269, "modo": "espera", "ms": 48.3}
+22:36:30.09 WAYPOINT  x=2.15 y=2.35
+22:36:30.27 WAYPOINT  x=1.98 y=2.54
+22:36:30.30 PLANLOCAL {"holgura": 0.143, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.0, "ms": 13.7}
+22:36:30.42 PLANLOCAL {"holgura": 0.184, "motivo": "ok", "largo": 0.32, "giro": -105.0, "puede_girar": true, "dist_meta": 0.337, "modo": "espera", "ms": 30.7}
+22:36:30.47 WAYPOINT  x=1.75 y=2.65
+22:36:30.50 PLANLOCAL {"holgura": 0.221, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.189, "ms": 12.7}
+22:36:30.67 WAYPOINT  x=1.35 y=2.45
+22:36:30.72 PLANLOCAL {"holgura": 0.179, "motivo": "ok", "largo": 0.44, "giro": -150.0, "puede_girar": true, "dist_meta": 0.422, "modo": "espera", "ms": 30.4}
+22:36:31.00 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.248, "ms": 8.8}
+22:36:31.08 WAYPOINT  x=0.35 y=1.71
+22:36:31.13 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.08, "giro": -150.0, "puede_girar": true, "dist_meta": 1.062, "modo": "espera", "ms": 43.5}
+22:36:31.42 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.84, "giro": -150.0, "puede_girar": true, "dist_meta": 0.863, "modo": "omni", "giro_rumbo": -156.842, "ms": 29.7}
+22:36:31.76 GUARDIAN  {"omni": "usando (rumbo -111)"}
+22:36:31.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:31.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:31.88 WAYPOINT  x=-1.46 y=1.74
+22:36:31.92 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 150.0, "puede_girar": true, "dist_meta": 1.126, "modo": "omni", "giro_rumbo": 170.183, "ms": 31.6}
+22:36:32.26 GUARDIAN  {"omni": "usando (rumbo -115)"}
+22:36:32.28 WAYPOINT  x=-2.23 y=2.37
+22:36:32.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:32.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:32.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:33.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:36:35.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.3 s
+22:36:37.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.3 s
+22:36:37.62 ROS-WARN  [go2v3_vigia] no llega la nube del L1 (go2_sensores)
+22:36:37.62 ROS-WARN  [go2v3_vigia] no llega la pose de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:36:37.62 ROS-WARN  [go2v3_vigia] no llega la nubes de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:36:37.88 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:36:37.99 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo1.pcd (969461 puntos, 15.3 x 13.2 x 3.1 m, 0.1 s). Verlo: go2v3 ver
+22:36:38.03 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -105.0, "puede_girar": true, "dist_meta": 11.595, "modo": "omni", "giro_rumbo": -102.941, "ms": 36.4}
+22:36:38.25 WAYPOINT  x=-7.21 y=11.61
+22:36:38.26 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:36:38.76 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:36:39.26 GUARDIAN  {"omni": "usando (rumbo -70)"}
+22:36:39.76 GUARDIAN  {"omni": "usando (rumbo -42)"}
+22:36:40.10 ROS-WARN  [go2_metas] PISO: cambie de la grilla 0 a la 1 (piso a z=-7.61 m)
+22:36:40.49 WAYPOINT  x=-7.41 y=12.21
+22:36:40.76 GUARDIAN  {"omni": "usando (rumbo -51)"}
+22:36:41.15 WAYPOINT  x=-7.67 y=12.87
+22:36:41.26 GUARDIAN  {"omni": "usando (rumbo -48)"}
+22:36:41.69 WAYPOINT  x=-7.98 y=13.18
+22:36:41.77 GUARDIAN  {"omni": "usando (rumbo -47)"}
+22:36:42.26 GUARDIAN  {"omni": "usando (rumbo -40)"}
+22:36:42.76 WAYPOINT  x=-7.57 y=12.77
+22:36:42.76 GUARDIAN  {"omni": "usando (rumbo -46)"}
+22:36:43.26 GUARDIAN  {"omni": "usando (rumbo -45)"}
+22:36:43.76 GUARDIAN  {"omni": "usando (rumbo -46)"}
+22:36:44.26 GUARDIAN  {"omni": "usando (rumbo -51)"}
+22:36:44.59 WAYPOINT  x=-8.00 y=13.20
+22:36:44.76 GUARDIAN  {"omni": "usando (rumbo -47)"}
+22:36:45.17 WAYPOINT  x=-8.28 y=13.48
+22:36:45.26 GUARDIAN  {"omni": "usando (rumbo -51)"}
+22:36:45.39 WAYPOINT  x=-8.10 y=14.20
+22:36:45.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:45.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:45.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:46.05 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.44, "giro": -105.0, "puede_girar": true, "dist_meta": 1.385, "modo": "omni", "giro_rumbo": -75.733, "ms": 63.2}
+22:36:46.26 GUARDIAN  {"omni": "usando (rumbo -30)"}
+22:36:46.61 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.64 m en 0.26 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:36:46.76 GUARDIAN  {"omni": "usando (rumbo 49)"}
+22:36:46.80 WAYPOINT  x=-8.20 y=13.40
+22:36:47.05 WAYPOINT  x=-8.03 y=12.33
+22:36:47.25 WAYPOINT  x=-7.99 y=11.69
+22:36:47.26 GUARDIAN  {"omni": "usando (rumbo -24)"}
+22:36:47.67 WAYPOINT  x=-7.46 y=10.76
+22:36:47.76 GUARDIAN  {"omni": "usando (rumbo -46)"}
+22:36:48.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:48.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:48.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:36:49.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:36:51.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.0 s
+22:36:52.62 ROS-WARN  [go2v3_vigia] no llega la nube del L1 (go2_sensores)
+22:36:52.62 ROS-WARN  [go2v3_vigia] no llega la pose de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:36:52.62 ROS-WARN  [go2v3_vigia] no llega la nubes de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:36:54.07 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 7 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:36:54.07 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo2.pcd (8520 puntos, 7.4 x 10.5 x 2.3 m, 0.0 s). Verlo: go2v3 ver
+22:36:54.12 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 3.07 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:36:54.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:36:54.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:36:54.28 WAYPOINT  x=-0.32 y=-0.05
+22:36:54.34 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.125, "modo": "omni", "giro_rumbo": -5.044, "ms": 44.5}
+22:36:54.68 WAYPOINT  x=-0.23 y=-0.45
+22:36:54.77 GUARDIAN  {"omni": "usando (rumbo -1)"}
+22:36:55.26 GUARDIAN  {"omni": "usando (rumbo 16)"}
+22:36:55.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:55.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:55.68 WAYPOINT  x=-1.06 y=-0.86
+22:36:55.72 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.28, "giro": 75.0, "puede_girar": true, "dist_meta": 1.244, "modo": "omni", "giro_rumbo": 50.956, "ms": 29.3}
+22:36:55.76 GUARDIAN  {"omni": "usando (rumbo 53)"}
+22:36:55.89 WAYPOINT  x=-0.80 y=-1.70
+22:36:56.26 GUARDIAN  {"omni": "usando (rumbo 31)"}
+22:36:56.50 WAYPOINT  x=-0.85 y=-2.13
+22:36:56.69 WAYPOINT  x=-1.20 y=-1.90
+22:36:56.76 GUARDIAN  {"omni": "usando (rumbo 61)"}
+22:36:57.09 WAYPOINT  x=-1.02 y=-2.32
+22:36:57.26 GUARDIAN  {"omni": "usando (rumbo 48)"}
+22:36:57.49 WAYPOINT  x=-1.49 y=-2.49
+22:36:57.76 GUARDIAN  {"omni": "usando (rumbo 75)"}
+22:36:58.11 WAYPOINT  x=-1.45 y=-3.29
+22:36:58.26 GUARDIAN  {"omni": "usando (rumbo 78)"}
+22:36:58.76 GUARDIAN  {"omni": "usando (rumbo 77)"}
+22:36:58.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:36:58.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:36:59.12 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.4, "giro": 105.0, "puede_girar": true, "dist_meta": 1.336, "modo": "omni", "giro_rumbo": 82.031, "ms": 33.7}
+22:36:59.26 GUARDIAN  {"omni": "usando (rumbo 81)"}
+22:36:59.70 WAYPOINT  x=-1.91 y=-3.61
+22:36:59.76 GUARDIAN  {"omni": "usando (rumbo 68)"}
+22:36:59.90 WAYPOINT  x=-1.55 y=-3.98
+22:37:00.26 GUARDIAN  {"omni": "usando (rumbo 91)"}
+22:37:00.76 GUARDIAN  {"omni": "usando (rumbo 77)"}
+22:37:01.26 GUARDIAN  {"omni": "usando (rumbo 78)"}
+22:37:02.26 GUARDIAN  {"omni": "usando (rumbo 76)"}
+22:37:02.90 WAYPOINT  x=-1.85 y=-3.62
+22:37:03.26 GUARDIAN  {"omni": "usando (rumbo 81)"}
+22:37:03.76 GUARDIAN  {"omni": "usando (rumbo 72)"}
+22:37:04.26 GUARDIAN  {"omni": "usando (rumbo 76)"}
+22:37:04.70 WAYPOINT  x=-1.75 y=-4.02
+22:37:04.76 GUARDIAN  {"omni": "usando (rumbo 87)"}
+22:37:05.26 GUARDIAN  {"omni": "usando (rumbo 67)"}
+22:37:05.49 WAYPOINT  x=-1.67 y=-3.57
+22:37:05.76 GUARDIAN  {"omni": "usando (rumbo 83)"}
+22:37:06.26 GUARDIAN  {"omni": "usando (rumbo 90)"}
+22:37:06.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:06.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:06.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:07.02 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 45.0, "puede_girar": true, "dist_meta": 1.645, "modo": "omni", "giro_rumbo": 82.019, "ms": 31.9}
+22:37:07.10 WAYPOINT  x=-1.75 y=-4.26
+22:37:07.26 GUARDIAN  {"omni": "usando (rumbo 76)"}
+22:37:07.76 GUARDIAN  {"omni": "usando (rumbo 77)"}
+22:37:08.09 WAYPOINT  x=-1.75 y=-3.86
+22:37:08.26 GUARDIAN  {"omni": "usando (rumbo 69)"}
+22:37:09.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:09.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:09.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:09.28 WAYPOINT  x=-1.95 y=-3.47
+22:37:09.33 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.16, "giro": 105.0, "puede_girar": true, "dist_meta": 1.163, "modo": "omni", "giro_rumbo": 97.101, "ms": 36.9}
+22:37:09.50 WAYPOINT  x=-1.55 y=-3.76
+22:37:09.76 GUARDIAN  {"omni": "usando (rumbo 65)"}
+22:37:10.26 GUARDIAN  {"omni": "usando (rumbo 66)"}
+22:37:10.76 GUARDIAN  {"omni": "usando (rumbo 58)"}
+22:37:11.26 GUARDIAN  {"omni": "usando (rumbo 52)"}
+22:37:11.76 GUARDIAN  {"omni": "usando (rumbo 53)"}
+22:37:11.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:11.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:12.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:12.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:37:14.53 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.67 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:14.54 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 3 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:37:14.54 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo3.pcd (16507 puntos, 7.4 x 12.1 x 2.7 m, 0.0 s). Verlo: go2v3 ver
+22:37:14.62 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 60.0, "puede_girar": true, "dist_meta": 4.56, "modo": "omni", "giro_rumbo": 62.413, "ms": 28.9}
+22:37:14.72 WAYPOINT  x=-3.13 y=-6.93
+22:37:14.76 GUARDIAN  {"omni": "usando (rumbo 58)"}
+22:37:14.92 WAYPOINT  x=-3.30 y=-7.40
+22:37:15.26 GUARDIAN  {"omni": "usando (rumbo 78)"}
+22:37:15.33 WAYPOINT  x=-3.01 y=-8.81
+22:37:15.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:15.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:15.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:15.82 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": true, "dist_meta": 2.957, "modo": "omni", "giro_rumbo": 87.369, "ms": 34.2}
+22:37:15.96 WAYPOINT  x=-3.40 y=-10.90
+22:37:16.16 WAYPOINT  x=-3.68 y=-11.58
+22:37:16.26 GUARDIAN  {"omni": "usando (rumbo 64)"}
+22:37:16.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:16.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:16.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:17.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+22:37:20.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.4 s
+22:37:22.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 6.4 s
+22:37:22.62 ROS-WARN  [go2v3_vigia] no llega la nube del L1 (go2_sensores)
+22:37:22.62 ROS-WARN  [go2v3_vigia] no llega la pose de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:37:22.62 ROS-WARN  [go2v3_vigia] no llega la nubes de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:37:25.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 9.4 s
+22:37:26.75 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 11 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:37:26.75 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo4.pcd (1139 puntos, 4.8 x 10.5 x 2.2 m, 0.0 s). Verlo: go2v3 ver
+22:37:26.79 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.21 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.80 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 19.95 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.83 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 60.0, "puede_girar": true, "dist_meta": 115.809, "modo": "omni", "giro_rumbo": 60.681, "ms": 41.8}
+22:37:26.86 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.25 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.86 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 5.93 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.86 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.55 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.93 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.96 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.93 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.52 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:26.93 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.56 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:27.07 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.58 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:27.26 GUARDIAN  {"omni": "usando (rumbo 18)"}
+22:37:27.35 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.71 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:27.42 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.57 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:27.76 GUARDIAN  {"omni": "usando (rumbo 17)"}
+22:37:27.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:27.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:28.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:28.47 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.52 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:28.53 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 60.0, "puede_girar": true, "dist_meta": 144.344, "modo": "omni", "giro_rumbo": 60.982, "ms": 35.3}
+22:37:28.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:28.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:29.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:29.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:29.26 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:29.73 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 60.0, "puede_girar": true, "dist_meta": 165.553, "modo": "omni", "giro_rumbo": 65.231, "ms": 42.4}
+22:37:29.76 GUARDIAN  {"omni": "usando (rumbo 13)"}
+22:37:29.79 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+22:37:30.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:30.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:30.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:30.86 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.55 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:30.93 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 60.0, "puede_girar": true, "dist_meta": 187.243, "modo": "omni", "giro_rumbo": 65.528, "ms": 42.2}
+22:37:31.26 GUARDIAN  {"omni": "usando (rumbo 11)"}
+22:37:31.28 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.50 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:31.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:31.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:31.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:31.90 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:32.02 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.65 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:32.03 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 60.0, "puede_girar": true, "dist_meta": 207.028, "modo": "omni", "giro_rumbo": 71.192, "ms": 41.4}
+22:37:32.26 GUARDIAN  {"omni": "usando (rumbo 10)"}
+22:37:32.51 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.99 m en 0.01 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:32.64 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.79 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:32.71 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.82 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:32.76 GUARDIAN  {"omni": "usando (rumbo 9)"}
+22:37:33.06 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.58 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.12 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.59 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.19 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.56 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.26 GUARDIAN  {"omni": "usando (rumbo 8)"}
+22:37:33.39 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.59 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.63 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 3.90 m en 0.24 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.64 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.05 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.71 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.59 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:33.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:33.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:33.91 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.65 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:34.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:34.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:34.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:34.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:34.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:34.65 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:35.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:35.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:35.67 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.72 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:35.67 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.55 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:35.73 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 75.0, "puede_girar": true, "dist_meta": 283.241, "modo": "omni", "giro_rumbo": 87.158, "ms": 36.3}
+22:37:35.76 GUARDIAN  {"omni": "usando (rumbo 5)"}
+22:37:35.97 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 5.89 m en 0.29 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:35.97 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.60 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:36.04 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.48 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:36.11 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.75 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:36.18 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.56 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:36.82 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.67 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:36.83 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.62 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:37.26 GUARDIAN  {"omni": "usando (rumbo 4)"}
+22:37:37.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:37.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:37.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:37.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:37.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:37.79 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.11 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:37.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:37.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:37.99 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.85 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.00 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.27 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.27 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:38.38 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.04 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.38 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.52 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.42 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": true, "dist_meta": 351.898, "modo": "omni", "giro_rumbo": 93.226, "ms": 32.5}
+22:37:38.45 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.95 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.53 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.51 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.53 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.86 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.60 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.21 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.76 GUARDIAN  {"omni": "usando (rumbo 2)"}
+22:37:38.92 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.02 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:38.99 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.67 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:39.26 GUARDIAN  {"omni": "usando (rumbo 1)"}
+22:37:39.52 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.52 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:39.58 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.81 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:39.65 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.70 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:39.71 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.03 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:39.72 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.71 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.12 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.89 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.12 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.51 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.12 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.64 m en 0.01 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.18 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.88 m en 0.01 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:40.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:40.25 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.82 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:40.32 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.90 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.33 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.54 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:40.88 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:40.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:40.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:41.30 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.42 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:41.37 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.16 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:41.38 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.92 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:41.45 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 90.0, "puede_girar": true, "dist_meta": 432.993, "modo": "omni", "giro_rumbo": 101.634, "ms": 57.2}
+22:37:41.45 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.63 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:41.50 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.58 m en 0.04 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:41.76 GUARDIAN  {"omni": "usando (rumbo -1)"}
+22:37:42.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:42.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:42.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:42.45 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.59 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:42.51 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.59 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:42.52 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": true, "dist_meta": 463.244, "modo": "omni", "giro_rumbo": 107.663, "ms": 34.9}
+22:37:42.59 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.08 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:42.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:42.59 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.96 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:42.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:43.15 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.51 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.22 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.62 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.28 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.82 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.50 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:43.63 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": true, "dist_meta": 486.658, "modo": "omni", "giro_rumbo": 112.942, "ms": 41.6}
+22:37:43.65 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.29 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.71 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.78 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.71 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.09 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.76 GUARDIAN  {"omni": "usando (rumbo -4)"}
+22:37:43.78 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.00 m en 0.05 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.79 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.68 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.86 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.20 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.92 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.19 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:43.92 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.05 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:44.26 GUARDIAN  {"omni": "usando (rumbo -5)"}
+22:37:44.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:44.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:44.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:44.88 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.67 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:44.92 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": true, "dist_meta": 532.203, "modo": "omni", "giro_rumbo": 117.321, "ms": 33.8}
+22:37:44.95 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.49 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:44.96 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.52 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:44.96 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.57 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.02 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.13 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.09 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.49 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.09 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.28 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.26 GUARDIAN  {"omni": "usando (rumbo -7)"}
+22:37:45.43 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.97 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.48 ROS-ERROR [go2_sensores] el SLAM se DESARMO (mapa a 39 grados de la gravedad con el perro derecho): perro PARADO y quieto y 'go2v2 slam-reset'. Si se repite: 'go2v2 lanzar nivelar:=inicio' y manda una grabacion
+22:37:45.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:45.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:45.50 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.13 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.57 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.75 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.58 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.75 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.65 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.88 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:45.89 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.15 m en 0.24 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:45.90 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.76 m en 0.01 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.03 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 11.05 m en 0.13 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.11 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.44 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.11 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 2.30 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.17 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.77 m en 0.05 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.19 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:46.24 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.70 m en 0.06 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.32 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": true, "dist_meta": 571.382, "modo": "omni", "giro_rumbo": 119.812, "ms": 29.9}
+22:37:46.65 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 3.51 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:46.76 GUARDIAN  {"omni": "usando (rumbo -11)"}
+22:37:47.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:47.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:47.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:48.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:37:48.84 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:51.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.8 s
+22:37:52.41 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:37:52.41 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo5.pcd (16575 puntos, 477.1 x 166.2 x 82.9 m, 0.0 s). Verlo: go2v3 ver
+22:37:52.53 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.65 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:52.63 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": true, "dist_meta": 905.906, "modo": "omni", "giro_rumbo": 120.324, "ms": 37.4}
+22:37:52.69 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 17.28 m en 0.15 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:52.76 GUARDIAN  {"omni": "usando (rumbo -27)"}
+22:37:52.97 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 26.73 m en 0.28 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:53.26 GUARDIAN  {"omni": "usando (rumbo -28)"}
+22:37:53.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:53.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:53.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:54.29 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.60 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:54.30 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.62 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:54.30 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.62 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:37:54.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:37:54.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:37:54.60 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:54.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:54.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:56.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+22:37:57.02 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 105.0, "puede_girar": true, "dist_meta": 1340.993, "modo": "omni", "giro_rumbo": 121.6, "ms": 28.6}
+22:37:57.26 GUARDIAN  {"omni": "usando (rumbo -37)"}
+22:37:57.48 ROS-WARN  [go2_sensores] el MAPA esta inclinado 64.5 grados respecto de la gravedad hace 10 s. Con el perro PARADO y quieto: go2v2 slam-reset
+22:37:57.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:37:57.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:37:57.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:37:59.23 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:37:59.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:38:01.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.1 s
+22:38:02.62 ROS-WARN  [go2v3_vigia] no llega la pose de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:38:03.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.1 s
+22:38:03.97 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:38:03.97 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo6.pcd (3390 puntos, 371.3 x 575.5 x 317.9 m, 0.0 s). Verlo: go2v3 ver
+22:38:05.82 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 135.0, "puede_girar": true, "dist_meta": 2738.154, "modo": "omni", "giro_rumbo": 129.828, "ms": 31.1}
+22:38:06.26 GUARDIAN  {"omni": "usando (rumbo -49)"}
+22:38:06.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:06.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:06.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:06.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:06.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:07.08 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 33.85 m en 0.14 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:07.08 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.44 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:07.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:07.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:07.83 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:12.62 ROS-WARN  [go2v3_vigia] no llega la pose de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:38:12.82 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 135.0, "puede_girar": true, "dist_meta": 4351.522, "modo": "omni", "giro_rumbo": 144.209, "ms": 28.3}
+22:38:12.96 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 2000 hasta ahora
+22:38:13.02 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 85.97 m en 0.27 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:13.26 GUARDIAN  {"omni": "usando (rumbo -56)"}
+22:38:13.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:13.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:14.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:14.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:14.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:15.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:15.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:15.49 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:16.09 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 23.10 m en 0.07 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:16.12 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 150.0, "puede_girar": true, "dist_meta": 5270.735, "modo": "omni", "giro_rumbo": 154.885, "ms": 27.6}
+22:38:16.26 GUARDIAN  {"omni": "usando (rumbo -58)"}
+22:38:16.48 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 2.21 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:16.75 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 95.98 m en 0.27 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:17.02 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 96.67 m en 0.27 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:17.22 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 71.66 m en 0.20 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:17.22 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.11 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:17.35 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 47.94 m en 0.13 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:17.57 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 80.35 m en 0.21 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:17.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:17.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:17.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:18.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:18.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:18.24 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:18.82 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 165.0, "puede_girar": true, "dist_meta": 6059.107, "modo": "omni", "giro_rumbo": 165.627, "ms": 34.1}
+22:38:19.26 GUARDIAN  {"omni": "usando (rumbo -60)"}
+22:38:19.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:19.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:19.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:20.46 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.52 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:20.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:20.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:20.96 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:21.12 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": 165.0, "puede_girar": true, "dist_meta": 6748.57, "modo": "omni", "giro_rumbo": 179.699, "ms": 29.1}
+22:38:21.26 GUARDIAN  {"omni": "usando (rumbo -61)"}
+22:38:21.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:21.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:21.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:22.73 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -165.0, "puede_girar": true, "dist_meta": 7366.99, "modo": "omni", "giro_rumbo": -161.95, "ms": 37.6}
+22:38:22.76 GUARDIAN  {"omni": "usando (rumbo -62)"}
+22:38:23.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:23.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:23.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:24.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:24.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:24.61 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:24.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:24.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:26.81 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.77 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:26.85 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.72 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:26.85 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 2.36 m en 0.04 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:26.92 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -135.0, "puede_girar": true, "dist_meta": 8873.179, "modo": "omni", "giro_rumbo": -131.496, "ms": 31.2}
+22:38:27.26 GUARDIAN  {"omni": "usando (rumbo -64)"}
+22:38:27.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:27.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:27.52 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -135.0, "puede_girar": true, "dist_meta": 9131.03, "modo": "omni", "giro_rumbo": -126.04, "ms": 32.0}
+22:38:27.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:27.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:28.12 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -135.0, "puede_girar": true, "dist_meta": 9337.883, "modo": "omni", "giro_rumbo": -121.984, "ms": 29.9}
+22:38:28.26 GUARDIAN  {"omni": "usando (rumbo -65)"}
+22:38:28.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:28.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:28.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:28.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:28.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:29.26 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:30.43 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -105.0, "puede_girar": true, "dist_meta": 10262.744, "modo": "omni", "giro_rumbo": -107.673, "ms": 36.8}
+22:38:30.76 GUARDIAN  {"omni": "usando (rumbo -66)"}
+22:38:30.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:30.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:31.26 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:32.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:38:32.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:38:33.02 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:33.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:33.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:33.84 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.53 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.84 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 2.94 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.84 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.97 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.85 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 1.07 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.85 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 0.70 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.85 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 2.00 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.85 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 3.83 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:38:33.92 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -150.0, "puede_girar": true, "dist_meta": 11753.741, "modo": "omni", "giro_rumbo": -143.552, "ms": 28.3}
+22:38:34.26 GUARDIAN  {"omni": "usando (rumbo -67)"}
+22:38:34.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:38:34.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:38:34.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:38:35.66 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:38:37.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+22:38:39.31 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 3 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:38:39.32 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo7.pcd (27582 puntos, 3050.5 x 10135.3 x 7083.3 m, 0.0 s). Verlo: go2v3 ver
+22:38:42.62 ROS-WARN  [go2v3_vigia] no llega la pose de Point-LIO (normal los primeros segundos: espera al perro quieto)
+22:38:46.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:38:48.11 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 3 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:38:48.11 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo8.pcd (4399 puntos, 308.9 x 2828.5 x 2020.0 m, 0.0 s). Verlo: go2v3 ver
+22:38:55.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:38:58.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.2 s
+22:39:00.15 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:39:00.15 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo9.pcd (5135 puntos, 143.6 x 3571.8 x 2511.9 m, 0.0 s). Verlo: go2v3 ver
+22:39:14.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:39:17.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.2 s
+22:39:18.85 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:39:18.85 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo10.pcd (12134 puntos, 357.3 x 8852.1 x 5956.6 m, 0.0 s). Verlo: go2v3 ver
+22:39:34.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:39:36.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.3 s
+22:39:38.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.3 s
+22:39:39.50 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:39:39.50 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo11.pcd (14529 puntos, 643.3 x 10895.7 x 6857.4 m, 0.0 s). Verlo: go2v3 ver
+22:40:02.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:40:05.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.0 s
+22:40:06.21 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:40:06.21 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo12.pcd (19108 puntos, 451.3 x 18599.5 x 11173.8 m, 0.0 s). Verlo: go2v3 ver
+22:40:06.48 ROS-WARN  [go2_patas] GUARDIA ODOMETRIA: no le creo a las patas (inclinado -1 / -12 grados (escalon, borde o tropezon)): FAST-LIO solo con el lidar
+22:40:06.76 GUARDIAN  {"quieto_patas": false}
+22:40:08.26 GUARDIAN  {"quieto_patas": true}
+22:40:17.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+22:40:20.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.4 s
+22:40:21.83 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:40:21.84 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo13.pcd (14738 puntos, 914.5 x 10357.3 x 6307.4 m, 0.0 s). Verlo: go2v3 ver
+22:40:26.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+22:40:29.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.9 s
+22:40:30.07 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 5 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:40:30.07 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo14.pcd (3747 puntos, 309.1 x 3189.4 x 1981.7 m, 0.0 s). Verlo: go2v3 ver
+22:40:42.29 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 3000 hasta ahora
+22:41:17.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:41:19.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.2 s
+22:41:22.07 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:41:22.08 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo15.pcd (44500 puntos, 2268.2 x 64586.2 x 40730.8 m, 0.0 s). Verlo: go2v3 ver
+22:42:15.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+22:42:18.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.5 s
+22:42:19.60 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:42:19.61 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo16.pcd (46262 puntos, 2200.4 x 87595.0 x 52568.6 m, 0.0 s). Verlo: go2v3 ver
+22:42:32.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:42:35.48 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.3 s
+22:42:36.82 ROS-WARN  [go2v3_mapa] la nube de Point-LIO se corto 6 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:42:36.82 ROS-WARN  [go2v3_mapa] MAPA GUARDADO: /root/.go2_v3/mapas/mapa_20261110_223207_tramo17.pcd (12080 puntos, 1743.6 x 22771.1 x 13881.5 m, 0.0 s). Verlo: go2v3 ver
+22:42:56.20 ROS-WARN  [go2_guardian] levantando
+22:42:56.26 GUARDIAN  {"acostado": false}
+22:42:57.26 GUARDIAN  {"quieto_patas": false}
+22:42:58.76 GUARDIAN  {"quieto_patas": true}
+22:42:58.87 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 4000 hasta ahora
+22:42:58.95 ROS-INFO  [go2_patas] altura del cuerpo 0.32 m: de pie -> pose del SLAM libre
+22:43:07.48 ROS-ERROR [go2v3_vigia] Point-LIO SALTO 11016.94 m en 0.00 s: el mapa se va a ensuciar. Perro quieto y 'go2v3 slam-reset' (o Ctrl+C y lanzar de nuevo)
+22:43:07.52 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.6, "giro": -30.0, "puede_girar": true, "dist_meta": 366935.599, "modo": "omni", "giro_rumbo": -25.801, "ms": 32.5}
+22:43:07.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:43:07.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:43:09.35 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+22:43:30.52 FIN       cierre

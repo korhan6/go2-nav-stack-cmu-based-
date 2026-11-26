@@ -1,0 +1,27 @@
+# probar_giro Sun Nov  1 07:14:53 PM -05 2026
+=== giro_20261101_170757 | como_ahora | rviz:=false calib_perro:=true 
+    (cortes 'no coinciden': 0; errores: 8)
+=== giro_20261101_170757 | patas_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170757_rviz-false_calib_perro-true_vel_sigma0-0.02_vel_k-0.05/launch.log
+=== giro_20261101_170757 | menos_acelerometro | rviz:=false calib_perro:=true acc_cov:=2.0
+    (cortes 'no coinciden': 0; errores: 1)
+=== giro_20261101_170757 | patas_fuertes+menos_acel | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05 acc_cov:=2.0
+    (cortes 'no coinciden': 0; errores: 0)
+=== giro_20261101_170757 | imu_del_cuerpo | rviz:=false calib_perro:=true imu:=cuerpo
+    (cortes 'no coinciden': 0; errores: 0)
+=== giro_20261101_170757 | sin_patas | rviz:=false calib_perro:=true vel_patas:=false
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170757_rviz-false_calib_perro-true_vel_patas-false/launch.log
+=== giro_20261101_170927 | como_ahora | rviz:=false calib_perro:=true 
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170927_rviz-false_calib_perro-true/launch.log
+=== giro_20261101_170927 | patas_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170927_rviz-false_calib_perro-true_vel_sigma0-0.02_vel_k-0.05/launch.log
+=== giro_20261101_170927 | menos_acelerometro | rviz:=false calib_perro:=true acc_cov:=2.0
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170927_rviz-false_calib_perro-true_acc_cov-2.0/launch.log
+=== giro_20261101_170927 | patas_fuertes+menos_acel | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05 acc_cov:=2.0
+GIRO (652 grados): el SLAM movio el centro 166 cm (termino a 166), las patas 4 cm; el SLAM giro -89.7 % contra la IMU del cuerpo; circulo del L1 124 cm; patas a FAST-LIO 99 % -> el SLAM giro 89.7 % de MENOS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+GIRO (350 grados): el SLAM movio el centro 67 cm (termino a 67), las patas 7 cm; el SLAM giro +63.1 % contra la IMU del cuerpo (IMU L1/cuerpo +1.4 %); circulo del L1 25 cm; patas a FAST-LIO 86 % -> el SLAM giro 63.1 % de MAS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+    (cortes 'no coinciden': 2; errores: 5)
+=== giro_20261101_170927 | imu_del_cuerpo | rviz:=false calib_perro:=true imu:=cuerpo
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170927_rviz-false_calib_perro-true_imu-cuerpo/launch.log
+=== giro_20261101_170927 | sin_patas | rviz:=false calib_perro:=true vel_patas:=false
+    no hay /home/korhan/.go2_v2/reproceso/giro_20261101_170927_rviz-false_calib_perro-true_vel_patas-false/launch.log

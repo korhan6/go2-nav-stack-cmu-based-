@@ -66,6 +66,46 @@ def main():
     p = m.puntos()
     assert len(p) == 2 and np.allclose(sorted(p[:, 0]), [0.025, 1.025])
     assert len(m.puntos(tam_salida=10.0)) == 1
+    # 30/10: cuenta en cuantas NUBES se vio cada voxel: una pared (5 nubes) queda, un punto suelto (1 nube) no
+    m2 = AcumuladorMapa(tam=0.05)
+    rng = np.random.default_rng(9)
+    for k in range(5):
+        pared = np.c_[np.full(200, 2.0), rng.uniform(-1, 1, 200), rng.uniform(0, 1, 200)]
+        pared[:, 0] += rng.normal(0, 0.005, 200)
+        m2.agregar(np.vstack([pared, pared[:10]]))              # un punto repetido en la misma nube cuenta 1 vez
+        m2.agregar(rng.uniform(-3, 3, (3, 3)) + [0, 0, 5])      # ruido suelto (cada vez en otro lado)
+    todo, limpio = m2.puntos(), m2.puntos(min_vistas=3)
+    assert len(limpio) < len(todo) and np.all(limpio[:, 2] < 4.0), (len(todo), len(limpio))
+    assert m2.cuentas.max() <= 5
+    # 31/10 tarde: CELDAS de 15 cm. Pared LEJANA y rala (el L1 a 3 m: ~4 puntos por barrido, cada vez en otro lado de
+    # un cuadro de 15x15 cm = 9 voxeles) + ruido suelto. Con solo min_vistas=5 la pared casi no aparece en 10 barridos;
+    # con la celda si, y el ruido sigue afuera
+    m3 = AcumuladorMapa(tam=0.05, celda=0.15)
+    assert m3.k == 3 and abs(m3.celda - 0.15) < 1e-9
+    rng = np.random.default_rng(4)
+    for k in range(10):
+        lejos = np.c_[np.full(4, 3.02), rng.uniform(0.0, 0.15, 4), rng.uniform(0.6, 0.75, 4)]
+        m3.agregar(np.vstack([lejos, rng.uniform(-3, 3, (3, 3)) + [0, 0, 5]]))
+    solo_vistas = m3.puntos(min_vistas=5)
+    con_celda = m3.puntos(min_vistas=5, min_celda=6)
+    assert len(solo_vistas) <= 3, len(solo_vistas)
+    assert len(con_celda) >= 7 and np.all(np.abs(con_celda[:, 0] - 3.025) < 1e-4), con_celda
+    assert np.all(con_celda[:, 2] < 4.0)                                      # nada del ruido suelto
+    assert np.array_equal(m3.visibles(5, 0), m3.cuentas >= 5)
+    sin = AcumuladorMapa(tam=0.05, celda=0)
+    sin.agregar(np.array([[0.01, 0.01, 0.01]]))
+    assert sin.k == 0 and len(sin.puntos(min_vistas=1, min_celda=6)) == 1     # sin celdas: como antes
+    # costo con un mapa grande (~1 millon de voxeles, una sesion larga): publicar cada 1.5 s tiene que ser barato
+    grande = AcumuladorMapa(tam=0.05)
+    for k in range(40):
+        grande.agregar(rng.uniform([-25, -25, 0], [25, 25, 2.5], (30000, 3)))
+    grande.consolidar()
+    t0 = time.perf_counter()
+    n_vis = len(grande.puntos(min_vistas=5, min_celda=6))
+    ms_pub = (time.perf_counter() - t0) * 1000
+    assert ms_pub < 400, ms_pub
+    print("mapa: celdas 15 cm -> pared lejana %d voxeles (solo vistas: %d); %d voxeles: %.0f ms por publicacion (%d se ven)"
+          % (len(con_celda), len(solo_vistas), len(grande.claves), ms_pub, n_vis))
     with tempfile.TemporaryDirectory() as d:
         ruta = os.path.join(d, "m.pcd")
         assert escribir_pcd(ruta, p) == 2

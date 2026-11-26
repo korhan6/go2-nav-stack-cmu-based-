@@ -41,11 +41,24 @@ def leer_puntos():
         return {}
 
 
-def escribir_puntos(p):
+def leer_rumbos():
+    """01/11 tarde (3): hacia donde miraba el perro al guardar cada punto (radianes; el 3er numero), si se guardo."""
+    try:
+        import yaml
+        with open(ARCHIVO) as f:
+            d = yaml.safe_load(f) or {}
+        return {str(k): float(v[2]) for k, v in d.items() if len(v) >= 3}
+    except Exception:
+        return {}
+
+
+def escribir_puntos(p, rumbos=None):
     import yaml
+    rumbos = rumbos or {}
     os.makedirs(os.path.dirname(ARCHIVO), exist_ok=True)
     with open(ARCHIVO, "w") as f:
-        yaml.safe_dump({k: [round(v[0], 3), round(v[1], 3)] for k, v in sorted(p.items())}, f)
+        yaml.safe_dump({k: [round(v[0], 3), round(v[1], 3)] + ([round(rumbos[k], 4)] if k in rumbos else [])
+                        for k, v in sorted(p.items())}, f)
 
 
 def joy_navegar():
@@ -72,7 +85,9 @@ class Herramientas(Node):
         self.pose = None
         self.estados = {}
         self.create_subscription(Odometry, "/state_estimation", self.cb_odom, 5)
-        for top in ("/go2/sensores_estado", "/go2/guardian_estado", "/go2/fantasmas_estado", "/go2/metas_estado"):
+        for top in ("/go2/sensores_estado", "/go2/guardian_estado", "/go2/fantasmas_estado", "/go2/metas_estado",
+                    "/go2/terreno_estado", "/go2/escalera_estado", "/go2/patas_estado", "/go2/fastlio_estado",
+                    "/go2/ubicar_estado", "/go2/planlocal_estado"):
             self.create_subscription(String, top, lambda m, k=top: self.estados.__setitem__(k, m.data), 5)
         self.pub_goal = self.create_publisher(PointStamped, "/goal_point", 5)
         self.pub_way = self.create_publisher(PointStamped, "/way_point", 5)
@@ -137,7 +152,7 @@ def main():
         if puntos.pop(args[1], None) is None:
             print("no existe '%s'" % args[1])
             return 1
-        escribir_puntos(puntos)
+        escribir_puntos(puntos, leer_rumbos())
         print("borrado '%s'" % args[1])
         return 0
     rclpy.init()
@@ -148,8 +163,11 @@ def main():
                 print("no llega la pose (/state_estimation): esta corriendo 'go2v2 lanzar'?")
                 return 1
             puntos[args[1]] = (n.pose[0], n.pose[1])
-            escribir_puntos(puntos)
-            print("guardado '%s' en x=%.2f y=%.2f" % (args[1], n.pose[0], n.pose[1]))
+            rumbos = leer_rumbos()
+            rumbos[args[1]] = n.pose[3]          # 01/11 tarde (3): y hacia donde mira (docking: llega mirando igual)
+            escribir_puntos(puntos, rumbos)
+            print("guardado '%s' en x=%.2f y=%.2f mirando a %.0f grados" % (args[1], n.pose[0], n.pose[1],
+                                                                          math.degrees(n.pose[3])))
             return 0
         if cmd == "ir" and len(args) > 1:
             if len(args) >= 3:
@@ -195,7 +213,8 @@ def main():
             elif abs(dyaw) >= 2 and d < 10:
                 print("MAL: GIRA solo -> el giroscopio (IMU) tiene sesgo: 'go2v2 calibrar' con el perro de pie")
             else:
-                print("MAL: se DESLIZA -> Point-LIO no engancha con la nube (calibracion, o arrancalo quieto 20 s)")
+                print("MAL: se DESLIZA -> el SLAM no engancha con la nube. Mira en 'go2v2 estado' /go2/patas_estado "
+                      "(quieto debe ser true) y /go2/fastlio_estado (zupt tiene que subir)")
             return 0
         if cmd == "estado":
             seg = float(args[1]) if len(args) > 1 else 3.0

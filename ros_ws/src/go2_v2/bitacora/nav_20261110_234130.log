@@ -1,0 +1,276 @@
+23:41:30.99 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261110_234130.log (trabado = 6 s sin avanzar 10 cm con meta)
+23:41:31.00 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+23:41:31.06 ROS-INFO  [go2_fantasmas] go2_fantasmas ACTIVO: /registered_scan -> /registered_scan_limpia (min 2 puntos en 0.5 s, radio 4.0 m)
+23:41:31.10 ROS-INFO  [go2_patas] autocalibracion: cargada de /root/.go2_v2/autocalib.yaml: escala patas adelante 1.69, lado 1.12, giro 1.01; atraso IMU cuerpo 2 ms
+23:41:31.10 ROS-INFO  [go2_patas] go2_patas: IMU del cuerpo -> /go2/imu_cuerpo (FAST-LIO), /go2/quieto (ZUPT), /go2/mapa_ok
+23:41:31.15 ROS-INFO  [go2_escaleras] go2_escaleras apagado: sube de frente, baja en REVERSA (v 0.20 m/s, giro a 0.60 m del borde)
+23:41:31.15 ROS-INFO  [go2_terreno] go2_terreno listo: escalones de hasta 22 cm se pisan, mas es borde; escalera = 2+ escalones de 12+ cm (las bajadas las baja go2_escaleras en reversa)
+23:41:31.16 ROS-INFO  [go2_planlocal] cuerpo: circulos de 16.5 cm, centros a +18.5 / -18.5 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+23:41:31.16 ROS-INFO  [go2_planlocal] go2_planlocal listo: 3 circulos, holgura_min 0.05 m, camino cortado en la meta, para (camino de 1 punto) si no hay camino. OMNI: esquiva de costado (dirDiffThre omni 1.40)
+23:41:31.20 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+23:41:31.24 ROS-WARN  [go2_sensores] rango del L1: la tabla de calibrar-ancho (51 cm +9.6, 76 cm -1.6) NO se usa (tabla_rango:=true para usarla)
+23:41:31.24 ROS-ERROR [go2_sensores] rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+23:41:31.24 ROS-WARN  [go2_sensores] calibracion del L1 (/root/.go2_v2/calib_lidar.yaml): montaje corregido rolido -0.41, cabeceo 0.58, rumbo -0.00 grados; sesgo del rango 0.0 cm
+23:41:31.25 ROS-INFO  [go2_sensores] NIVELADO (inicio): vertical de la IMU del cuerpo (/lowstate) para Point-LIO; IMU del L1 rotada 58.3 grados (medida contra la IMU del cuerpo (/root/.go2_v2/imu_rot.yaml))
+23:41:31.26 ROS-INFO  [go2_guardian] freno de cercania con el cuerpo de 70 x 33 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12...
+23:41:31.26 ROS-INFO  [go2_guardian] go2_guardian listo: /cmd_vel -> perro (Move a 50 Hz, StopMove si la orden se vence 0.25 s). PS4: CRUZ acostar, TRIANGULO levantar, CIRCULO pausa, SHARE+CUADRADO bloquear, SHARE+CIRCULO recuperar (CUADRADO = ir a la escalera y PS = ir a la base: go2_aruco)
+23:41:31.27 ROS-INFO  [go2_sensores] go2_sensores listo: /utlidar/cloud + /utlidar/imu -> marco 'body' (Point-LIO)
+23:41:31.28 ROS-WARN  [go2_guardian] PARO: todavia no llega la nube del lidar (Point-LIO iria a ciegas)
+23:41:31.43 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+23:41:31.62 ESC-ESTADO {"estado": "libre", "motivo": ""}
+23:41:31.65 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+23:41:31.74 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+23:41:31.96 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+23:41:32.10 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+23:41:32.12 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+23:41:32.27 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+23:41:32.34 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+23:41:33.84 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.4 grados contra la IMU del cuerpo (sesgo 0.06 -0.03 -0.00 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+23:41:33.85 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.86 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.87 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.88 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.89 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.90 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+23:41:33.90 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.91 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.92 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.93 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.94 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.95 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.96 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.97 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.98 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:33.99 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.00 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.01 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.02 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.03 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.04 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.05 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.06 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:34.12 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+23:41:34.24 GUARDIAN  {"parado_por": null}
+23:41:41.24 GUARDIAN  {"manual": true, "quieto_patas": false}
+23:41:43.53 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1 hasta ahora
+23:41:43.74 GUARDIAN  {"manual": false}
+23:41:44.74 GUARDIAN  {"manual": true}
+23:41:46.68 ROS-WARN  [go2_guardian] PARO: no llega la nube del lidar hace 1.1 s (Point-LIO va solo con la IMU y se corre)
+23:41:46.74 GUARDIAN  {"parado_por": "no llega la nube del lidar hace 1.1 s (Point-LIO va solo con la IMU y se corre)"}
+23:41:47.36 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+23:41:47.74 GUARDIAN  {"parado_por": null}
+23:41:48.24 GUARDIAN  {"manual": false}
+23:41:48.74 GUARDIAN  {"manual": true}
+23:41:49.12 TERRENO   {"nubes": 5, "ms": 21.3, "escaleras": 0, "bordes_sueltos": 13, "sin_datos": 10, "puntos": 4438, "bordes": 72, "bloque": 10, "piso_robot": -0.339, "recordados": 510, "reflejos": 26, "celdas_reflejo": 8, "margen_sombra": -0.008, "caida": "a 0.98 m, 0.5 m de ancho, 13 cm abajo"}
+23:41:49.30 ROS-WARN  [go2_patas] GIRO EN EL SITIO (112 grados): el SLAM movio el centro 61 cm (termino a 61), las patas 40 cm; el SLAM giro -4.8 % contra la IMU del cuerpo; circulo del L1 53 cm; patas a FAST-LIO 100 % -> el perro DE VERDAD no gira sobre su centro (las patas tambien dicen 40 cm): no es el SLAM
+23:41:49.56 ESCALERA  ve: {"tipo": "bajada", "dist": 0.674, "yaw": -3.0859, "escalon": 0.144, "escalones": 2, "ancho": 1.3, "borde": [-0.526, -1.307], "piso": -0.32, "huella": 0.225, "t": 1794354109.5202737}
+23:41:49.56 ROS-INFO  [go2_terreno] escalera: bajada a 0.67 m (2 escalones de ~14 cm, ancho 1.3 m)
+23:41:49.62 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.674, "escalones": 2, "escalon": 0.144}}
+23:41:49.78 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:41:49.84 ESCALERA  ve: {"tipo": null, "t": 1794354109.7879238}
+23:41:50.04 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 1.002, "yaw": 2.6777, "escalon": 0.225, "escalones": 0, "ancho": 0.6, "borde": [-0.786, -0.786], "piso": -0.31, "huella": null, "fondo_visto": true, "t": 1794354109.999143}
+23:41:50.12 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.967, "escalones": 0, "escalon": 0.204}}
+23:41:50.12 TERRENO   {"nubes": 11, "ms": 21.2, "escaleras": 2, "bordes_sueltos": 22, "sin_datos": 2, "puntos": 4264, "bordes": 48, "bloque": 182, "piso_robot": -0.31, "recordados": 363, "reflejos": 63, "celdas_reflejo": 10, "margen_sombra": -0.377, "caida": "a 0.97 m, 0.4 m de ancho, 20 cm abajo", "bajadas_descartadas": 1, "descartada": "a 1.02 m: escalon 1 dentro de la sombra del borde (a 0.75 m del L1, se ve recien a 1.13): reflejo"}
+23:41:50.48 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:41:50.62 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.816, "escalones": 0, "escalon": 0.22}}
+23:41:50.74 GUARDIAN  {"manual": false}
+23:41:50.82 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:41:50.88 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:41:51.08 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.816, "yaw": 2.6405, "escalon": 0.22, "escalones": 0, "ancho": 0.4, "borde": [-0.553, -0.533], "piso": -0.317, "huella": null, "fondo_visto": true, "t": 1794354111.0290935}
+23:41:51.12 TERRENO   {"nubes": 14, "ms": 21.3, "escaleras": 2, "bordes_sueltos": 18, "sin_datos": 1, "puntos": 5562, "bordes": 73, "bloque": 179, "piso_robot": -0.338, "recordados": 488, "reflejos": 65, "celdas_reflejo": 17, "margen_sombra": -0.267, "caida": "a 0.73 m, 0.4 m de ancho, 20 cm abajo", "bajadas_descartadas": 3, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.92): reflejo"}
+23:41:51.30 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:41:51.38 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:41:51.74 GUARDIAN  {"manual": true}
+23:41:52.03 ESCALERA  ve: {"tipo": null, "t": 1794354111.9751735}
+23:41:52.12 ESC-ESTADO {"estado": "libre", "motivo": ""}
+23:41:52.12 TERRENO   {"nubes": 15, "ms": 25.7, "escaleras": 2, "bordes_sueltos": 20, "sin_datos": 18, "puntos": 5721, "bordes": 65, "bloque": 18, "piso_robot": -0.36, "recordados": 550, "reflejos": 55, "celdas_reflejo": 22, "margen_sombra": -0.181, "caida": "a 1.00 m, 0.4 m de ancho, 20 cm abajo", "bajadas_descartadas": 6, "descartada": "a 0.87 m: escalon 1 dentro de la sombra del borde (a 0.60 m del L1, se ve recien a 0.78): reflejo"}
+23:41:52.13 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 1 ms, rotacion 1 grados (eje [-0.94, -0.06, 0.34]), el L1 mide el giro +1.5 %
+23:41:53.12 TERRENO   {"nubes": 11, "ms": 18.7, "escaleras": 2, "bordes_sueltos": 14, "sin_datos": 9, "puntos": 5661, "bordes": 74, "bloque": 9, "piso_robot": -0.384, "recordados": 500, "reflejos": 69, "celdas_reflejo": 9, "margen_sombra": -0.136, "caida": "a 0.84 m, 0.4 m de ancho, 20 cm abajo", "bajadas_descartadas": 11, "descartada": "a 0.75 m: escalon 1 dentro de la sombra del borde (a 0.50 m del L1, se ve recien a 0.64): reflejo"}
+23:41:53.43 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.762, "yaw": 2.7121, "escalon": 0.196, "escalones": 0, "ancho": 1.0, "borde": [-1.318, -0.149], "piso": -0.395, "huella": null, "fondo_visto": true, "t": 1794354113.3875184}
+23:41:53.62 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.886, "escalones": 0, "escalon": 0.188}}
+23:41:54.12 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.835, "escalones": 0, "escalon": 0.176}}
+23:41:54.12 TERRENO   {"nubes": 15, "ms": 25.7, "escaleras": 3, "bordes_sueltos": 14, "sin_datos": 2, "puntos": 6416, "bordes": 61, "bloque": 218, "piso_robot": -0.42, "recordados": 518, "reflejos": 92, "celdas_reflejo": 24, "margen_sombra": -0.111, "caida": "a 0.83 m, 0.6 m de ancho, 18 cm abajo", "bajadas_descartadas": 13, "descartada": "a 0.79 m: escalon 1 dentro de la sombra del borde (a 0.52 m del L1, se ve recien a 0.64): reflejo"}
+23:41:54.46 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.86, "yaw": 2.6107, "escalon": 0.209, "escalones": 0, "ancho": 0.5, "borde": [-1.781, 0.127], "piso": -0.424, "huella": null, "fondo_visto": true, "t": 1794354114.4074464}
+23:41:54.62 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.896, "escalones": 0, "escalon": 0.203}}
+23:41:55.12 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.776, "escalones": 0, "escalon": 0.19}}
+23:41:55.12 TERRENO   {"nubes": 15, "ms": 22.8, "escaleras": 3, "bordes_sueltos": 8, "sin_datos": 6, "puntos": 7036, "bordes": 65, "bloque": 186, "piso_robot": -0.461, "recordados": 766, "reflejos": 62, "celdas_reflejo": 42, "margen_sombra": -0.136, "caida": "a 0.78 m, 0.4 m de ancho, 17 cm abajo", "bajadas_descartadas": 15, "descartada": "a 0.82 m: escalon 1 dentro de la sombra del borde (a 0.60 m del L1, se ve recien a 0.74): reflejo"}
+23:41:55.47 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.776, "yaw": 2.855, "escalon": 0.19, "escalones": 0, "ancho": 0.4, "borde": [-2.086, -0.118], "piso": -0.439, "huella": null, "fondo_visto": true, "t": 1794354115.4155269}
+23:41:55.48 ROS-WARN  [go2_guardian] FRENO: algo a menos de 29 cm adelante del perro (el planificador queria ir para alla)
+23:41:55.74 GUARDIAN  {"manual": false}
+23:41:56.12 TERRENO   {"nubes": 14, "ms": 22.0, "escaleras": 3, "bordes_sueltos": 9, "sin_datos": 7, "puntos": 6821, "bordes": 48, "bloque": 187, "piso_robot": -0.484, "recordados": 986, "reflejos": 73, "celdas_reflejo": 44, "margen_sombra": -0.214, "caida": "a 0.78 m, 0.4 m de ancho, 17 cm abajo", "bajadas_descartadas": 16, "descartada": "a 0.94 m: escalon 1 dentro de la sombra del borde (a 0.67 m del L1, se ve recien a 0.89): reflejo"}
+23:41:56.34 ESCALERA  ve: {"tipo": null, "t": 1794354116.2938783}
+23:41:56.62 ESC-ESTADO {"estado": "libre", "motivo": ""}
+23:41:56.74 GUARDIAN  {"manual": true}
+23:42:03.74 GUARDIAN  {"manual": false}
+23:42:03.98 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:04.24 GUARDIAN  {"manual": true}
+23:42:04.48 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:04.74 GUARDIAN  {"manual": false}
+23:42:05.24 GUARDIAN  {"manual": true}
+23:42:07.74 GUARDIAN  {"manual": false}
+23:42:08.24 GUARDIAN  {"manual": true}
+23:42:09.24 GUARDIAN  {"manual": false}
+23:42:09.74 GUARDIAN  {"manual": true}
+23:42:10.24 GUARDIAN  {"manual": false}
+23:42:10.74 GUARDIAN  {"manual": true}
+23:42:10.99 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 100 hasta ahora
+23:42:12.74 GUARDIAN  {"manual": false}
+23:42:13.24 GUARDIAN  {"manual": true}
+23:42:29.13 TERRENO   {"nubes": 15, "ms": 20.9, "escaleras": 3, "bordes_sueltos": 13, "sin_datos": 6, "puntos": 6994, "bordes": 62, "bloque": 6, "piso_robot": -0.409, "recordados": 1710, "reflejos": 19, "celdas_reflejo": 6, "margen_sombra": -0.104, "caida": "a 0.78 m, 0.4 m de ancho, 17 cm abajo", "bajadas_descartadas": 17, "descartada": "a 0.85 m: escalon 1 dentro de la sombra del borde (a 0.57 m del L1, se ve recien a 0.68): reflejo"}
+23:42:32.74 GUARDIAN  {"manual": false}
+23:42:33.24 GUARDIAN  {"manual": true}
+23:42:33.92 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:34.30 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:34.34 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:34.40 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:34.48 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:34.74 GUARDIAN  {"manual": false}
+23:42:35.24 GUARDIAN  {"manual": true}
+23:42:35.98 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:36.16 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:36.24 GUARDIAN  {"manual": false}
+23:42:36.52 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:36.68 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:36.72 ROS-WARN  [go2_guardian] FRENO: algo a menos de 36 cm adelante del perro (el planificador queria ir para alla)
+23:42:36.74 GUARDIAN  {"manual": true}
+23:42:37.12 TERRENO   {"nubes": 15, "ms": 22.9, "escaleras": 3, "bordes_sueltos": 8, "sin_datos": 0, "puntos": 5224, "bordes": 47, "bloque": 0, "piso_robot": -0.431, "recordados": 777, "reflejos": 37, "celdas_reflejo": 27, "margen_sombra": -0.179, "caida": "a 1.06 m, 0.4 m de ancho, 20 cm abajo", "bajadas_descartadas": 19, "descartada": "a 0.89 m: escalon 1 dentro de la sombra del borde (a 0.62 m del L1, se ve recien a 0.80): reflejo"}
+23:42:37.42 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.972, "yaw": 2.7898, "escalon": 0.215, "escalones": 0, "ancho": 0.7, "borde": [-0.018, 4.862], "piso": -0.428, "huella": null, "fondo_visto": true, "t": 1794354157.3934033}
+23:42:37.42 ROS-INFO  [go2_terreno] escalera: bajada a 0.97 m (0 escalones de ~22 cm, ancho 0.7 m)
+23:42:37.62 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.892, "escalones": 0, "escalon": 0.211}}
+23:42:38.03 ESCALERA  ve: {"tipo": null, "t": 1794354158.0046191}
+23:42:38.10 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.918, "yaw": 2.7053, "escalon": 0.22, "escalones": 0, "ancho": 0.6, "borde": [-0.002, 5.104], "piso": -0.429, "huella": null, "fondo_visto": true, "t": 1794354158.0717525}
+23:42:38.12 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.918, "escalones": 0, "escalon": 0.22}}
+23:42:38.12 TERRENO   {"nubes": 15, "ms": 25.4, "escaleras": 5, "bordes_sueltos": 10, "sin_datos": 11, "puntos": 5394, "bordes": 61, "bloque": 226, "piso_robot": -0.452, "recordados": 591, "reflejos": 33, "celdas_reflejo": 19, "margen_sombra": -0.211, "caida": "a 0.92 m, 0.6 m de ancho, 22 cm abajo", "bajadas_descartadas": 22, "descartada": "a 0.82 m: escalon 1 dentro de la sombra del borde (a 0.55 m del L1, se ve recien a 0.76): reflejo"}
+23:42:38.30 ESCALERA  ve: {"tipo": null, "t": 1794354158.2717667}
+23:42:38.36 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.918, "yaw": 2.7053, "escalon": 0.22, "escalones": 0, "ancho": 0.6, "borde": [-0.002, 5.104], "piso": -0.429, "huella": null, "fondo_visto": true, "t": 1794354158.3385935}
+23:42:39.12 TERRENO   {"nubes": 15, "ms": 22.8, "escaleras": 6, "bordes_sueltos": 12, "sin_datos": 3, "puntos": 5781, "bordes": 43, "bloque": 218, "piso_robot": -0.471, "recordados": 633, "reflejos": 43, "celdas_reflejo": 25, "margen_sombra": -0.136, "caida": "a 1.11 m, 0.4 m de ancho, 17 cm abajo", "bajadas_descartadas": 24, "descartada": "a 0.72 m: escalon 1 dentro de la sombra del borde (a 0.45 m del L1, se ve recien a 0.59): reflejo"}
+23:42:39.32 ESCALERA  ve: {"tipo": null, "t": 1794354159.2889931}
+23:42:39.62 ESC-ESTADO {"estado": "libre", "motivo": ""}
+23:42:40.13 TERRENO   {"nubes": 15, "ms": 22.2, "escaleras": 6, "bordes_sueltos": 13, "sin_datos": 45, "puntos": 5724, "bordes": 50, "bloque": 45, "piso_robot": -0.518, "recordados": 982, "reflejos": 46, "celdas_reflejo": 1, "margen_sombra": -0.136, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 24, "descartada": "a 0.72 m: escalon 1 dentro de la sombra del borde (a 0.45 m del L1, se ve recien a 0.59): reflejo"}
+23:42:42.24 GUARDIAN  {"manual": false}
+23:42:43.24 GUARDIAN  {"quieto_patas": true}
+23:42:45.13 TERRENO   {"nubes": 15, "ms": 17.0, "escaleras": 6, "bordes_sueltos": 9, "sin_datos": 24, "puntos": 3191, "bordes": 35, "bloque": 24, "piso_robot": -0.376, "recordados": 548, "reflejos": 17, "celdas_reflejo": 15, "margen_sombra": -0.245, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 32, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.89): reflejo"}
+23:42:46.12 TERRENO   {"nubes": 14, "ms": 23.9, "escaleras": 6, "bordes_sueltos": 6, "sin_datos": 25, "puntos": 3382, "bordes": 25, "bloque": 25, "piso_robot": -0.384, "recordados": 548, "reflejos": 26, "celdas_reflejo": 34, "margen_sombra": -0.221, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 34, "descartada": "a 0.87 m: escalon 1 dentro de la sombra del borde (a 0.60 m del L1, se ve recien a 0.82): reflejo"}
+23:42:47.12 TERRENO   {"nubes": 15, "ms": 22.5, "escaleras": 6, "bordes_sueltos": 10, "sin_datos": 23, "puntos": 3441, "bordes": 14, "bloque": 23, "piso_robot": -0.389, "recordados": 541, "reflejos": 15, "celdas_reflejo": 40, "margen_sombra": -0.274, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 39, "descartada": "a 0.97 m: escalon 1 dentro de la sombra del borde (a 0.70 m del L1, se ve recien a 0.97): reflejo"}
+23:42:49.12 TERRENO   {"nubes": 14, "ms": 21.3, "escaleras": 6, "bordes_sueltos": 5, "sin_datos": 24, "puntos": 3024, "bordes": 14, "bloque": 24, "piso_robot": -0.389, "recordados": 172, "reflejos": 22, "celdas_reflejo": 52, "margen_sombra": -0.29, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 42, "descartada": "a 0.97 m: escalon 1 dentro de la sombra del borde (a 0.70 m del L1, se ve recien a 0.99): reflejo"}
+23:42:53.24 GUARDIAN  {"manual": true, "quieto_patas": false}
+23:42:54.12 TERRENO   {"nubes": 15, "ms": 23.1, "escaleras": 6, "bordes_sueltos": 6, "sin_datos": 21, "puntos": 3165, "bordes": 24, "bloque": 21, "piso_robot": -0.411, "recordados": 0, "reflejos": 29, "celdas_reflejo": 39, "margen_sombra": -0.267, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 43, "descartada": "a 1.02 m: escalon 1 dentro de la sombra del borde (a 0.75 m del L1, se ve recien a 1.02): reflejo"}
+23:42:55.13 TERRENO   {"nubes": 15, "ms": 19.9, "escaleras": 6, "bordes_sueltos": 12, "sin_datos": 8, "puntos": 3993, "bordes": 31, "bloque": 8, "piso_robot": -0.45, "recordados": 8, "reflejos": 25, "celdas_reflejo": 17, "margen_sombra": -0.256, "caida": "a 0.81 m, 0.4 m de ancho, sin ver el fondo", "bajadas_descartadas": 44, "descartada": "a 0.97 m: escalon 1 dentro de la sombra del borde (a 0.70 m del L1, se ve recien a 0.96): reflejo"}
+23:42:58.74 GUARDIAN  {"manual": false}
+23:42:59.74 GUARDIAN  {"manual": true}
+23:43:00.24 GUARDIAN  {"manual": false}
+23:43:00.74 GUARDIAN  {"quieto_patas": true}
+23:44:29.76 ROS-WARN  [go2_guardian] ACOSTADO: no camina hasta 'levantar' (L1+TRIANGULO o go2v2 levantar)
+23:44:30.24 GUARDIAN  {"acostado": true, "slam_dudoso": true}
+23:44:30.74 GUARDIAN  {"quieto_patas": false}
+23:44:31.08 ROS-INFO  [go2_patas] altura del cuerpo 0.22 m: ECHADO -> pose del SLAM congelada
+23:44:31.11 ROS-WARN  [laserMapping] go2: perro echado / levantandose: pose congelada en (-0.44, 2.34)
+23:44:33.24 GUARDIAN  {"quieto_patas": true}
+23:44:36.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+23:44:37.31 ROS-WARN  [laserMapping] go2: 2.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:38.33 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:44.20 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:44.65 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:47.88 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:50.13 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:52.34 ROS-WARN  [laserMapping] go2: 0.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:56.79 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:44:57.91 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:00.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:45:03.28 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.5 s
+23:45:04.33 ROS-ERROR [go2_sensores] el reloj del perro SALTO (5.6 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+23:45:04.33 ROS-WARN  [laserMapping] go2: 5.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:05.94 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:10.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+23:45:11.44 ROS-WARN  [laserMapping] go2: 3.0 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:16.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+23:45:18.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.1 s
+23:45:20.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.1 s
+23:45:23.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 8.1 s
+23:45:24.03 ROS-WARN  [laserMapping] go2: 8.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:25.61 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:27.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+23:45:29.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.7 s
+23:45:31.19 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:32.83 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:35.79 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:37.30 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:37.85 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:38.45 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:39.54 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:44.17 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:47.32 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:49.60 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:52.10 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:45:54.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:45:57.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.5 s
+23:45:58.41 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:00.10 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:00.73 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:02.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:46:02.80 ROS-WARN  [laserMapping] go2: 2.0 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:03.91 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:06.37 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:07.20 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:08.25 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:09.23 ROS-WARN  [laserMapping] go2: 0.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:10.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.0 s
+23:46:13.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.0 s
+23:46:15.20 ROS-WARN  [laserMapping] go2: 5.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:17.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:46:19.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.5 s
+23:46:21.80 ROS-WARN  [laserMapping] go2: 6.0 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:23.93 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:28.27 ROS-WARN  [laserMapping] go2: 0.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:28.78 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:29.29 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:33.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+23:46:35.25 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:37.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+23:46:38.81 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:39.58 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:41.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+23:46:42.89 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:45.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:46:46.99 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:48.43 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:50.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+23:46:51.67 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:53.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:46:55.00 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:55.60 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:56.06 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:46:58.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+23:46:59.57 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:47:01.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+23:47:02.79 ROS-WARN  [laserMapping] go2: 2.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:47:06.23 ROS-WARN  [laserMapping] go2: 0.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+23:47:07.24 GUARDIAN  {"acostado": false}
+23:47:07.24 ROS-WARN  [go2_guardian] levantando
+23:47:07.42 ROS-WARN  [go2_guardian] levantando
+23:47:08.24 GUARDIAN  {"quieto_patas": false}
+23:47:08.27 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+23:47:09.39 ROS-WARN  [laserMapping] go2: 2.8 s sin nube del L1: la pose sigue con la ultima velocidad (0.00 m/s), no con el acelerometro
+23:47:09.51 FIN       cierre

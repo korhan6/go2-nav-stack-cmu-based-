@@ -1,0 +1,603 @@
+<launch>
+  <!-- Go2 v2 = stack de CMU (autonomy_stack_go2) + go2_v2. Igual que system_real_robot[_with_route_planner]
+       de CMU, con dos cambios: los sensores los transforma go2_sensores (vectorizado, sin la demora de
+       1 s de la version Python de CMU) y al perro le habla SOLO go2_guardian (watchdog, acostar,
+       bloquear, pausa); el pathFollower de CMU va con is_real_robot=false (publica /cmd_vel). -->
+
+  <!-- 31/10: FAR solo si se pide (ruta:=true o planificador:=far). Con el planificador propio (A*, por defecto) FAR no decide
+       nada y gastaba CPU (~80 ms por actualizacion, mas terrainAnalysisExt): con la laptop cargada se cortaba la nube -->
+  <!-- 10/11 noche: GIRO MAS LENTO. A 60 grados/s, en un giro en el sitio de 93 grados el SLAM corrio el centro 105 cm (las patas
+       patinan 47 cm y el L1, ralo, no alcanza a corregir): el mapa se deslizaba. Tope de giro para TODO (planificador, control,
+       escaleras, rumbo omni): giro_max grados/s. giro_max:=60 = como antes -->
+  <arg name="giro_max" default="35.0"/>
+  <!-- 10/11 noche (Korhan: "esquivar debe ser diagonal, nunca parar y girar"). El pathFollower de CMU PARA y gira en el sitio
+       si el camino sale a mas de dirDiffThre de la nariz (0.4 rad = 23 grados: casi cualquier esquive). Con 1.2 (69 grados)
+       sigue caminando y se desliza en diagonal hacia el camino mientras gira de a poco (go2_planlocal predice eso mismo y
+       revisa que el cuerpo no roce). Solo para y gira si el camino va hacia atras (meta detras). dir_esquivar:=0.4 = antes -->
+  <arg name="dir_esquivar" default="1.2"/>
+  <arg name="ruta" default="false"/>
+  <arg name="rviz" default="true"/>
+  <!-- 09/11 (Korhan): maximo 0.4 m/s (a 1.0 m/s se fue de frente por un escalon). 'go2v2 lanzar velocidad:=0.6' para mas -->
+  <arg name="maxSpeed" default="0.4"/>           <!-- m/s, el tope del planificador local -->
+  <arg name="autonomySpeed" default="0.4"/>      <!-- m/s navegando sola -->
+  <arg name="ciego" default="0.3"/>        <!-- m: zona ciega del lidar (CMU 0.5) -->
+  <arg name="caja_adelante" default="0.05"/>
+  <arg name="sensorOffsetX" default="0.3"/>
+  <arg name="sensorOffsetY" default="0.0"/>
+  <arg name="cameraOffsetZ" default="0.0"/>
+  <arg name="checkTerrainConn" default="true"/>
+  <arg name="joystick" default="true"/>
+  <arg name="ancho_ruta" default="0.45"/>
+  <arg name="directo_max" default="3.0"/>
+  <!-- planificador de rutas: 'propio' = A* (go2_v2/ruta.py) sobre el mapa de terreno, la ruta se ve en
+       RViz (Ruta, violeta). 'far' = FAR de CMU (rutas largas por lugares desconocidos). 26/10: FAR mandaba
+       way_points para todos lados al cruzar la puerta. -->
+  <arg name="planificador" default="propio"/>
+  <!-- 30/10 noche: mapa:=ultimo = LOCALIZACION en el ultimo mapa guardado ('go2v2 mapa': mapa_ultimo.pcd + grilla_ultima.npz).
+       FAST-LIO carga el mapa (CONGELADO: no se ensucia nunca) y espera la pose; go2_ubicar ubica al perro mirando las
+       paredes (en cualquier lugar del mapa; si duda: '2D Pose Estimate' en RViz). mapa:=/ruta/al/mapa.pcd = otro mapa.
+       mapa_fijo:=false = al mapa guardado se le suma lo nuevo que vea (piezas que no estaban). -->
+  <arg name="mapa" default=""/>
+  <arg name="mapa_fijo" default="true"/>         <!-- m: metas mas cerca que esto (y a la vista) van sin FAR -->         <!-- m: ancho del perro para FAR (rutas largas) -->
+  <arg name="exterior" default="false"/>  <!-- modo outdoor: clasificación de caminos por rugosidad + exploración -->
+
+  <node pkg="joy" exec="joy_node" name="ps3_joy" output="screen" if="$(var joystick)">
+    <param name="dev" value="/dev/input/js0" />
+    <param name="device_id" value="0" />
+    <param name="deadzone" value="0.12" />
+    <param name="autorepeat_rate" value="0.0" />
+    <remap from="/joy" to="/joy_ps4" />
+  </node>
+  <!-- PS4: por defecto SIN evasion (stick izq adelante/girar, der de lado); OPTIONS cambia a CON evasion -->
+  <arg name="ps4_sin_evasion" default="true"/>
+  <node pkg="go2_v2" exec="ps4" name="go2_ps4" output="screen" respawn="true" if="$(var joystick)">
+    <param name="sin_evasion" value="$(var ps4_sin_evasion)" />
+  </node>
+
+  <!-- 28/10: MAPA NIVELADO (go2_sensores; probado reproduciendo la grabacion crudo_2 con Point-LIO).
+       El giro del L1 va al cuerpo con la rotacion MEDIDA contra la IMU del cuerpo (~/.go2_v2/imu_rot.yaml:
+       con los ejes de CMU estaba girado 57 grados) y sin el sesgo, que se mide cada vez que el perro esta quieto.
+         nivelar:=gravedad  Point-LIO recibe la gravedad de verdad (la vertical de la IMU del cuerpo del Go2)
+                            todo el tiempo: el mapa se mantiene derecho. Necesita la rotacion medida ('go2v2
+                            lanzar' lo elige solo si existe ~/.go2_v2/imu_rot.yaml).
+         nivelar:=inicio    el mapa arranca alineado con la gravedad, despues como CMU (sin la rotacion medida).
+         nivelar:=false     CMU tal cual.
+       Arrancar con el perro PARADO y quieto (~2 s: mide la vertical y el sesgo del giro). -->
+  <arg name="nivelar" default="inicio"/>
+  <!-- confianza en la gravedad: mas chico = la empuja mas. Con la grabacion crudo_2: 1.0 y 3.0 nivelan igual,
+       0.1 desarmo el SLAM en la escalera -> 3.0 (el mismo resultado con margen) -->
+  <arg name="cov_gravedad" default="3.0"/>
+  <!-- 31/10: autocalib:=false apaga la AUTOCALIBRACION EN VIVO (go2_patas y go2_sensores; 'go2v2 autocalib' la muestra).
+       Declarado ANTES de go2_sensores (ros2 launch lee en orden: si no, "launch configuration 'autocalib' does not exist") -->
+  <arg name="autocalib" default="true"/>
+  <!-- 09/11 noche: la tabla de error del rango del L1 (calibrar-ancho, L) APAGADA: deformaba lo cercano (+10 cm a 51 cm) -->
+  <arg name="tabla_rango" default="false"/>
+  <!-- sensores del L1 -> marco 'body' (reemplaza transform_everything.py de CMU) -->
+  <node pkg="go2_v2" exec="sensores" name="go2_sensores" output="screen" respawn="true" respawn_delay="1.0">
+    <param name="nivelar" value="$(var nivelar)" />
+    <!-- la caja que borra las patas llega hasta 'caja_adelante' delante del L1 (con ciego >= 0.5: -0.1) -->
+    <param name="caja_adelante" value="$(var caja_adelante)" />
+    <param name="autocalib" value="$(var autocalib)" />
+    <param name="tabla_rango" value="$(var tabla_rango)" />
+  </node>
+
+  <!-- 30/10: SLAM. slam:=fastlio (por defecto): FAST-LIO2 con la IMU REAL del cuerpo del Go2 (aceleracion incluida) y
+       el ZUPT de las patas (go2_patas: /go2/quieto). Point-LIO de CMU recibia la aceleracion en cero / solo la gravedad:
+       la velocidad no la veia nadie mas que el lidar y, frente a una pared o en un pasillo, despues de un empujon la
+       pose se seguia corriendo (pruebas/sim_empujon_fastlio.py). slam:=pointlio vuelve a lo de antes.
+       imu:=cuerpo (por defecto) | l1: la IMU del L1 (sus ejes de CMU no estan verificados en cabeceo/rolido; go2_patas
+       los mide: 'imu_l1_vs_cuerpo' en go2v2 estado). Arrancar con el perro PARADO y quieto ~1 s (nivela el mapa). -->
+  <!-- 31/10: imu:=l1 por DEFECTO. La IMU del L1 viene en el MISMO reloj que la nube (la del cuerpo no: medido en vivo, 60 ms
+       de atraso que FAST-LIO no corregia -> en los giros la nube no encajaba y la pose se iba: "el SLAM salto"). La IMU
+       del L1 esta girada ~122 grados en z respecto de la nube: go2_sensores la lleva al cuerpo con esa rotacion (medida
+       3 veces, transformacion.ROT_IMU_L1). imu:=cuerpo = lo del 30/10. -->
+  <arg name="slam" default="fastlio"/>
+  <arg name="imu" default="l1"/>
+  <!-- 31/10 tarde: FAST-LIO usa la vertical de la IMU del CUERPO (/go2/arriba de go2_sensores) en cada barrido: el mapa no se
+       inclina en los giros rapidos. arriba:=false = como antes (para comparar: 'go2v2 reprocesar NOMBRE arriba:=false') -->
+  <arg name="arriba" default="true"/>
+  <!-- 01/11 tarde (5): girando EN EL SITIO las patas no se le cortan a FAST-LIO aunque 'no coincidan' con el SLAM (el que
+       se corre es el SLAM). patas_al_girar:=false = como antes. Cada giro en el sitio deja 'GIRO EN EL SITIO ...' en el log -->
+  <arg name="patas_al_girar" default="true"/>
+  <!-- 04/11: patas_slam:=false -> FAST-LIO NO usa las patas nunca (solo lidar + IMU del L1; el ZUPT de quieto sigue).
+       frenada:=true -> al frenar las patas no van a FAST-LIO 0.6 s (patas.Frenada). APAGADO por defecto: medido despues
+       con go2_20261104_210856, la velocidad de Unitree NO llega tarde (baja a < 5 cm/s en 0-0.1 s, igual que las patas
+       apoyadas); lo que corria la pose era que se la giraba con el rumbo (patas.vel_cuerpo) -->
+  <arg name="frenada" default="false"/>
+  <!-- 09/11 noche: UNA sola odometria de las patas a FAST-LIO: la POSE de Unitree (odom_unitree). La VELOCIDAD de
+       Unitree (patas_slam) iba ademas, y no coincidia con la pose (la autocalibracion la midio 1.22 -> 1.55 en una noche):
+       FAST-LIO quedaba tironeado entre las dos y el mapa se estiraba / duplicaba caminando. patas_slam:=true = como antes -->
+  <arg name="patas_slam" default="false"/>
+  <!-- 04/11 noche: patas_siempre:=true -> la velocidad de Unitree (medida: escala 1.02, sin atraso) va SIEMPRE y cruda a
+       FAST-LIO, sin esperar la autocalibracion ni cortarse cuando 'no coincide' con el SLAM. false = como antes -->
+  <arg name="patas_siempre" default="true"/>
+  <!-- 05/11: mapa_al_girar:=false -> girando EN EL SITIO las nubes NO se agregan al mapa (FAST-LIO se ubica contra lo de
+       antes del giro y el mapa no se tuerce con el error del giro). true = como antes -->
+  <!-- 10/11 noche: false POR DEFECTO. En un giro de 116 grados el SLAM corrio el centro 63 cm (las patas 33): con true esas
+       nubes torcidas entraban al mapa (FAST-LIO, go2_mapa y el mapa denso) y quedaba deformado para siempre -->
+  <arg name="mapa_al_girar" default="false"/>
+  <!-- 05/11: odom_unitree:=false -> FAST-LIO como antes (manda el lidar); true (fastlio_l1.yaml) = la base del movimiento es
+       la odometria de Unitree (patas + IMU del cuerpo) y el lidar corrige de a poco -->
+  <arg name="odom_unitree" default="true"/>
+  <node pkg="go2_v2" exec="patas" name="go2_patas" output="screen" respawn="true" respawn_delay="1.0">
+    <param name="autocalib" value="$(var autocalib)" />
+    <param name="patas_al_girar" value="$(var patas_al_girar)" />
+    <param name="frenada" value="$(var frenada)" />
+    <param name="patas_siempre" value="$(var patas_siempre)" />
+    <param name="mapa_al_girar" value="$(var mapa_al_girar)" />
+    <param name="sensorOffsetX" value="$(var sensorOffsetX)" />
+    <param name="brazo_slam" value="$(eval '0.3 if &quot;$(var imu)&quot; == &quot;l1&quot; else 0.0')" />
+  </node>
+  <node pkg="fast_lio" exec="fastlio_mapping" name="laserMapping" output="screen" respawn="true" respawn_delay="2.0"
+        if="$(eval '&quot;$(var slam)&quot; == &quot;fastlio&quot;')">
+    <param from="$(find-pkg-share go2_v2)/config/fastlio_l1.yaml" />
+    <param name="common.imu_topic" value="$(eval '&quot;/utlidar/transformed_raw_imu&quot; if &quot;$(var imu)&quot; == &quot;l1&quot; else &quot;/go2/imu_cuerpo&quot;')"/>
+    <!-- extrinsic_T = el ORIGEN de 'body' (el marco de la nube de go2_sensores) visto desde la IMU. Con imu:=l1 la IMU esta
+         en el L1 (ya girada a los ejes del cuerpo por go2_sensores) y el L1 esta 4.7 cm DEBAJO del origen de 'body' (cae
+         en z = -0.0468) -> +0.0468 (01/11 noche: estaba -0.0468, signo al reves); con imu:=cuerpo, el URDF (la IMU del
+         cuerpo 4.2 cm ARRIBA -> -0.04232) -->
+    <param name="mapping.extrinsic_T" value="$(eval '[0.0, 0.0, 0.0468] if &quot;$(var imu)&quot; == &quot;l1&quot; else [0.31502, 0.0, -0.04232]')"/>
+    <param name="preprocess.blind" value="$(var ciego)"/>
+    <param name="go2.mapa_previo" value="$(eval '&quot;/root/.go2_v2/mapas/mapa_ultimo.pcd&quot; if &quot;$(var mapa)&quot; == &quot;ultimo&quot; else (&quot;$(var mapa)&quot; if &quot;$(var mapa)&quot;.endswith(&quot;.pcd&quot;) else &quot;&quot;)')"/>
+    <param name="go2.congelar_mapa" value="$(var mapa_fijo)"/>
+    <param name="go2.arriba" value="$(var arriba)"/>
+    <param name="go2.vel_patas" value="$(var patas_slam)"/>
+    <param name="go2.odom_unitree" value="$(var odom_unitree)"/>
+    <remap from="/Odometry" to="/state_estimation" />
+    <remap from="/cloud_registered" to="/registered_scan" />
+    <!-- /path es de CMU (el camino del planificador local): el de FAST-LIO va aparte -->
+    <remap from="/path" to="/fastlio/path" />
+    <remap from="/Laser_map" to="/fastlio/mapa" />
+    <remap from="/cloud_registered_body" to="/fastlio/nube_cuerpo" />
+    <remap from="/cloud_effected" to="/fastlio/efectivos" />
+    <!-- 31/10: la velocidad de las patas que lee FAST-LIO: la de go2_patas YA CALIBRADA en vivo y solo cuando coincide con
+         el SLAM (autocalib.py). Mientras no esta calibrada no llega nada y FAST-LIO anda sin ella -->
+    <remap from="/go2/vel_patas" to="/go2/vel_patas_slam" />
+  </node>
+
+  <!-- 30/10 noche: go2_ubicar: ubica al perro en el mapa guardado mirando las paredes y le pasa la pose a FAST-LIO; despues
+       vigila que lo que ve siga encajando (si no: 'perdido', el guardian no lo deja caminar solo). 'go2v2 ubicar' = buscar
+       de nuevo en todo el mapa. Solo con mapa:=... y slam:=fastlio -->
+  <node pkg="go2_v2" exec="ubicar" name="go2_ubicar" output="screen" respawn="true" respawn_delay="2.0"
+        if="$(eval '&quot;$(var mapa)&quot; != &quot;&quot; and &quot;$(var slam)&quot; == &quot;fastlio&quot;')">
+    <param name="mapa" value="$(eval '&quot;/root/.go2_v2/mapas/mapa_ultimo.pcd&quot; if &quot;$(var mapa)&quot; == &quot;ultimo&quot; else &quot;$(var mapa)&quot;')"/>
+  </node>
+
+  <!-- SLAM de antes: Point-LIO con la IMU del L1 (mismos parametros que mapping_utlidar.launch de CMU) -->
+  <!-- respawn: 'go2v2 slam-reset' lo mata y arranca de nuevo (mapa desde cero) sin relanzar todo -->
+  <node pkg="point_lio_unilidar" exec="pointlio_mapping" name="laserMapping" output="screen" respawn="true" respawn_delay="2.0"
+        if="$(eval '&quot;$(var slam)&quot; == &quot;pointlio&quot;')">
+    <param from="$(find-pkg-share point_lio_unilidar)/config/utlidar.yaml" />
+    <param name="use_imu_as_input" value="false"/>
+    <param name="prop_at_freq_of_imu" value="true"/>
+    <param name="check_satu" value="true"/>
+    <param name="init_map_size" value="3000"/>
+    <param name="point_filter_num" value="1"/>
+    <param name="space_down_sample" value="true" />
+    <param name="filter_size_surf" value="0.1" />
+    <param name="filter_size_map" value="0.1" />
+    <param name="cube_side_length" value="1000.0" />
+    <param name="runtime_pos_log_enable" value="false" />
+    <!-- zona ciega: Point-LIO tira todo lo que esta a menos de 'ciego' m del L1. CMU: 0.5 -> una persona a
+         menos de medio metro de la nariz desaparecia de las nubes nuevas y el mapa la olvidaba a los 2 s:
+         el perro frenaba delante y despues se le iba encima. Las patas las saca la caja de go2_sensores -->
+    <param name="preprocess.blind" value="$(var ciego)"/>
+    <!-- nivelado: alinea el mapa con la vertical que manda go2_sensores. 'gravedad': g completa (9.81) todo el
+         tiempo, con la confianza de imu_meas_acc_cov; 'inicio': modulo 0.001 (solo la direccion al arrancar) -->
+    <param name="mapping.gravity_align" value="$(eval '&quot;$(var nivelar)&quot; in (&quot;inicio&quot;, &quot;gravedad&quot;, &quot;true&quot;)')"/>
+    <param name="mapping.gravity" value="$(eval '[0.0, 0.0, -9.81] if &quot;$(var nivelar)&quot; == &quot;gravedad&quot; else [0.0, 0.0, -0.001]')"/>
+    <param name="mapping.gravity_init" value="$(eval '[0.0, 0.0, -9.81] if &quot;$(var nivelar)&quot; == &quot;gravedad&quot; else [0.0, 0.0, -0.001]')"/>
+    <param name="mapping.imu_meas_acc_cov" value="$(eval '$(var cov_gravedad) if &quot;$(var nivelar)&quot; == &quot;gravedad&quot; else 0.1')"/>
+    <remap from="/cloud_registered" to="/registered_scan" />
+    <remap from="/aft_mapped_to_init" to="/state_estimation" />
+  </node>
+
+  <!-- planificador local (biblioteca de trayectorias, ~100 Hz) + seguidor de ruta -->
+  <!-- planificador local + seguidor: lo mismo que local_planner.launch de CMU, con numeros para el Go2.
+       EL "HITBOX": CMU revisa choques en un radio de 0.55 m x pathScale alrededor de cada camino. Con
+       pathScale 0.75 (CMU) el perro necesita un pasillo de ~0.8 m; si no hay camino, CMU achica la escala
+       de a pathScaleStep hasta minPathScale. Aca baja hasta 'escala_min' (0.45 = pasillo de ~0.5 m; el
+       Go2 mide ~0.31 m de ancho, ~0.40 con las patas) en pasos de 0.1: busca camino ancho primero y se
+       aprieta solo si hace falta. escala_min:=0.5 = como CMU.
+       Obstaculos a 10 cm (CMU 20 cm) para no "engordar" los bordes en pasos angostos.
+       Llega mas cerca de la meta: frena a 0.2 m (CMU 0.3). -->
+  <arg name="escala_min" default="0.45"/>
+  <arg name="revisar_giro" default="true"/>
+  <!-- m sobre el piso desde donde algo es obstaculo. CMU: 0.3 -> el R1 acostado (~20 cm) era invisible
+       y el perro se le tiraba encima. Mas bajo = ve cosas mas bajas, pero el ruido del L1 molesta mas. -->
+  <arg name="altura_obstaculo" default="0.3"/>  <!-- como CMU: con 0.2 el ruido del L1 a 2 m armaba obstaculos falsos -->
+  <!-- planificador_local: 'propio' = go2_planlocal (3 circulos, espacios estrechos).
+       'cmu' = localPlanner de CMU (como antes). Default 'propio' para tight spaces. -->
+  <arg name="planificador_local" default="propio"/>
+
+  <!-- planificador local PROPIO (go2_planlocal): modelo de 3 circulos, pasa por puertas y pasillos.
+       30/10: corta el camino en la meta y publica 'parar' (camino de 1 punto) si no hay camino, como CMU: el
+       pathFollower de CMU sigue el ultimo camino hasta el final si nadie le manda otro. -->
+  <arg name="holgura_min" default="0.05"/>   <!-- m libres a cada lado del cuerpo (0.70 x 0.33) -->
+  <!-- 01/11 tarde: PASOS JUSTOS. Si con holgura_min no hay camino, go2_planlocal prueba con esta (el guardian ya va lento con
+       poca holgura). holgura_angosta:=0 = como antes -->
+  <arg name="holgura_angosta" default="0.03"/>
+  <!-- 01/11: OMNI. Para esquivar se desliza de costado / en diagonal mirando hacia la ruta, sin frenar ni girar: un SEGUNDO
+       pathFollower de CMU (pathFollowerOmni, dirDiffThre 1.4 rad) solo traslada hacia el camino y go2_guardian pone el rumbo
+       (/go2/rumbo de go2_planlocal). En pasillos y puertas, pegado a algo, o si de costado no hay camino: el pathFollower
+       de siempre, como antes. omni:=false = todo como antes -->
+  <arg name="omni" default="true"/>
+  <arg name="dirDiffThre_omni" default="1.4"/>
+  <node pkg="go2_v2" exec="planlocal" name="go2_planlocal" output="screen" respawn="true" respawn_delay="1.0"
+        if="$(eval '&quot;$(var planificador_local)&quot; == &quot;propio&quot;')">
+    <param name="omni" value="$(var omni)" />
+    <param name="dirDiffThre_omni" value="$(var dirDiffThre_omni)" />
+    <param name="giro_max_grados" value="$(var giro_max)" />
+    <param name="dirDiffThre" value="$(var dir_esquivar)" />
+    <param name="periodo" value="0.1" />
+    <param name="sensorOffsetX" value="$(var sensorOffsetX)" />
+    <param name="maxSpeed" value="$(var maxSpeed)" />   <!-- el del pathFollower: predice lo que va a hacer -->
+    <param name="altura_obstaculo" value="$(var altura_obstaculo)" />
+    <param name="altura_max" value="0.80" />
+    <!-- de altura_baja a altura_obstaculo cuenta como obstaculo solo a menos de cerca_bajo m (paredes al costado:
+         el L1 ve sobre todo su parte baja). Un escalon suelto de 15 cm no frena -->
+    <param name="altura_baja" value="0.18" />
+    <param name="cerca_bajo" value="0.8" />
+    <param name="holgura_min" value="$(var holgura_min)" />
+    <param name="holgura_angosta" value="$(var holgura_angosta)" />
+    <param name="res_campo" value="0.04" />
+    <param name="lado_campo" value="4.8" />
+  </node>
+
+  <!-- planificador local CMU (fallback): planificador_local:=cmu -->
+  <node pkg="local_planner" exec="localPlanner" name="localPlanner" output="screen"
+        if="$(eval '&quot;$(var planificador_local)&quot; == &quot;cmu&quot;')">
+    <!-- el terreno sin los fantasmas que el perro ya atraveso (go2_metas) -->
+    <remap from="/terrain_map" to="/terrain_map_go2" />
+    <param name="pathFolder" value="$(find-pkg-share local_planner)/paths" />
+    <param name="vehicleLength" value="0.7" />
+    <param name="vehicleWidth" value="0.4" />
+    <param name="sensorOffsetX" value="$(var sensorOffsetX)" />
+    <param name="sensorOffsetY" value="$(var sensorOffsetY)" />
+    <param name="twoWayDrive" value="false" />
+    <param name="laserVoxelSize" value="0.05" />
+    <param name="terrainVoxelSize" value="0.1" />
+    <param name="useTerrainAnalysis" value="true" />
+    <param name="checkObstacle" value="true" />
+    <!-- al girar en el sitio, revisar que la cola/cabeza (0.7 m de largo) no barra lo de al costado
+         (CMU: false). revisar_giro:=false vuelve a CMU -->
+    <param name="checkRotObstacle" value="$(var revisar_giro)" />
+    <param name="adjacentRange" value="3.0" />
+    <param name="obstacleHeightThre" value="$(var altura_obstaculo)" />
+    <param name="groundHeightThre" value="0.1" />
+    <param name="costHeightThre" value="0.1" />
+    <param name="costScore" value="0.02" />
+    <param name="useCost" value="false" />
+    <param name="pointPerPathThre" value="2" />
+    <param name="minRelZ" value="-0.5" />
+    <param name="maxRelZ" value="0.25" />
+    <param name="maxSpeed" value="$(var maxSpeed)" />
+    <param name="dirWeight" value="0.02" />
+    <param name="dirThre" value="90.0" />
+    <param name="dirToVehicle" value="false" />
+    <param name="pathScale" value="0.75" />
+    <param name="minPathScale" value="$(var escala_min)" />
+    <param name="pathScaleStep" value="0.1" />
+    <param name="pathScaleBySpeed" value="true" />
+    <param name="minPathRange" value="1.0" />
+    <param name="pathRangeStep" value="0.5" />
+    <param name="pathRangeBySpeed" value="true" />
+    <param name="pathCropByGoal" value="true" />
+    <param name="autonomyMode" value="false" />
+    <param name="autonomySpeed" value="$(var autonomySpeed)" />
+    <param name="joyToSpeedDelay" value="2.0" />
+    <param name="joyToCheckObstacleDelay" value="5.0" />
+    <param name="goalClearRange" value="0.5" />
+    <param name="goalX" value="0.0" />
+    <param name="goalY" value="0.0" />
+  </node>
+
+  <node pkg="local_planner" exec="pathFollower" name="pathFollower" output="screen">
+    <param name="sensorOffsetX" value="$(var sensorOffsetX)" />
+    <param name="sensorOffsetY" value="$(var sensorOffsetY)" />
+    <param name="pubSkipNum" value="1" />
+    <param name="twoWayDrive" value="false" />
+    <param name="lookAheadDis" value="0.5" />
+    <param name="yawRateGain" value="1.5" />
+    <param name="stopYawRateGain" value="1.5" />
+    <param name="maxYawRate" value="$(var giro_max)" />        <!-- CMU 80 grados/s; 10/11 noche: giro_max (35) -->
+    <param name="maxSpeed" value="$(var maxSpeed)" />
+    <param name="maxAccel" value="2.0" />
+    <param name="switchTimeThre" value="1.0" />
+    <param name="dirDiffThre" value="$(var dir_esquivar)" />   <!-- 10/11 noche: ESQUIVA EN DIAGONAL (antes 0.4) -->
+    <param name="omniDirDiffThre" value="1.5" />
+    <param name="noRotSpeed" value="10.0"/>
+    <param name="stopDisThre" value="0.3" />         <!-- como CMU: para a 30 cm de la meta -->
+    <param name="slowDwnDisThre" value="0.4" />      <!-- CMU 0.75: frenaba tanto que bajaba de 0.2 m/s (el Go2
+                                                          marca el paso sin avanzar) y no llegaba -->
+    <param name="useInclRateToSlow" value="false" />
+    <param name="inclRateThre" value="120.0" />
+    <param name="slowRate1" value="0.25" />
+    <param name="slowRate2" value="0.5" />
+    <param name="slowTime1" value="2.0" />
+    <param name="slowTime2" value="2.0" />
+    <param name="useInclToStop" value="false" />
+    <param name="inclThre" value="45.0" />
+    <param name="stopTime" value="5.0" />
+    <param name="noRotAtStop" value="false" />
+    <param name="noRotAtGoal" value="true" />
+    <param name="autonomyMode" value="false" />
+    <param name="autonomySpeed" value="$(var autonomySpeed)" />
+    <param name="joyToSpeedDelay" value="2.0" />
+    <param name="goalCloseDis" value="0.4"/>
+    <param name="is_real_robot" value="false"/>
+  </node>
+
+  <!-- 01/11: OMNI: el mismo pathFollower de CMU con dirDiffThre 1.4 (traslada hacia el camino aunque quede a 80 grados de la
+       nariz). Su orden va a /go2/cmd_vel_omni y go2_guardian usa solo su traslacion, con el giro hacia el rumbo de la ruta.
+       Los demas parametros: iguales al de arriba (la prediccion de go2_planlocal supone eso) -->
+  <node pkg="local_planner" exec="pathFollower" name="pathFollowerOmni" output="log" if="$(var omni)">
+    <remap from="/cmd_vel" to="/go2/cmd_vel_omni" />
+    <param name="sensorOffsetX" value="$(var sensorOffsetX)" />
+    <param name="sensorOffsetY" value="$(var sensorOffsetY)" />
+    <param name="pubSkipNum" value="1" />
+    <param name="twoWayDrive" value="false" />
+    <param name="lookAheadDis" value="0.5" />
+    <param name="yawRateGain" value="1.5" />
+    <param name="stopYawRateGain" value="1.5" />
+    <param name="maxYawRate" value="$(var giro_max)" />
+    <param name="maxSpeed" value="$(var maxSpeed)" />
+    <param name="maxAccel" value="2.0" />
+    <param name="switchTimeThre" value="1.0" />
+    <param name="dirDiffThre" value="$(var dirDiffThre_omni)" />
+    <param name="omniDirDiffThre" value="1.5" />
+    <param name="noRotSpeed" value="10.0"/>
+    <param name="stopDisThre" value="0.3" />
+    <param name="slowDwnDisThre" value="0.4" />
+    <param name="useInclRateToSlow" value="false" />
+    <param name="inclRateThre" value="120.0" />
+    <param name="slowRate1" value="0.25" />
+    <param name="slowRate2" value="0.5" />
+    <param name="slowTime1" value="2.0" />
+    <param name="slowTime2" value="2.0" />
+    <param name="useInclToStop" value="false" />
+    <param name="inclThre" value="45.0" />
+    <param name="stopTime" value="5.0" />
+    <param name="noRotAtStop" value="false" />
+    <param name="noRotAtGoal" value="true" />
+    <param name="autonomyMode" value="false" />
+    <param name="autonomySpeed" value="$(var autonomySpeed)" />
+    <param name="joyToSpeedDelay" value="2.0" />
+    <param name="goalCloseDis" value="0.4"/>
+    <param name="is_real_robot" value="false"/>
+  </node>
+
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="vehicleTransPublisher"
+        args="-$(var sensorOffsetX) -$(var sensorOffsetY) 0 0 0 0 /sensor /vehicle"/>
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="sensorTransPublisher"
+        args="0 0 $(var cameraOffsetZ) -1.5707963 0 -1.5707963 /sensor /camera"/>
+
+  <!-- filtro de fantasmas del L1: un punto cerca del perro se queda solo si se repite en las ultimas
+       nubes (lo real se repite, el ruido no). El piso nunca se toca. Lo leen los analisis de terreno
+       (los que deciden que es obstaculo); Point-LIO, FAR y el mapa usan la nube cruda.
+       27/10: SUAVE (min 2 = solo saca un punto sin nada alrededor): los fantasmas eran del domo sucio.
+       filtro:=false lo apaga (pasa todo). fantasmas_min_puntos: mas alto = filtra mas.
+       fantasmas_calibrado:=true usa ~/.go2_v2/fantasmas.yaml ('go2v2 calibrar-fantasmas'). -->
+  <arg name="filtro" default="true"/>
+  <arg name="fantasmas_min_puntos" default="2"/>
+  <arg name="fantasmas_calibrado" default="false"/>
+  <node pkg="go2_v2" exec="fantasmas" name="go2_fantasmas" output="screen" respawn="true" respawn_delay="1.0">
+    <param name="activo" value="$(var filtro)" />
+    <param name="min_puntos" value="$(var fantasmas_min_puntos)" />
+    <param name="usar_calibracion" value="$(var fantasmas_calibrado)" />
+  </node>
+  <!-- calibrar_fantasmas:=true -> al lanzar, el perro se para, da una vuelta despacio y calibra el filtro
+       (lo mismo que 'go2v2 calibrar-fantasmas'). Queda guardado: no hace falta hacerlo siempre -->
+  <arg name="calibrar_fantasmas" default="false"/>
+  <node pkg="go2_v2" exec="calibrar_fantasmas" name="go2_calibrar_fantasmas" output="screen"
+        if="$(var calibrar_fantasmas)"/>
+
+  <!-- el mapa 3D que se arma mientras camina: /go2/mapa en RViz, 'go2v2 mapa' o G lo guarda (.pcd).
+       31/10: y graba la sesion CRUDA para 'go2v2 mapa-hd' (~/.go2_v2/sesiones, tope 4 GB). grabar_sesion:=false la apaga -->
+  <arg name="grabar_sesion" default="true"/>
+  <node pkg="go2_v2" exec="mapa" name="go2_mapa" output="screen" respawn="true" respawn_delay="2.0">
+    <param name="grabar_sesion" value="$(var grabar_sesion)"/>
+    <!-- con mapa:=... muestra el mapa guardado (y con mapa_fijo no le suma nada) -->
+    <param name="cargar" value="$(eval '&quot;/root/.go2_v2/mapas/mapa_ultimo.pcd&quot; if &quot;$(var mapa)&quot; == &quot;ultimo&quot; else (&quot;$(var mapa)&quot; if &quot;$(var mapa)&quot;.endswith(&quot;.pcd&quot;) else &quot;&quot;)')"/>
+    <param name="fijo" value="$(var mapa_fijo)"/>
+  </node>
+
+  <!-- analisis de terreno: lo mismo que terrain_analysis.launch de CMU, pero con el filtro "sin datos"
+       regulable. CMU marca como OBSTACULO (una pared de 1.5 m) cada cuadro de 20x20 cm entre 0.3 y
+       1.8 m delante del perro que tenga menos de 'terreno_min_puntos' puntos del lidar. Si el L1 manda
+       pocas nubes, aparecen paredes falsas delante: el planificador local se queda sin caminos libres,
+       se borran las lineas azules (free_paths) y el perro se frena. Por eso aca va en 5 (CMU: 10);
+       'terreno_min_puntos:=10' vuelve a lo de CMU. 'terreno_sin_datos:=false' lo apaga (OJO: ese filtro
+       es el que evita escalones/huecos). Lee /registered_scan_limpia (sin fantasmas, ver go2_fantasmas). -->
+  <arg name="terreno_sin_datos" default="true"/>
+  <arg name="terreno_min_puntos" default="1"/>     <!-- CMU: 10. 1 = pared solo donde NO hay ni un punto -->
+  <arg name="terreno_sin_datos_hasta" default="1.0"/>  <!-- m delante del lidar (CMU: 1.8) -->
+  <!-- POR QUE GIRABA: esa zona "sin datos" va PEGADA al perro (0.3-1.8 m delante de donde mira). Si el L1
+       junta pocos puntos ahi, aparece una pared delante; el perro gira para esquivarla, la pared gira
+       con el y vuelve a quedar delante: gira y gira. Ahora solo cuenta un cuadro SIN ningun punto y solo
+       hasta 1 m: lo de cerca el L1 lo ve bien, y un hueco/escalon de verdad (sin piso) sigue frenando,
+       igual que un piso mas de 0.6 m abajo del lidar (maxElevBelowVeh). -->
+  <!-- 27/10: TERRENO CON ESCALERAS (go2_terreno, go2_v2/terreno.py). El de CMU marcaba los escalones de
+       arriba como obstaculo (mide contra el piso mas bajo de 60x60 cm, que agarra 2-3 escalones) y una
+       escalera que baja quedaba como pared (todo lo 60 cm por debajo). go2_terreno: escalones de 8-22 cm
+       se pisan, un salto mayor es BORDE, detecta la escalera que tiene delante (/go2/escalera) y la BAJADA
+       la bloquea para el planificador (la baja go2_escaleras en reversa). Mismo /terrain_map que CMU.
+       terreno_cmu:=true vuelve al de CMU (con los parametros de abajo). -->
+  <arg name="terreno_cmu" default="false"/>
+  <arg name="escalon_max" default="0.22"/>   <!-- m: lo mas alto que el Go2 sube/baja de un paso -->
+  <!-- 01/11: "QUIERE ATRAVESAR PAREDES Y SE CHOCA". El L1 no ve una pared que queda al costado, atras o a menos de ~25 cm de
+       la nariz (solo ve el PISO al pie): el terreno la olvidaba a los 2 s (el planificador local y el freno dejaban de verla)
+       y la grilla del A* la borraba por 'ver solo piso' ahi -> la ruta la cruzaba. recordar_paredes:=true (por defecto): el
+       terreno guarda 10 s lo que el L1 no puede volver a ver y la grilla solo borra donde el L1 si ve. false = como antes -->
+  <arg name="recordar_paredes" default="true"/>
+  <node pkg="go2_v2" exec="terreno" name="go2_terreno" output="screen" respawn="true" respawn_delay="1.0"
+        unless="$(var terreno_cmu)">
+    <remap from="/registered_scan" to="/registered_scan_limpia" />
+    <param name="escalon_max" value="$(var escalon_max)" />
+    <param name="sin_datos" value="$(var terreno_sin_datos)" />
+    <param name="sin_datos_hasta" value="$(var terreno_sin_datos_hasta)" />
+    <param name="sin_datos_ancho" value="0.9" />
+    <param name="sin_datos_min" value="$(var terreno_min_puntos)" />
+    <param name="sensor_x" value="$(var sensorOffsetX)" />
+    <param name="memoria_fuera" value="$(eval '10.0 if &quot;$(var recordar_paredes)&quot; == &quot;true&quot; else 0.0')" />
+  </node>
+
+  <!-- 27/10: ESCALERAS. Sube de frente (se alinea y sube recto); para BAJAR: se acerca, gira 180 y baja EN
+       REVERSA despacio hasta quedar horizontal abajo. Arranca sola si la meta esta del otro lado / mas abajo,
+       o con 'go2v2 bajar-escalera'. Las palancas la cancelan; 'go2v2 escalera-cancelar' tambien. -->
+  <arg name="escaleras" default="true"/>
+  <arg name="v_baja" default="0.2"/>          <!-- m/s bajando en reversa -->
+  <node pkg="go2_v2" exec="escaleras" name="go2_escaleras" output="screen" respawn="true" respawn_delay="1.0"
+        unless="$(var terreno_cmu)">
+    <param name="activo" value="$(var escaleras)" />
+    <param name="v_baja" value="$(var v_baja)" />
+    <param name="sensor_x" value="$(var sensorOffsetX)" />
+  </node>
+
+  <node pkg="terrain_analysis" exec="terrainAnalysis" name="terrainAnalysis" output="screen" if="$(var terreno_cmu)">
+    <remap from="/registered_scan" to="/registered_scan_limpia" />
+    <param name="scanVoxelSize" value="0.05" />
+    <param name="decayTime" value="2.0" />
+    <param name="noDecayDis" value="0.0" />
+    <param name="clearingDis" value="8.0" />
+    <param name="useSorting" value="true" />
+    <param name="quantileZ" value="0.25" />
+    <param name="considerDrop" value="false" />
+    <param name="limitGroundLift" value="false" />
+    <param name="maxGroundLift" value="0.15" />
+    <param name="clearDyObs" value="false" />
+    <param name="minDyObsDis" value="0.3" />
+    <param name="minDyObsAngle" value="0.0" />
+    <param name="minDyObsRelZ" value="-0.3" />
+    <param name="absDyObsRelZThre" value="0.2" />
+    <param name="minDyObsVFOV" value="-16.0" />
+    <param name="maxDyObsVFOV" value="16.0" />
+    <param name="minDyObsPointNum" value="1" />
+    <param name="noDataObstacle" value="$(var terreno_sin_datos)" />
+    <param name="noDataBlockSkipNum" value="0" />
+    <param name="minBlockPointNum" value="$(var terreno_min_puntos)" />
+    <param name="maxElevBelowVeh" value="-0.6" />
+    <param name="noDataAreaMinX" value="0.3" />
+    <param name="noDataAreaMaxX" value="$(var terreno_sin_datos_hasta)" />
+    <param name="noDataAreaMinY" value="-0.9" />
+    <param name="noDataAreaMaxY" value="0.9" />
+    <param name="vehicleHeight" value="1.5" />
+    <param name="voxelPointUpdateThre" value="100" />
+    <param name="voxelTimeUpdateThre" value="2.0" />
+    <param name="minRelZ" value="-1.5" />
+    <param name="maxRelZ" value="0.5" />
+    <param name="disRatioZ" value="0.2" />
+  </node>
+
+  <group if="$(eval '&quot;$(var ruta)&quot; == &quot;true&quot; or &quot;$(var planificador)&quot; == &quot;far&quot;')">
+    <!-- terrain_analysis_ext.launch de CMU, igual, pero leyendo la nube sin fantasmas -->
+    <node pkg="terrain_analysis_ext" exec="terrainAnalysisExt" name="terrainAnalysisExt" output="screen">
+      <remap from="/registered_scan" to="/registered_scan_limpia" />
+      <param name="scanVoxelSize" value="0.1" />
+      <param name="decayTime" value="10.0" />
+      <param name="noDecayDis" value="0.0" />
+      <param name="clearingDis" value="30.0" />
+      <param name="useSorting" value="true" />
+      <param name="quantileZ" value="0.1" />
+      <param name="vehicleHeight" value="1.5" />
+      <param name="voxelPointUpdateThre" value="100" />
+      <param name="voxelTimeUpdateThre" value="2.0" />
+      <param name="lowerBoundZ" value="-2.5" />
+      <param name="upperBoundZ" value="1.0" />
+      <param name="disRatioZ" value="0.1" />
+      <param name="checkTerrainConn" value="$(var checkTerrainConn)" />
+      <param name="terrainConnThre" value="0.5" />
+      <param name="terrainUnderVehicle" value="-0.75" />
+      <param name="ceilingFilteringThre" value="2.0" />
+      <param name="localTerrainMapRadius" value="4.0" />
+    </node>
+    <!-- FAR planner (lo mismo que far_planner.launch de CMU, pero con RViz opcional) -->
+    <!-- 30/10 noche: output="log" (a archivo): FAR imprime varias lineas por segundo y tapaba todos los avisos
+         (en 'go2v2 log 2000' entraban solo 70 s). Con el planificador propio (por defecto) FAR no decide nada -->
+    <node pkg="far_planner" exec="far_planner" name="far_planner" output="log" respawn="true" respawn_delay="2.0">
+      <param from="$(find-pkg-share far_planner)/config/default.yaml" />
+      <param name="use_sim_time" value="false" />
+      <param name="robot_dim" value="$(var ancho_ruta)" />   <!-- CMU 0.6: no pasaba por puertas -->
+      <remap from="/odom_world" to="/state_estimation" />
+      <!-- FAR ya no le habla directo al planificador local: pasa por go2_metas -->
+      <remap from="/goal_point" to="/far_goal" />
+      <remap from="/way_point" to="/far_way_point" />
+      <remap from="/terrain_cloud" to="/terrain_map_ext" />
+      <remap from="/scan_cloud" to="/terrain_map" />
+      <remap from="/terrain_local_cloud" to="/registered_scan" />
+    </node>
+    <include file="$(find-pkg-share graph_decoder)/launch/decoder.launch" />
+  </group>
+  <!-- RViz: siempre el mismo (boton Goalpoint -> /goal_point -> go2_metas). 31/10: el de 'ruta:=false' tenia el boton
+       Waypoint, que mandaba la meta DIRECTO al planificador local, salteando las rutas (A*).
+       30/10 noche: si RViz se cae (se vio un abort de glibc al abrir), vuelve a abrirse solo -->
+  <node launch-prefix="nice" pkg="rviz2" exec="rviz2" name="far_rviz" if="$(var rviz)" respawn="true" respawn_delay="3.0"
+        args="-d $(find-pkg-share go2_v2)/rviz/go2_rutas.rviz" />
+
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="loamInterfaceTransPubMap" args="0 0 0 0 0 0 /map /camera_init"/>
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="loamInterfaceTransPubVehicle" args="0 0 0 0 0 0 /aft_mapped /sensor"/>
+
+  <!-- go2_metas: el planificador de rutas propio (A*) y el DUENO DEL MAPA: lo guarda/carga ('go2v2 mapa',
+       'lanzar mapa:=ultimo'), borra los fantasmas por donde paso el perro (pisadas) y le pasa el terreno
+       limpio al planificador local (/terrain_map_go2). Corre siempre (con o sin FAR). -->
+  <node pkg="go2_v2" exec="metas" name="go2_metas" output="screen" respawn="true" respawn_delay="1.0">
+    <param name="directo_max" value="$(var directo_max)" />
+    <param name="altura_obstaculo" value="$(var altura_obstaculo)" />
+    <param name="planificador" value="$(var planificador)" />
+    <param name="sensorOffsetX" value="$(var sensorOffsetX)" />
+    <param name="cargar_mapa" value="$(eval '&quot;$(var mapa)&quot; if not &quot;$(var mapa)&quot;.endswith(&quot;.pcd&quot;) else &quot;&quot;')" />
+    <param name="borrar_solo_visible" value="$(var recordar_paredes)" />
+    <!-- 01/11 tarde: los rayos que borran la grilla salen de la nube SIN fantasmas (la misma que usa el terreno) -->
+    <remap from="/registered_scan" to="/registered_scan_limpia" />
+  </node>
+
+  <!-- el UNICO que le habla al perro -->
+  <node pkg="go2_v2" exec="guardian" name="go2_guardian" output="screen" respawn="true" respawn_delay="1.0">
+    <remap from="/terrain_map" to="/terrain_map_go2" />   <!-- si go2_metas se cae, el guardian frena -->
+    <param from="$(find-pkg-share go2_v2)/config/guardian.yaml" />
+    <param name="omni" value="$(var omni)" />
+    <param name="wz_max" value="$(eval '$(var giro_max) * 3.14159265 / 180.0')" />
+    <param name="rumbo_giro_max" value="$(eval 'min(1.0, $(var giro_max) * 3.14159265 / 180.0)')" />
+  </node>
+
+  <!-- 01/11 tarde: ARUCO con la camara de la cara del Go2 (go2_aruco, aruco.py): PUESTOS. 'go2v2 guardar docking' delante del
+       codigo 0 (o 'guardar escalera', codigo 1); 'go2v2 ir docking' / PS (o 'ir escalera' / CUADRADO): va, se acerca
+       mirando el codigo, gira 180, retrocede (la cola al codigo) y se acuesta (docking) o se sienta (escalera).
+       /go2/camara: 'go2v2 camara'. aruco:=false lo apaga. Corre como script: no hace falta 'go2v2 instalar' -->
+  <arg name="aruco" default="true"/>
+  <executable cmd="python3 /ws/src/go2_v2/go2_v2/aruco_nodo.py" name="go2_aruco" output="screen" if="$(var aruco)"/>
+
+  <!-- BITACORA (09/11): log de la navegacion a ~/go2v2/ros_ws/src/go2_v2/bitacora/ (ultimo.log = esta sesion):
+       metas, cambios del guardian / planlocal / metas, WARN y ERROR de todos los nodos, y un bloque TRABADO cuando
+       hay meta y no avanza. bitacora:=false la apaga. Corre como script: no hace falta 'go2v2 instalar' -->
+  <arg name="bitacora" default="true"/>
+  <executable cmd="python3 /ws/src/go2_v2/go2_v2/bitacora.py" name="go2_bitacora" output="screen" if="$(var bitacora)"/>
+
+  <!-- 10/11 MAPA DENSO (traido de go2v3): todas las nubes del SLAM juntas, como el pcd_save de Unitree (el mapa "lindo"). Se
+       guarda en ~/.go2_v2/mapas/denso_*.pcd con 'go2v2 mapa' y al cerrar; RViz lo muestra como 'Mapa denso' (Decay 1000 s,
+       color por altura). La navegacion no lo usa. mapa_denso:=false lo apaga -->
+  <arg name="mapa_denso" default="true"/>
+  <executable cmd="python3 /ws/src/go2_v2/go2_v2/mapa_denso.py" name="go2_mapa_denso" output="screen" if="$(var mapa_denso)"/>
+
+  <!-- EXTERIOR: clasificación de caminos por rugosidad LiDAR + exploración outdoor + GPS opcional.
+       Lanzar con exterior:=true.  Servicios: /go2/mapear (empezar), /go2/exterior_parar. -->
+  <node pkg="go2_v2" exec="exterior" name="go2_exterior" output="screen"
+        respawn="true" respawn_delay="1.0" if="$(var exterior)">
+    <param name="rug_camino" value="0.015"/>
+    <param name="rug_pasable" value="0.04"/>
+    <param name="dist_meta" value="4.0"/>
+    <param name="activo" value="false"/>
+    <param name="periodo" value="0.25"/>
+    <param name="radio_costos" value="10.0"/>
+  </node>
+
+  <!-- el modelo 3D del Go2 en RViz: urdf + angulos reales de las patas, pegado al marco 'vehicle'
+       de CMU (centro del cuerpo; base_link esta 1 cm mas adelante: el L1 va a 0.289 m y CMU usa 0.3) -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="go2_robot_state" output="log">
+    <param name="robot_description" value="$(command 'cat $(find-pkg-share go2_v2)/urdf/go2.urdf')" />
+  </node>
+  <node pkg="go2_v2" exec="modelo" name="go2_modelo" output="log" />
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="go2_vehicle_a_base"
+        args="0.01055 0 0 0 0 0 /vehicle /base_link"/>
+
+</launch>

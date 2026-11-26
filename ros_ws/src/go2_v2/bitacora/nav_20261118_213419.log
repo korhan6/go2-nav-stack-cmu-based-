@@ -1,0 +1,176 @@
+21:34:19.83 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261118_213419.log (trabado = 6 s sin avanzar 10 cm con meta)
+21:34:19.83 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+21:34:19.91 ROS-INFO  [go2_metas] ruta (A*): radio 16.5 cm -> pasa huecos de ~43 cm o mas (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+21:34:19.96 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+21:34:20.05 ESC-ESTADO {"estado": "libre", "motivo": ""}
+21:34:20.25 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+21:34:20.44 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+21:34:20.59 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+21:34:20.60 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+21:34:20.67 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+21:34:20.74 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+21:34:21.25 GUARDIAN  {"quieto_patas": false}
+21:34:21.75 GUARDIAN  {"manual": true}
+21:34:22.25 GUARDIAN  {"manual": false}
+21:34:22.38 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+21:34:22.75 GUARDIAN  {"quieto_patas": true}
+21:34:23.60 ROS-WARN  [go2_sensores] el SLAM espera al perro QUIETO ~2 s para arrancar (no lo muevas ni lo toques); a los 60 s arranca igual
+21:34:23.69 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.7 grados contra la IMU del cuerpo (sesgo 0.11 -0.05 0.00 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+21:34:23.71 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.72 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.73 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.74 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.75 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.76 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.77 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.78 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.79 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.80 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.81 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.82 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.83 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.84 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.85 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.86 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.87 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.88 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.89 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.90 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.91 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.92 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.93 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.94 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.95 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.96 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.97 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.98 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:23.99 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.00 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.01 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.02 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.03 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.04 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.05 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.06 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.07 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.08 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.09 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.10 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.11 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.12 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.13 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.14 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.15 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.16 ROS-WARN  [laserMapping] No point, skip this scan!
+
+21:34:24.19 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+21:34:24.25 GUARDIAN  {"parado_por": null}
+21:34:24.67 TERRENO   {"nubes": 12, "ms": 17.4, "escaleras": 0, "bordes_sueltos": 10, "sin_datos": 4, "puntos": 2589, "bordes": 18, "bloque": 4, "piso_robot": -0.27, "recordados": 0, "reflejos": 32, "celdas_reflejo": 0, "caida": "a 1.08 m, 0.4 m de ancho, sin ver el fondo"}
+21:34:28.75 GUARDIAN  {"manual": true, "quieto_patas": false}
+21:34:29.66 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1 hasta ahora
+21:34:29.75 GUARDIAN  {"manual": false}
+21:34:30.75 GUARDIAN  {"manual": true}
+21:34:35.74 ROS-WARN  [go2_guardian] PARO: no llega la nube del lidar hace 4.6 s (Point-LIO va solo con la IMU y se corre)
+21:34:35.75 GUARDIAN  {"parado_por": "no llega la nube del lidar hace 4.6 s (Point-LIO va solo con la IMU y se corre)", "manual": false}
+21:34:36.08 ROS-WARN  [go2_mapa_denso] la nube de Point-LIO se corto 5 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+21:34:36.09 ROS-WARN  [go2_mapa_denso] MAPA DENSO GUARDADO: /root/.go2_v2/mapas/denso_20261118_213419_tramo1.pcd (45028 puntos, 5.8 x 11.5 x 1.4 m, 0.0 s). Verlo: go2v3 ver
+21:34:36.12 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+21:34:36.25 GUARDIAN  {"parado_por": null}
+21:34:36.67 TERRENO   {"nubes": 9, "ms": 17.7, "escaleras": 0, "bordes_sueltos": 8, "sin_datos": 4, "puntos": 3078, "bordes": 27, "bloque": 4, "piso_robot": -0.279, "recordados": 831, "reflejos": 50, "celdas_reflejo": 2, "caida": "a 0.86 m, 0.4 m de ancho, sin ver el fondo"}
+21:34:36.75 GUARDIAN  {"quieto_patas": true}
+21:34:37.34 ROS-WARN  [go2_patas] GIRO EN EL SITIO (118 grados): el SLAM movio el centro 47 cm (termino a 44), las patas 7 cm; el SLAM giro +2.6 % contra la IMU del cuerpo; circulo del L1 26 cm; patas a FAST-LIO 100 % -> el SLAM giro 2.6 % de MAS que la IMU del cuerpo (y la del L1 coincide): rumbo (tiempo de la nube / montaje del L1)
+21:34:44.68 META      nueva meta x=-3.21 y=-2.49 (a 3.97 m)
+21:34:44.69 META      nueva meta x=-3.21 y=-2.49 (a 3.97 m)
+21:34:44.76 WAYPOINT  x=-0.80 y=-0.60
+21:34:44.79 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 0.0, "puede_girar": true, "dist_meta": 1.2, "modo": "omni", "giro_rumbo": -9.672, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.1}
+21:34:44.83 ESTADO    pos (-0.13, 0.01) rumbo -125° | meta a 3.97 m | cmd_vel vx 0.04 vy -0.00 wz -0.16 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:34:44.96 METAS     {"planificador": "propio", "modo": "propio", "meta": [-3.2063965797424316, -2.4942617416381836, 0.0628524050116539], "distancia": 4.26, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 30, "celdas_fantasma": 0, "explorando": false, "ruta_m": 4.43}
+21:34:45.25 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -135)"}
+21:34:45.76 GUARDIAN  {"omni": "usando (rumbo -134)"}
+21:34:46.26 GUARDIAN  {"omni": "usando (rumbo -135)"}
+21:34:46.56 WAYPOINT  x=-1.13 y=-0.93
+21:34:46.76 GUARDIAN  {"omni": "usando (rumbo -134)"}
+21:34:47.25 GUARDIAN  {"omni": "usando (rumbo -149)"}
+21:34:47.33 ESTADO    pos (-0.67, -0.49) rumbo -134° | meta a 3.23 m | cmd_vel vx 2.43 vy -0.65 wz -0.39 | guardian: orden [2.506, -0.262, -0.156] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:34:47.75 GUARDIAN  {"omni": "usando (rumbo -148)"}
+21:34:47.96 WAYPOINT  x=-1.49 y=-1.25
+21:34:48.25 GUARDIAN  {"omni": "usando (rumbo -133)"}
+21:34:48.76 GUARDIAN  {"omni": "usando (rumbo -132)"}
+21:34:49.16 WAYPOINT  x=-1.82 y=-1.52
+21:34:49.25 GUARDIAN  {"omni": "usando (rumbo -135)"}
+21:34:49.83 ESTADO    pos (-1.35, -1.06) rumbo -135° | meta a 2.35 m | cmd_vel vx 2.52 vy -0.00 wz -0.00 | guardian: orden [2.52, -0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:34:50.25 GUARDIAN  {"omni": "usando (rumbo -137)"}
+21:34:50.36 WAYPOINT  x=-2.10 y=-1.85
+21:34:50.73 PLANLOCAL {"holgura": 0.049, "motivo": "ok", "largo": 1.4, "giro": -75.0, "puede_girar": true, "dist_meta": 1.062, "modo": "sin_camino_omni", "v_tope": 0.4, "v_motivo": "curva", "ms": 64.2}
+21:34:50.76 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+21:34:50.78 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 1 ms, rotacion 1 grados (eje [-0.98, 0.14, -0.14]), el L1 mide el giro +2.1 %
+21:34:50.79 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.006, "modo": "espera", "v_tope": 0.4, "v_motivo": "espera", "ms": 28.2}
+21:34:51.76 WAYPOINT  x=-2.49 y=-1.99
+21:34:51.79 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.12, "giro": -15.0, "puede_girar": true, "dist_meta": 1.112, "modo": "omni", "giro_rumbo": -5.929, "v_tope": 0.4, "v_motivo": "escalon", "ms": 28.7}
+21:34:51.83 ESTADO    pos (-1.84, -1.54) rumbo -139° | meta a 1.67 m | cmd_vel vx 2.49 vy -0.40 wz -0.24 | guardian: orden [2.52, -0.008, -0.005] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:34:52.25 GUARDIAN  {"omni": "usando (rumbo -148)"}
+21:34:52.76 GUARDIAN  {"omni": "usando (rumbo -147)"}
+21:34:52.95 WAYPOINT  x=-2.83 y=-2.33
+21:34:53.25 GUARDIAN  {"omni": "usando (rumbo -140)"}
+21:34:53.76 GUARDIAN  {"omni": "usando (rumbo -149)"}
+21:34:54.25 GUARDIAN  {"omni": "usando (rumbo -147)"}
+21:34:54.33 ESTADO    pos (-2.55, -2.02) rumbo -145° | meta a 0.81 m | cmd_vel vx 2.52 vy 0.12 wz 0.07 | guardian: orden [2.517, 0.117, 0.069] parado_por=None freno=None | planlocal: ok holgura 0.3
+21:34:54.35 WAYPOINT  x=-3.21 y=-2.49
+21:34:54.76 GUARDIAN  {"omni": "usando (rumbo -146)"}
+21:34:55.25 GUARDIAN  {"omni": "usando (rumbo -147)"}
+21:34:55.76 GUARDIAN  {"omni": "usando (rumbo -146)"}
+21:34:55.79 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.64, "giro": 0.0, "puede_girar": true, "dist_meta": 0.647, "modo": "omni", "giro_rumbo": 0.0, "v_tope": 0.391, "v_motivo": "llegando", "ms": 28.5}
+21:34:56.54 WAYPOINT  x=-2.80 y=-2.24
+21:34:56.54 LLEGADA   llego en 12 s ({"d": 0.481, "llego": true})
+21:34:56.54 ROS-WARN  [go2_metas] llegue: a 0.48 m de la meta
+21:34:56.56 ROS-WARN  [go2_guardian] llego a la meta (a 0.48 m): quieto hasta otra meta
+21:34:56.57 PLANLOCAL {"holgura": 0.3, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.016, "v_tope": 0.4, "v_motivo": "sin_camino", "ms": 10.9}
+21:34:56.75 GUARDIAN  {"en_meta": true, "omni": "como antes (pasillo / sin rumbo)"}
+21:34:56.94 METAS     {"planificador": "propio", "modo": "llego", "meta": [-3.2063965797424316, -2.4942617416381836, 0.0628524050116539], "distancia": 0.45, "fantasmas_pisados_borrados": 84, "pisadas_salteadas_slam_dudoso": 30, "celdas_fantasma": 104, "explorando": false}
+21:34:58.75 GUARDIAN  {"quieto_patas": true}
+21:35:11.48 FIN       cierre

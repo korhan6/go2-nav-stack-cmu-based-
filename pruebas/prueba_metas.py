@@ -86,15 +86,15 @@ def main():
     assert mp.paso((-1.0, 0.0, 0.0), t=2.2, yaw=math.pi / 2) == [("way", (-1.0, 0.0, 0.0))] and mp.modo == "llego"
     assert mp.paso((-0.9, 0.1, 0.0), t=2.4) == [] and mp.modo == "llego"
     assert mp.paso((0.5, 0.0, 0.0), t=2.6) and mp.modo == "propio"       # lo alejaron: vuelve
-    # meta de frente a 0.45 m: todavia no llego (sigue hasta ~0.35)
-    mp.nueva_meta((-1.0, 0.45, 0.0), t=2.7)
+    # meta de frente a 0.65 m: todavia no llego (sigue hasta 0.5)
+    mp.nueva_meta((-1.0, 0.65, 0.0), t=2.7)
     o = mp.paso((-1.0, 0.0, 0.0), t=2.8, yaw=math.pi / 2)
     assert mp.modo == "propio" and o and o[0][1] != (-1.0, 0.0, 0.0), o
     # la MISMA distancia pero la meta al COSTADO (90 grados): se queda ahi, sin girar hacia ella
-    mp.nueva_meta((-1.0, 0.45, 0.0), t=2.85)
+    mp.nueva_meta((-1.0, 0.65, 0.0), t=2.85)
     assert mp.paso((-1.0, 0.0, 0.0), t=2.9, yaw=0.0) == [("way", (-1.0, 0.0, 0.0))] and mp.modo == "llego"
-    # al costado pero lejos (0.8 m): sigue yendo
-    mp.nueva_meta((-1.0, 0.8, 0.0), t=2.92)
+    # al costado pero lejos (0.9 m): sigue yendo
+    mp.nueva_meta((-1.0, 0.9, 0.0), t=2.92)
     mp.paso((-1.0, 0.0, 0.0), t=2.95, yaw=0.0)
     assert mp.modo == "propio"
     # el way_point no tiembla: la misma ruta con la pose 5 cm corrida no manda otro

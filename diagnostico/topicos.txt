@@ -1,0 +1,7 @@
+/utlidar/cloud: average rate: 14.843
+/go2/imu_cuerpo: average rate: 519.258
+/utlidar/transformed_cloud: average rate: 14.936
+/state_estimation: average rate: 14.814
+/registered_scan: average rate: 14.822
+/go2/mapa_paredes: NADA
+/tf: average rate: 26.048

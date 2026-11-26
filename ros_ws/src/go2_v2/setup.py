@@ -32,5 +32,13 @@ setup(
         "metas = go2_v2.metas:main",
         "ps4 = go2_v2.ps4:main",
         "calibrar_fantasmas = go2_v2.calibrar_fantasmas:main",
+        "terreno = go2_v2.terreno_nodo:main",
+        "escaleras = go2_v2.escaleras:main",
+        "planlocal = go2_v2.planlocal_nodo:main",
+        "exterior = go2_v2.exterior_nodo:main",
+        "patas = go2_v2.patas_nodo:main",
+        "ubicar = go2_v2.ubicar_nodo:main",
+        "calibrar_lidar = go2_v2.calibrar_lidar_nodo:main",
+        "que_ve = go2_v2.que_ve:main",
     ]},
 )

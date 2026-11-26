@@ -97,6 +97,7 @@ def main():
     assert g6.pisadas[g6.celda(1.5, 0.0)] and not g6.fantasmas[g6.celda(1.5, 0.0)]
     assert g6.filtrar_pisadas(persona).all()
     g6.actualizar(np.vstack([piso(-1, 3, -1, 1), persona]), 0.0)
+    g6.actualizar(np.vstack([piso(-1, 3, -1, 1), persona]), 0.0)      # 2 nubes (0.2 s) y ya es obstaculo
     assert g6.c[g6.celda(1.5, 0.0)] == OBSTACULO
     # sin nube al pisar (no se sabe que habia): no se confirma nada
     g8 = Grilla(res=0.1, lado=30.0)

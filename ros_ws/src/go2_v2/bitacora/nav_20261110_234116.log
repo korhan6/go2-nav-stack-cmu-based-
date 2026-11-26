@@ -1,0 +1,70 @@
+23:41:16.62 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261110_234116.log (trabado = 6 s sin avanzar 10 cm con meta)
+23:41:16.63 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+23:41:16.65 ROS-INFO  [go2_patas] autocalibracion: cargada de /root/.go2_v2/autocalib.yaml: escala patas adelante 1.69, lado 1.12, giro 1.01; atraso IMU cuerpo 2 ms
+23:41:16.66 ROS-INFO  [go2_patas] go2_patas: IMU del cuerpo -> /go2/imu_cuerpo (FAST-LIO), /go2/quieto (ZUPT), /go2/mapa_ok
+23:41:16.67 ROS-INFO  [go2_patas] altura del cuerpo 0.08 m: ECHADO -> pose del SLAM congelada
+23:41:16.74 ROS-INFO  [go2_guardian] freno de cercania con el cuerpo de 70 x 33 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12...
+23:41:16.74 ROS-INFO  [go2_guardian] go2_guardian listo: /cmd_vel -> perro (Move a 50 Hz, StopMove si la orden se vence 0.25 s). PS4: CRUZ acostar, TRIANGULO levantar, CIRCULO pausa, SHARE+CUADRADO bloquear, SHARE+CIRCULO recuperar (CUADRADO = ir a la escalera y PS = ir a la base: go2_aruco)
+23:41:16.77 ROS-WARN  [go2_sensores] rango del L1: la tabla de calibrar-ancho (51 cm +9.6, 76 cm -1.6) NO se usa (tabla_rango:=true para usarla)
+23:41:16.77 ROS-ERROR [go2_sensores] rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+23:41:16.77 ROS-WARN  [go2_sensores] calibracion del L1 (/root/.go2_v2/calib_lidar.yaml): montaje corregido rolido -0.41, cabeceo 0.58, rumbo -0.00 grados; sesgo del rango 0.0 cm
+23:41:16.77 ROS-INFO  [go2_sensores] NIVELADO (inicio): vertical de la IMU del cuerpo (/lowstate) para Point-LIO; IMU del L1 rotada 58.3 grados (medida contra la IMU del cuerpo (/root/.go2_v2/imu_rot.yaml))
+23:41:16.77 ROS-INFO  [go2_sensores] go2_sensores listo: /utlidar/cloud + /utlidar/imu -> marco 'body' (Point-LIO)
+23:41:16.87 ROS-INFO  [go2_planlocal] cuerpo: circulos de 16.5 cm, centros a +18.5 / -18.5 cm (cuerpo de medidas_robot.py: medio ancho 16.5 cm (ancho 33.0), nariz 35.0 cm y cola 35.0 cm del centro -> ruta: radio 16.5 cm (pasos de ~43 cm o mas) | medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_M...
+23:41:16.87 ROS-INFO  [go2_planlocal] go2_planlocal listo: 3 circulos, holgura_min 0.05 m, camino cortado en la meta, para (camino de 1 punto) si no hay camino. OMNI: esquiva de costado (dirDiffThre omni 1.40)
+23:41:16.94 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+23:41:16.97 ROS-WARN  [go2_guardian] PARO: todavia no llega la nube del lidar (Point-LIO iria a ciegas)
+23:41:17.05 ESC-ESTADO {"estado": "libre", "motivo": ""}
+23:41:17.09 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+23:41:17.19 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+23:41:17.21 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+23:41:17.60 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+23:41:17.66 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+23:41:17.75 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+23:41:17.77 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+23:41:19.37 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+23:41:19.53 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.5 grados contra la IMU del cuerpo (sesgo 0.07 -0.05 -0.01 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+23:41:19.54 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.55 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.56 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.57 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.58 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.59 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.60 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.61 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.62 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.63 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.64 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.65 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.66 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.67 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.68 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.69 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.70 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.71 ROS-WARN  [laserMapping] No point, skip this scan!
+
+23:41:19.91 ROS-WARN  [laserMapping] go2: perro echado / levantandose: pose congelada en (-0.00, -0.00)
+23:41:22.51 ROS-WARN  [go2_guardian] levantando
+23:41:23.71 GUARDIAN  {"quieto_patas": false}
+23:41:25.21 GUARDIAN  {"quieto_patas": true}
+23:41:25.23 ROS-INFO  [go2_patas] altura del cuerpo 0.32 m: de pie -> pose del SLAM libre
+23:41:25.28 ROS-WARN  [laserMapping] go2: de pie otra vez: la pose sigue desde donde quedo
+23:41:25.39 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (8 cm y 0.4 grados en 0.6 s): el mapa se corre. No camino solo hasta que la pose quede firme
+23:41:25.59 FIN       cierre

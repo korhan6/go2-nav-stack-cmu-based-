@@ -400,7 +400,127 @@ def main():
     assert mueve(g, 0.6, 0.4)[0]["x"] == 0.4
     g.manual = False
     assert mueve(g, 2.0, 0.4)[0]["x"] == 0.4                              # datos viejos (> 1 s): no frena
+    probar_giro_y_deriva()
+    probar_ubicacion()
     print("OK guardian")
+
+
+def girar(g, t0, t1, wz_cmd, gira_de_verdad, yaw=0.0, quieto=None):
+    """El planificador pide girar en el sitio a wz_cmd; el perro gira 'gira_de_verdad' x lo que manda el guardian.
+    Devuelve (t, yaw, moves)."""
+    t, moves = t0, 0
+    while t < t1:
+        g.terreno(t)
+        g.lidar(t)
+        g.orden(t, 0.0, 0.0, wz_cmd, edad_odom=0.01)
+        for api, par in g.paso(t):
+            if api == API_MOVE:
+                moves += 1
+                yaw += par["z"] * 0.02 * gira_de_verdad
+        if quieto is not None:
+            g.quieto(t, quieto)
+        if int(round(t / 0.02)) % 5 == 0:
+            g.pose(t, 0.3 * math.cos(yaw), 0.3 * math.sin(yaw), yaw)
+        t += 0.02
+    return t, yaw, moves
+
+
+def probar_giro_y_deriva():
+    import yaml
+    cfg = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ros_ws", "src",
+                                           "go2_v2", "config", "guardian.yaml")))["go2_guardian"]["ros__parameters"]
+    kw = dict(giro_max=cfg["giro_max_s"], giro_ventana=cfg["giro_ventana_s"], giro_frac=cfg["giro_frac_min"],
+              giro_cmd_min=cfg["giro_cmd_min"], giro_reintento=cfg["giro_reintento_s"], deriva_m=cfg["deriva_m"],
+              deriva_grados=cfg["deriva_grados"], deriva_s=cfg["deriva_s"],
+              suavizado={k: cfg[k] for k in ("acc_lin", "dec_lin", "acc_lat", "dec_lat", "acc_giro", "dec_giro",
+                                              "tau_giro")})
+    # 30/10 (lo que paso): giro LENTO y bueno (0.45 rad/s, cerca de la meta) de 12 s: antes a los 6 s "no ve camino
+    # libre" y quieto para siempre. Ahora no para: el SLAM ve que gira
+    g = Guardian(**kw)
+    t, yaw, moves = girar(g, 0.0, 12.0, 0.45, 1.0)
+    assert g.motivo_parada is None and moves > 550, (g.motivo_parada, moves)
+    assert math.degrees(yaw) > 280
+    # el perro NO gira (trabado) aunque se lo manden: quieto a los ~3 s, y prueba otra vez a los 5 s
+    g = Guardian(**kw)
+    t, yaw, moves = girar(g, 0.0, 4.0, 0.8, 0.05)
+    assert g.no_gira is not None and "NO gira" in (g.motivo_parada or ""), g.motivo_parada
+    t, yaw, moves2 = girar(g, t, t + 4.0, 0.8, 0.05, yaw)
+    assert moves2 == 0                                     # quieto mientras espera
+    t, yaw, moves3 = girar(g, t, t + 1.5, 0.8, 0.05, yaw)
+    assert moves3 > 0                                      # prueba otra vez (antes: quieto para siempre)
+    # el tope grande (giro_max_s) no se suelta solo, pero una META NUEVA si (antes no)
+    g = Guardian(**dict(kw, giro_max=6.0, giro_frac=0.0))
+    t, yaw, _ = girar(g, 0.0, 7.0, 0.8, 1.0)
+    assert "gira en el sitio" in (g.motivo_parada or "")
+    g.orden_usuario()
+    _, _, moves = girar(g, t, t + 1.0, 0.8, 1.0, yaw)
+    assert moves > 0
+    # DERIVA con el perro quieto (las patas lo dicen): el SLAM se corre 2 cm/s -> no camina solo
+    g = Guardian(**kw)
+    x = 0.0
+    for k in range(60):                                    # 3 s quieto, pose firme
+        t = k * 0.05
+        g.quieto(t, True)
+        g.pose(t, 0.3, 0.0, 0.0)
+    assert g.deriva is None
+    for k in range(60, 160):                               # el SLAM se corre 5 cm/s con el perro quieto
+        t = k * 0.05
+        x += 0.05 * 0.05
+        g.quieto(t, True)
+        g.pose(t, 0.3 + x, 0.0, 0.0)
+    assert g.deriva is not None
+    g.terreno(t)
+    g.lidar(t)
+    g.orden(t, 0.4, 0.0, 0.0, edad_odom=0.01)
+    assert API_MOVE not in apis(g.paso(t)) and "QUIETO" in g.motivo_parada
+    for k in range(160, 260):                              # la pose queda firme 3 s -> sigue
+        t = k * 0.05
+        g.quieto(t, True)
+        g.pose(t, 0.3 + x, 0.0, 0.0)
+    assert g.deriva is None
+    # caminando (no quieto) moverse NO es deriva
+    g = Guardian(**kw)
+    for k in range(100):
+        t = k * 0.05
+        g.quieto(t, False)
+        g.pose(t, 0.3 + 0.02 * k, 0.0, 0.0)
+    assert g.deriva is None
+    print("giro: uno lento y bueno no para; trabado para y reintenta; meta nueva suelta. deriva quieto: frena y vuelve")
+
+
+def probar_ubicacion():
+    """30/10 noche: con el mapa guardado, sin saber donde esta (go2_ubicar: buscando / dudoso / perdido) no camina solo; la
+    pose que pone FAST-LIO contra el mapa (/go2/reubicado) no es un 'salto del SLAM'."""
+    g = Guardian(salto_vel=2.5, salto_giro=4.0)
+    t = 0.0
+    for k in range(20):
+        t = k * 0.05
+        g.pose(t, 0.3, 0.0, 0.0)
+    g.ubicar_estado(t, "perdido", "no encaja con el mapa")
+    g.terreno(t)
+    g.orden(t, 0.4, 0.0, 0.0, edad_odom=0.01)
+    assert API_MOVE not in apis(g.paso(t)) and "no se DONDE" in g.motivo_parada
+    # FAST-LIO pone la pose 4 m mas alla: sin el aviso seria un salto; con el aviso, no
+    g.reubicado(t + 0.05, "(4 m)")
+    g.pose(t + 0.1, 4.3, 1.0, 1.0)
+    g.pose(t + 0.2, 4.3, 1.0, 1.0)
+    assert g.salto is None
+    g.ubicar_estado(t + 0.2, "ubicado")
+    g.terreno(t + 0.25)
+    g.orden(t + 0.25, 0.4, 0.0, 0.0, edad_odom=0.01)
+    assert API_MOVE in apis(g.paso(t + 0.25))
+    # go2_ubicar se calla (no se lanzo con mapa, o se cayo): no bloquea
+    g.ubicar_estado(t + 0.3, "perdido")
+    g.orden(t + 5.0, 0.4, 0.0, 0.0, edad_odom=0.01)
+    g.terreno(t + 5.0)
+    g.pose(t + 5.0, 4.3, 1.0, 1.0)
+    assert API_MOVE in apis(g.paso(t + 5.0))
+    # sin el aviso, un salto de 4 m SI es un salto
+    g2 = Guardian(salto_vel=2.5, salto_giro=4.0)
+    g2.pose(0.0, 0.3, 0.0, 0.0)
+    g2.pose(0.1, 4.3, 1.0, 1.0)
+    assert g2.salto is not None
+    print("ubicacion: perdido no camina; la pose puesta contra el mapa no es salto; sin go2_ubicar no bloquea")
 
 
 if __name__ == "__main__":

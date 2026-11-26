@@ -1,0 +1,10 @@
+# probar_giro go2_20261105_004643 Thu Nov  5 12:52:01 AM -05 2026
+=== como_ahora | rviz:=false calib_perro:=true
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.031 rad/s)
+    (cortes 'no coinciden': 0)
+=== patas_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.030 rad/s)
+    (cortes 'no coinciden': 0)
+=== patas_muy_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.01 vel_k:=0.02
+    vale (el SLAM arranco con el perro quieto: sesgo del giro 0.031 rad/s)
+    (cortes 'no coinciden': 0)

@@ -1,0 +1,1248 @@
+22:43:38.52 INICIO    bitacora en /ws/src/go2_v2/bitacora/nav_20261110_224338.log (trabado = 6 s sin avanzar 10 cm con meta)
+22:43:38.52 MEDIDAS   medidas_robot.py: USAR_ESTAS_MEDIDAS=True, MEDIO_ANCHO=0.165, FRENTE=0.35, ATRAS=0.35, MARGEN_RUTA=0, HOLGURA_MIN=0.05, HOLGURA_ANGOSTA=0.03, OMNI_HOLGURA_EXTRA=0.03, PASILLO_LADO=0.3, FRENO_MARGEN=0.12, FRENO_MARGEN_V=0.6, FRENO_LADO_FRAC=0.7
+22:43:38.66 ROS-INFO  [go2_aruco] go2_aruco: camara del Go2 (videohub). Codigo 0 = docking (PS / 'go2v2 ir docking': gira, retrocede y se acuesta), 1 = escalera (CUADRADO / 'go2v2 ir escalera': ... y se sienta). Guardar el puesto: 'go2v2 guardar docking' delante del codigo
+22:43:38.69 PLANLOCAL {"motivo": "sin_meta", "holgura": 0.0}
+22:43:38.87 ESC-ESTADO {"estado": "libre", "motivo": ""}
+22:43:38.90 GUARDIAN  {"parado_por": "todavia no llega la nube del lidar (Point-LIO iria a ciegas)", "quieto_patas": true, "marcha": "normal", "omni": "como antes (pasillo / sin rumbo)"}
+22:43:39.08 METAS     {"planificador": "propio", "modo": null, "meta": null, "fantasmas_pisados_borrados": 0, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 0, "explorando": false}
+22:43:39.30 TERRENO   {"nubes": 0, "ms": 0.0, "escaleras": 0}
+22:43:39.42 ROS-WARN  [go2_sensores] no llega /utlidar/cloud (cable? CycloneDDS por la interfaz del perro?)
+22:43:39.43 ROS-WARN  [go2_sensores] gravedad: IMU del CUERPO del Go2 (/lowstate). El mapa sale nivelado
+22:43:39.45 ROS-WARN  [go2_patas] el 'tick' de /lowstate no sirve: la IMU del cuerpo va con la hora de llegada (un poco de temblor)
+22:43:40.93 ROS-INFO  [go2_sensores] acelerometro del L1: vertical corregida 0.4 grados contra la IMU del cuerpo (sesgo 0.05 0.03 0.00 m/s2, 1.0 s quieto): FAST-LIO arranca nivelado
+22:43:40.94 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:40.95 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:40.96 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:40.97 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:40.98 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:40.99 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.00 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.01 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.02 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.03 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.04 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.05 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.06 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.07 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.07 ROS-INFO  [go2_fantasmas] fantasmas (medidas_robot.py): ACTIVO, min 2 puntos en 0.50 s, voxel 0.10 m
+22:43:41.08 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.09 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.10 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.11 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.12 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.13 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.14 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.15 ROS-WARN  [laserMapping] No point, skip this scan!
+
+22:43:41.20 ROS-WARN  [go2_guardian] datos al dia otra vez: sigo
+22:43:41.40 GUARDIAN  {"parado_por": null}
+22:43:53.90 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:43:57.40 GUARDIAN  {"manual": false}
+22:43:57.90 GUARDIAN  {"manual": true}
+22:43:58.40 GUARDIAN  {"manual": false}
+22:43:59.40 GUARDIAN  {"manual": true}
+22:44:01.30 TERRENO   {"nubes": 14, "ms": 21.7, "escaleras": 0, "bordes_sueltos": 16, "sin_datos": 2, "puntos": 6745, "bordes": 78, "bloque": 2, "piso_robot": -0.318, "recordados": 383, "reflejos": 130, "celdas_reflejo": 101, "margen_sombra": -0.398, "bajadas_descartadas": 1, "descartada": "a 1.27 m: escalon 1 dentro de la sombra del borde (a 1.00 m del L1, se ve recien a 1.40): reflejo"}
+22:44:01.90 GUARDIAN  {"manual": false}
+22:44:02.85 ROS-WARN  [go2_patas] GIRO EN EL SITIO (116 grados): el SLAM movio el centro 63 cm (termino a 56), las patas 33 cm; el SLAM giro +0.0 % contra la IMU del cuerpo; circulo del L1 43 cm; patas a FAST-LIO 100 % -> el L1 da un circulo de 43 cm en vez de 29: no ve bien donde esta el L1 respecto del giro (brazo de palanca: velocidad de las patas / extrinseca)
+22:44:02.90 GUARDIAN  {"quieto_patas": true}
+22:44:05.71 ESCALERA  ve: {"tipo": "subida", "dist": 1.417, "yaw": -1.9891, "escalon": 0.192, "escalones": 2, "ancho": 0.8, "borde": [-1.004, -1.712], "piso": -0.313, "huella": 0.2, "t": 1794350645.6851563}
+22:44:05.71 ROS-INFO  [go2_terreno] escalera: subida a 1.42 m (2 escalones de ~19 cm, ancho 0.8 m)
+22:44:05.78 ESCALERA  ve: {"tipo": null, "t": 1794350645.751438}
+22:44:07.40 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:44:08.30 TERRENO   {"nubes": 14, "ms": 22.2, "escaleras": 1, "bordes_sueltos": 23, "sin_datos": 0, "puntos": 6268, "bordes": 64, "bloque": 0, "piso_robot": -0.309, "recordados": 0, "reflejos": 43, "celdas_reflejo": 143, "margen_sombra": -0.323, "bajadas_descartadas": 4, "descartada": "a 1.07 m: escalon 1 dentro de la sombra del borde (a 0.80 m del L1, se ve recien a 1.12): reflejo"}
+22:44:09.30 TERRENO   {"nubes": 15, "ms": 27.1, "escaleras": 1, "bordes_sueltos": 15, "sin_datos": 0, "puntos": 6454, "bordes": 65, "bloque": 0, "piso_robot": -0.328, "recordados": 11, "reflejos": 48, "celdas_reflejo": 128, "margen_sombra": -0.296, "bajadas_descartadas": 7, "descartada": "a 1.10 m: escalon 1 dentro de la sombra del borde (a 0.82 m del L1, se ve recien a 1.12): reflejo"}
+22:44:10.30 TERRENO   {"nubes": 15, "ms": 25.9, "escaleras": 1, "bordes_sueltos": 14, "sin_datos": 0, "puntos": 6607, "bordes": 79, "bloque": 0, "piso_robot": -0.331, "recordados": 39, "reflejos": 39, "celdas_reflejo": 93, "margen_sombra": -0.239, "bajadas_descartadas": 9, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.89): reflejo", "caida": "a 1.10 m, 0.4 m de ancho, 19 cm abajo"}
+22:44:10.48 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 1 ms, rotacion 1 grados (eje [-0.98, 0.19, 0.06]), el L1 mide el giro +0.9 %
+22:44:11.30 TERRENO   {"nubes": 14, "ms": 27.2, "escaleras": 1, "bordes_sueltos": 15, "sin_datos": 2, "puntos": 6287, "bordes": 86, "bloque": 2, "piso_robot": -0.357, "recordados": 62, "reflejos": 38, "celdas_reflejo": 68, "margen_sombra": -0.239, "bajadas_descartadas": 9, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.89): reflejo", "caida": "a 1.18 m, 0.4 m de ancho, 19 cm abajo"}
+22:44:11.40 GUARDIAN  {"manual": false}
+22:44:12.40 GUARDIAN  {"quieto_patas": true}
+22:44:13.90 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:44:14.30 TERRENO   {"nubes": 15, "ms": 20.4, "escaleras": 1, "bordes_sueltos": 5, "sin_datos": 2, "puntos": 5460, "bordes": 57, "bloque": 2, "piso_robot": -0.325, "recordados": 50, "reflejos": 55, "celdas_reflejo": 51, "margen_sombra": -0.239, "bajadas_descartadas": 9, "descartada": "a 0.92 m: escalon 1 dentro de la sombra del borde (a 0.65 m del L1, se ve recien a 0.89): reflejo", "caida": "a 1.09 m, 0.5 m de ancho, 19 cm abajo"}
+22:44:15.30 TERRENO   {"nubes": 15, "ms": 23.2, "escaleras": 1, "bordes_sueltos": 6, "sin_datos": 4, "puntos": 6549, "bordes": 70, "bloque": 4, "piso_robot": -0.359, "recordados": 18, "reflejos": 41, "celdas_reflejo": 27, "margen_sombra": -0.285, "bajadas_descartadas": 10, "descartada": "a 1.02 m: escalon 1 dentro de la sombra del borde (a 0.75 m del L1, se ve recien a 1.04): reflejo", "caida": "a 1.09 m, 0.5 m de ancho, 19 cm abajo"}
+22:44:16.40 GUARDIAN  {"manual": false}
+22:44:17.90 GUARDIAN  {"quieto_patas": true}
+22:44:20.90 GUARDIAN  {"manual": true}
+22:44:21.40 GUARDIAN  {"quieto_patas": false}
+22:44:23.30 TERRENO   {"nubes": 15, "ms": 23.3, "escaleras": 1, "bordes_sueltos": 6, "sin_datos": 0, "puntos": 5689, "bordes": 27, "bloque": 0, "piso_robot": -0.355, "recordados": 5, "reflejos": 21, "celdas_reflejo": 89, "margen_sombra": -0.396, "bajadas_descartadas": 11, "descartada": "a 1.37 m: escalon 1 dentro de la sombra del borde (a 1.10 m del L1, se ve recien a 1.50): reflejo", "caida": "a 1.09 m, 0.5 m de ancho, 19 cm abajo"}
+22:44:24.40 GUARDIAN  {"manual": false}
+22:44:25.40 GUARDIAN  {"quieto_patas": true}
+22:44:29.90 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:44:31.09 ESCALERA  ve: {"tipo": "subida", "dist": 1.182, "yaw": 2.3873, "escalon": 0.156, "escalones": 2, "ancho": 0.9, "borde": [-2.525, 1.148], "piso": -0.386, "huella": 0.225, "t": 1794350670.6605637}
+22:44:31.09 ROS-INFO  [go2_terreno] escalera: subida a 1.18 m (2 escalones de ~16 cm, ancho 0.9 m)
+22:44:31.15 ESCALERA  ve: {"tipo": null, "t": 1794350670.7277582}
+22:44:32.90 GUARDIAN  {"manual": false}
+22:44:33.16 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.716, "yaw": 2.8689, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [-2.819, 0.622], "piso": -0.411, "huella": null, "fondo_visto": false, "t": 1794350672.7376113}
+22:44:33.30 TERRENO   {"nubes": 15, "ms": 19.0, "escaleras": 3, "bordes_sueltos": 3, "sin_datos": 7, "puntos": 4924, "bordes": 35, "bloque": 187, "piso_robot": -0.408, "recordados": 2, "reflejos": 11, "celdas_reflejo": 0, "margen_sombra": -0.396, "bajadas_descartadas": 11, "descartada": "a 1.37 m: escalon 1 dentro de la sombra del borde (a 1.10 m del L1, se ve recien a 1.50): reflejo", "caida": "a 0.72 m, 0.4 m de ancho, sin ver el fondo"}
+22:44:33.38 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.716, "escalones": 0, "escalon": 0.15}}
+22:44:34.16 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.71, "yaw": 2.921, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [-2.831, 0.608], "piso": -0.37, "huella": null, "fondo_visto": false, "t": 1794350673.7566636}
+22:44:34.30 TERRENO   {"nubes": 15, "ms": 19.0, "escaleras": 3, "bordes_sueltos": 4, "sin_datos": 6, "puntos": 3793, "bordes": 28, "bloque": 187, "piso_robot": -0.376, "recordados": 16, "reflejos": 38, "celdas_reflejo": 4, "margen_sombra": -0.396, "bajadas_descartadas": 11, "descartada": "a 1.37 m: escalon 1 dentro de la sombra del borde (a 1.10 m del L1, se ve recien a 1.50): reflejo", "caida": "a 0.71 m, 0.4 m de ancho, sin ver el fondo"}
+22:44:34.38 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.71, "escalones": 0, "escalon": 0.15}}
+22:44:34.87 ESC-ESTADO {"estado": "libre", "motivo": "", "vista": {"tipo": "bajada", "dist": 0.688, "escalones": 0, "escalon": 0.15}}
+22:44:34.90 GUARDIAN  {"manual": true}
+22:44:35.17 ESCALERA  ve: {"tipo": "bajada", "caida": true, "dist": 0.688, "yaw": 3.0329, "escalon": 0.15, "escalones": 0, "ancho": 0.4, "borde": [-2.807, 0.592], "piso": -0.373, "huella": null, "fondo_visto": false, "t": 1794350674.769806}
+22:44:35.31 TERRENO   {"nubes": 15, "ms": 16.3, "escaleras": 3, "bordes_sueltos": 3, "sin_datos": 11, "puntos": 3996, "bordes": 27, "bloque": 191, "piso_robot": -0.373, "recordados": 14, "reflejos": 33, "celdas_reflejo": 23, "margen_sombra": -0.396, "bajadas_descartadas": 11, "descartada": "a 1.37 m: escalon 1 dentro de la sombra del borde (a 1.10 m del L1, se ve recien a 1.50): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:44:36.14 ESCALERA  ve: {"tipo": null, "t": 1794350675.7275543}
+22:44:36.38 ESC-ESTADO {"estado": "libre", "motivo": ""}
+22:44:36.90 GUARDIAN  {"manual": false}
+22:44:37.90 GUARDIAN  {"quieto_patas": true}
+22:44:38.90 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:44:40.30 TERRENO   {"nubes": 14, "ms": 23.4, "escaleras": 3, "bordes_sueltos": 7, "sin_datos": 2, "puntos": 4778, "bordes": 42, "bloque": 2, "piso_robot": -0.404, "recordados": 304, "reflejos": 43, "celdas_reflejo": 15, "margen_sombra": -0.281, "bajadas_descartadas": 12, "descartada": "a 1.02 m: escalon 1 dentro de la sombra del borde (a 0.75 m del L1, se ve recien a 1.03): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:44:49.40 GUARDIAN  {"manual": false}
+22:44:50.40 GUARDIAN  {"manual": true}
+22:44:51.40 GUARDIAN  {"manual": false}
+22:44:52.40 GUARDIAN  {"quieto_patas": true}
+22:44:54.30 TERRENO   {"nubes": 15, "ms": 23.0, "escaleras": 3, "bordes_sueltos": 9, "sin_datos": 1, "puntos": 6813, "bordes": 98, "bloque": 1, "piso_robot": -0.343, "recordados": 795, "reflejos": 28, "celdas_reflejo": 129, "margen_sombra": -0.247, "bajadas_descartadas": 13, "descartada": "a 1.10 m: escalon 1 dentro de la sombra del borde (a 0.82 m del L1, se ve recien a 1.07): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:44:57.30 TERRENO   {"nubes": 15, "ms": 21.1, "escaleras": 3, "bordes_sueltos": 11, "sin_datos": 0, "puntos": 6513, "bordes": 99, "bloque": 0, "piso_robot": -0.342, "recordados": 419, "reflejos": 29, "celdas_reflejo": 149, "margen_sombra": -0.216, "bajadas_descartadas": 14, "descartada": "a 1.10 m: escalon 1 dentro de la sombra del borde (a 0.82 m del L1, se ve recien a 1.04): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:45:03.90 GUARDIAN  {"manual": true, "quieto_patas": false}
+22:45:10.90 GUARDIAN  {"manual": false}
+22:45:11.90 GUARDIAN  {"quieto_patas": true}
+22:45:14.30 TERRENO   {"nubes": 14, "ms": 21.4, "escaleras": 3, "bordes_sueltos": 12, "sin_datos": 0, "puntos": 5974, "bordes": 58, "bloque": 0, "piso_robot": -0.357, "recordados": 597, "reflejos": 27, "celdas_reflejo": 143, "margen_sombra": -0.322, "bajadas_descartadas": 20, "descartada": "a 1.17 m: escalon 1 dentro de la sombra del borde (a 0.90 m del L1, se ve recien a 1.22): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:45:18.32 TERRENO   {"nubes": 15, "ms": 26.0, "escaleras": 3, "bordes_sueltos": 9, "sin_datos": 0, "puntos": 5754, "bordes": 40, "bloque": 0, "piso_robot": -0.363, "recordados": 62, "reflejos": 29, "celdas_reflejo": 181, "margen_sombra": -0.3, "bajadas_descartadas": 21, "descartada": "a 1.15 m: escalon 1 dentro de la sombra del borde (a 0.87 m del L1, se ve recien a 1.18): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:45:30.30 TERRENO   {"nubes": 15, "ms": 28.1, "escaleras": 3, "bordes_sueltos": 3, "sin_datos": 0, "puntos": 5716, "bordes": 40, "bloque": 0, "piso_robot": -0.363, "recordados": 0, "reflejos": 23, "celdas_reflejo": 187, "margen_sombra": -0.264, "bajadas_descartadas": 22, "descartada": "a 1.15 m: escalon 1 dentro de la sombra del borde (a 0.87 m del L1, se ve recien a 1.14): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:45:43.72 META      nueva meta x=-0.50 y=0.24 (a 5.65 m)
+22:45:43.73 META      nueva meta x=-0.50 y=0.24 (a 5.65 m)
+22:45:43.80 WAYPOINT  x=0.57 y=4.57
+22:45:43.93 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.2, "giro": 90.0, "puede_girar": true, "dist_meta": 1.2, "modo": "omni", "giro_rumbo": 88.394, "ms": 42.6}
+22:45:44.02 ESTADO    pos (1.20, 5.62) rumbo 137° | meta a 5.65 m | cmd_vel vx 0.00 vy 0.00 wz 1.05 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: ok holgura 0.3
+22:45:44.08 METAS     {"planificador": "propio", "modo": "propio", "meta": [-0.49593475461006165, 0.23897981643676758, -0.019652029499411583], "distancia": 5.52, "fantasmas_pisados_borrados": 15, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 265, "explorando": false, "ruta_m": 8.64}
+22:45:44.40 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -135)"}
+22:45:44.90 GUARDIAN  {"omni": "usando (rumbo -136)"}
+22:45:45.40 GUARDIAN  {"omni": "usando (rumbo -132)"}
+22:45:45.90 GUARDIAN  {"omni": "usando (rumbo -135)"}
+22:45:46.30 TERRENO   {"nubes": 15, "ms": 28.5, "escaleras": 3, "bordes_sueltos": 14, "sin_datos": 6, "puntos": 6451, "bordes": 54, "bloque": 6, "piso_robot": -0.41, "recordados": 60, "reflejos": 82, "celdas_reflejo": 67, "margen_sombra": -0.273, "bajadas_descartadas": 26, "descartada": "a 0.97 m: escalon 1 dentro de la sombra del borde (a 0.70 m del L1, se ve recien a 0.97): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:45:46.40 GUARDIAN  {"omni": "usando (rumbo -134)"}
+22:45:46.52 ESTADO    pos (0.91, 5.13) rumbo -163° | meta a 5.08 m | cmd_vel vx 0.00 vy 0.00 wz 0.97 | guardian: orden [0.0, 0.0, 1.022] parado_por=None freno=None | planlocal: ok holgura 0.3
+22:45:46.81 WAYPOINT  x=0.28 y=4.28
+22:45:46.90 GUARDIAN  {"omni": "usando (rumbo -135)"}
+22:45:47.31 TERRENO   {"nubes": 15, "ms": 26.0, "escaleras": 3, "bordes_sueltos": 9, "sin_datos": 4, "puntos": 7232, "bordes": 92, "bloque": 4, "piso_robot": -0.431, "recordados": 470, "reflejos": 51, "celdas_reflejo": 21, "margen_sombra": -0.221, "bajadas_descartadas": 27, "descartada": "a 0.97 m: escalon 1 dentro de la sombra del borde (a 0.70 m del L1, se ve recien a 0.92): reflejo", "caida": "a 0.69 m, 0.4 m de ancho, sin ver el fondo"}
+22:45:47.40 GUARDIAN  {"omni": "usando (rumbo -133)"}
+22:45:47.81 WAYPOINT  x=-0.02 y=3.98
+22:45:47.90 GUARDIAN  {"omni": "usando (rumbo -137)"}
+22:45:48.52 ESTADO    pos (0.38, 4.34) rumbo -134° | meta a 4.19 m | cmd_vel vx 0.40 vy -0.06 wz -0.22 | guardian: orden [0.396, -0.056, -0.209] parado_por=None freno=None | planlocal: ok holgura 0.3
+22:45:48.80 WAYPOINT  x=-0.32 y=3.58
+22:45:49.27 PLANLOCAL {"holgura": 0.038, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.999, "modo": "sin_camino_omni", "ms": 83.4}
+22:45:49.28 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:49.33 PLANLOCAL {"holgura": -0.027, "motivo": "ok", "largo": 1.28, "giro": 75.0, "puede_girar": false, "dist_meta": 0.942, "modo": "cerca", "ms": 34.8}
+22:45:49.40 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:45:49.77 PLANLOCAL {"holgura": 0.082, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.83, "modo": "sin_camino_omni", "ms": 81.1}
+22:45:49.77 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:50.52 ESTADO    pos (0.13, 3.89) rumbo -128° | meta a 3.70 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: sin_avance holgura 0.054
+22:45:50.57 PLANLOCAL {"holgura": 0.061, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.826, "modo": "sin_camino_omni", "ms": 73.6}
+22:45:50.67 PLANLOCAL {"holgura": 0.094, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 0.835, "modo": "sin_camino_omni", "ms": 80.4}
+22:45:50.77 PLANLOCAL {"holgura": 0.021, "motivo": "ok", "largo": 0.84, "giro": -45.0, "puede_girar": true, "dist_meta": 0.84, "modo": "angosto", "ms": 81.5}
+22:45:50.83 PLANLOCAL {"holgura": 0.05, "motivo": "ok", "largo": 0.48, "giro": -30.0, "puede_girar": true, "dist_meta": 0.844, "modo": "espera", "ms": 41.2}
+22:45:51.63 PLANLOCAL {"holgura": 0.162, "motivo": "ok", "largo": 0.76, "giro": 0.0, "puede_girar": true, "dist_meta": 0.789, "modo": "omni", "giro_rumbo": -10.911, "ms": 41.9}
+22:45:51.90 GUARDIAN  {"omni": "usando (rumbo -145)"}
+22:45:52.01 WAYPOINT  x=-0.78 y=3.42
+22:45:52.53 PLANLOCAL {"holgura": 0.065, "motivo": "ok", "largo": 0.96, "giro": 0.0, "puede_girar": true, "dist_meta": 0.975, "modo": "pasillo", "ms": 39.1}
+22:45:52.90 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:45:52.94 PLANLOCAL {"holgura": 0.071, "motivo": "ok", "largo": 0.84, "giro": 0.0, "puede_girar": false, "dist_meta": 0.851, "modo": "pasillo", "ms": 47.4}
+22:45:53.02 ESTADO    pos (-0.36, 3.70) rumbo -145° | meta a 3.47 m | cmd_vel vx 0.40 vy -0.04 wz -0.14 | guardian: orden [0.398, -0.044, -0.166] parado_por=None freno=None | planlocal: ok holgura 0.071
+22:45:53.26 ROS-WARN  [go2_guardian] FRENO: algo a menos de 10 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:53.40 GUARDIAN  {"freno": "a la derecha"}
+22:45:53.40 WAYPOINT  x=-1.19 y=3.31
+22:45:53.47 PLANLOCAL {"holgura": 0.037, "motivo": "ok", "largo": 0.72, "giro": 0.0, "puede_girar": false, "dist_meta": 0.723, "modo": "angosto", "ms": 76.0}
+22:45:53.66 PLANLOCAL {"holgura": 0.056, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.09, "modo": "sin_camino_omni", "ms": 70.1}
+22:45:53.66 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:53.74 ROS-WARN  [go2_guardian] FRENO: algo a menos de 15 cm a la izquierda del perro (el planificador queria ir para alla)
+22:45:53.76 PLANLOCAL {"holgura": 0.031, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": false, "dist_meta": 1.073, "modo": "angosto", "ms": 70.1}
+22:45:53.83 PLANLOCAL {"holgura": 0.037, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": false, "dist_meta": 1.067, "modo": "pasillo", "ms": 36.7}
+22:45:53.90 GUARDIAN  {"freno": null}
+22:45:54.10 ROS-WARN  [go2_guardian] FRENO: algo a menos de 8 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:54.16 ROS-WARN  [go2_guardian] FRENO: algo a menos de 9 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:54.26 PLANLOCAL {"holgura": 0.041, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.036, "modo": "sin_camino_omni", "ms": 70.0}
+22:45:54.26 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:54.30 ROS-WARN  [go2_guardian] FRENO: algo a menos de 21 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:54.42 ROS-WARN  [go2_guardian] FRENO: algo a menos de 12 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:54.88 PLANLOCAL {"holgura": 0.03, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": false, "dist_meta": 1.042, "modo": "angosto", "ms": 87.0}
+22:45:54.98 PLANLOCAL {"holgura": 0.052, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.056, "modo": "sin_camino_omni", "ms": 85.2}
+22:45:54.98 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:54.98 ROS-WARN  [go2_guardian] FRENO: algo a menos de 9 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:55.02 ESTADO    pos (-0.52, 3.68) rumbo -149° | meta a 3.44 m | cmd_vel vx 0.12 vy -0.00 wz 0.00 | guardian: orden [0.04, -0.0, -0.0] parado_por=None freno=None | planlocal: sin_avance holgura 0.052
+22:45:55.26 PLANLOCAL {"holgura": 0.02, "motivo": "ok", "largo": 1.08, "giro": 0.0, "puede_girar": false, "dist_meta": 1.076, "modo": "angosto", "ms": 66.6}
+22:45:55.37 PLANLOCAL {"holgura": 0.062, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.091, "modo": "sin_camino_omni", "ms": 77.0}
+22:45:55.37 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:55.44 ROS-WARN  [go2_guardian] FRENO: algo a menos de 11 cm en diagonal del perro (el planificador queria ir para alla)
+22:45:55.46 PLANLOCAL {"holgura": 0.023, "motivo": "ok", "largo": 1.08, "giro": 0.0, "puede_girar": false, "dist_meta": 1.098, "modo": "angosto", "ms": 70.0}
+22:45:55.63 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 1.6, "giro": 120.0, "puede_girar": false, "dist_meta": 1.104, "modo": "pasillo", "ms": 34.9}
+22:45:55.64 ROS-WARN  [go2_guardian] FRENO: algo a menos de 24 cm a la izquierda del perro (el planificador queria ir para alla)
+22:45:55.76 PLANLOCAL {"holgura": 0.099, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.105, "modo": "sin_camino_omni", "ms": 67.0}
+22:45:55.76 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:55.86 PLANLOCAL {"holgura": 0.021, "motivo": "ok", "largo": 1.08, "giro": 0.0, "puede_girar": false, "dist_meta": 1.107, "modo": "angosto", "ms": 71.2}
+22:45:55.94 PLANLOCAL {"holgura": 0.051, "motivo": "ok", "largo": 1.08, "giro": -15.0, "puede_girar": true, "dist_meta": 1.11, "modo": "pasillo", "ms": 49.3}
+22:45:56.36 PLANLOCAL {"holgura": 0.099, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.124, "modo": "sin_camino_omni", "ms": 71.6}
+22:45:56.36 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:56.48 PLANLOCAL {"holgura": 0.03, "motivo": "ok", "largo": 0.4, "giro": 0.0, "puede_girar": false, "dist_meta": 1.122, "modo": "angosto", "ms": 83.9}
+22:45:56.77 PLANLOCAL {"holgura": 0.084, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.116, "modo": "sin_camino_omni", "ms": 80.0}
+22:45:56.77 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:56.80 ROS-WARN  [go2_guardian] FRENO: algo a menos de 16 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:57.16 PLANLOCAL {"holgura": 0.033, "motivo": "ok", "largo": 0.4, "giro": 0.0, "puede_girar": false, "dist_meta": 1.077, "modo": "angosto", "ms": 69.1}
+22:45:57.27 PLANLOCAL {"holgura": 0.084, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.075, "modo": "sin_camino_omni", "ms": 81.7}
+22:45:57.27 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:57.52 ESTADO    pos (-0.50, 3.68) rumbo -150° | meta a 3.45 m | cmd_vel vx 0.00 vy 0.00 wz 0.00 | guardian: orden [0.0, 0.0, 0.0] parado_por=None freno=None | planlocal: sin_avance holgura 0.092
+22:45:58.16 PLANLOCAL {"holgura": 0.109, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.125, "modo": "sin_camino_omni", "ms": 71.1}
+22:45:58.33 PLANLOCAL {"holgura": 0.046, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.131, "modo": "pasillo", "ms": 38.3}
+22:45:58.68 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:45:58.68 PLANLOCAL {"holgura": 0.038, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.13, "modo": "angosto", "ms": 87.0}
+22:45:59.23 PLANLOCAL {"holgura": 0.055, "motivo": "ok", "largo": 0.36, "giro": 15.0, "puede_girar": false, "dist_meta": 1.082, "modo": "pasillo", "ms": 37.1}
+22:45:59.36 PLANLOCAL {"holgura": 0.102, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 1.079, "modo": "sin_camino_omni", "ms": 66.7}
+22:45:59.36 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:45:59.38 ROS-WARN  [go2_guardian] FRENO: algo a menos de 16 cm a la derecha del perro (el planificador queria ir para alla)
+22:45:59.40 GUARDIAN  {"freno": "a la derecha"}
+22:45:59.46 PLANLOCAL {"holgura": 0.033, "motivo": "ok", "largo": 0.36, "giro": 0.0, "puede_girar": false, "dist_meta": 1.067, "modo": "angosto", "ms": 72.2}
+22:45:59.52 ESTADO    pos (-0.54, 3.70) rumbo -152° | meta a 3.46 m | cmd_vel vx 0.24 vy -0.00 wz -0.01 | guardian: orden [-0.249, -0.129, 0.0] parado_por=None freno=a la derecha | planlocal: ok holgura 0.033
+22:45:59.90 GUARDIAN  {"freno": null}
+22:46:00.02 TRABADO   ============================================================
+22:46:00.02 TRABADO   6 s sin avanzar 10 cm con la meta puesta
+22:46:00.02 TRABADO   pos (-0.57, 3.69) rumbo -153° | meta a 3.45 m | cmd_vel vx 0.40 vy -0.04 wz -0.14 | guardian: orden [0.398, -0.042, -0.156] parado_por=None freno=None | planlocal: ok holgura 0.028
+22:46:00.02 TRABADO   guardian (hace 0.1 s): {"acostado": false, "sentado": false, "bloqueado": false, "pausa": false, "moviendo": true, "orden": [0.398, -0.042, -0.156], "orden_hace_s": 0.01, "cmd_hz": 50, "move_hz": 50, "stops": 42, "vencidas": 0, "evasion_unitree": false, "manual": false, "parado_por": null, "edad_odom_s": 0.04, "slam_dudoso": false, "slam_corrido": null, "salto": null, "vueltas": null, "incoherente": null, "freno_nube": 22, "deriva": null, "no_gira": null, "quieto_patas": false, "ubicacion": null, "piso_nube": -0.351, "meta_m": 3.6, "en_meta": false, "freno": null, "omni": "como antes (pasillo / sin rumbo)", "escalera": false, "marcha": "normal", "marcha_por": null, "modo_robot": 100, "docking": false, "orden_docking": null, "terreno_hace_s": 0.04, "lidar_hace_s": 0.06}
+22:46:00.02 TRABADO   planlocal (hace 0.0 s): {"holgura": 0.028, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": false, "dist_meta": 1.051, "modo": "angosto", "ms": 76.3}
+22:46:00.02 TRABADO   metas (hace 0.4 s): {"planificador": "propio", "modo": "propio", "meta": [-0.49593475461006165, 0.23897981643676758, -0.019652029499411583], "distancia": 3.6, "fantasmas_pisados_borrados": 1104, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 316, "explorando": false, "ruta_m": 6.93}
+22:46:00.02 TRABADO   ultimo aviso: [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:00.02 TRABADO   ultimo aviso: [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:00.02 TRABADO   ultimo aviso: [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:00.02 TRABADO   ultimo aviso: [go2_guardian] FRENO: algo a menos de 16 cm a la derecha del perro (el planificador queria ir para alla)
+22:46:00.02 TRABADO   ultimo aviso: [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:00.02 TRABADO   ultimo aviso: [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:46:00.02 TRABADO   ultimo aviso: [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:00.02 TRABADO   ultimo aviso: [go2_guardian] FRENO: algo a menos de 16 cm a la derecha del perro (el planificador queria ir para alla)
+22:46:00.02 TRABADO   ============================================================
+22:46:00.44 PLANLOCAL {"holgura": 0.041, "motivo": "ok", "largo": 0.96, "giro": 0.0, "puede_girar": false, "dist_meta": 0.965, "modo": "pasillo", "ms": 44.2}
+22:46:00.52 SIGUE     volvio a avanzar
+22:46:00.86 ROS-WARN  [go2_guardian] FRENO: algo a menos de 25 cm adelante del perro (el planificador queria ir para alla)
+22:46:00.90 GUARDIAN  {"freno": "adelante"}
+22:46:01.06 ROS-WARN  [go2_guardian] FRENO: algo a menos de 25 cm adelante del perro (el planificador queria ir para alla)
+22:46:01.20 WAYPOINT  x=-1.58 y=3.42
+22:46:01.40 GUARDIAN  {"freno": null}
+22:46:01.52 ESTADO    pos (-0.80, 3.67) rumbo -159° | meta a 3.44 m | cmd_vel vx 0.40 vy -0.03 wz -0.12 | guardian: orden [0.396, -0.053, -0.201] parado_por=None freno=None | planlocal: ok holgura 0.06
+22:46:01.86 ROS-WARN  [go2_guardian] FRENO: algo a menos de 8 cm a la derecha del perro (el planificador queria ir para alla)
+22:46:01.90 GUARDIAN  {"freno": "a la derecha"}
+22:46:02.26 PLANLOCAL {"holgura": 0.042, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": false, "dist_meta": 1.073, "modo": "angosto", "ms": 72.1}
+22:46:02.33 PLANLOCAL {"holgura": 0.075, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": false, "dist_meta": 1.058, "modo": "pasillo", "ms": 41.0}
+22:46:02.40 GUARDIAN  {"freno": null}
+22:46:04.00 WAYPOINT  x=-2.00 y=3.30
+22:46:04.02 ESTADO    pos (-1.21, 3.54) rumbo -160° | meta a 3.38 m | cmd_vel vx 0.40 vy -0.00 wz -0.01 | guardian: orden [0.4, -0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.123
+22:46:04.49 ROS-INFO  [go2_patas] IMU del L1 contra la del cuerpo: atraso 2 ms, rotacion 0 grados (eje [0.91, 0.33, 0.26]), el L1 mide el giro +3.3 %
+22:46:04.56 ROS-WARN  [go2_guardian] FRENO: algo a menos de 27 cm adelante del perro (el planificador queria ir para alla)
+22:46:04.76 ROS-WARN  [go2_guardian] FRENO: algo a menos de 27 cm adelante del perro (el planificador queria ir para alla)
+22:46:04.90 GUARDIAN  {"freno": "adelante"}
+22:46:05.16 ROS-WARN  [go2_guardian] FRENO: algo a menos de 27 cm adelante del perro (el planificador queria ir para alla)
+22:46:05.41 GUARDIAN  {"freno": null}
+22:46:05.56 ROS-WARN  [go2_guardian] FRENO: algo a menos de 30 cm adelante del perro (el planificador queria ir para alla)
+22:46:05.64 PLANLOCAL {"holgura": 0.138, "motivo": "ok", "largo": 0.8, "giro": -15.0, "puede_girar": false, "dist_meta": 0.808, "modo": "espera", "ms": 51.6}
+22:46:05.84 PLANLOCAL {"holgura": 0.156, "motivo": "ok", "largo": 0.76, "giro": 0.0, "puede_girar": true, "dist_meta": 0.787, "modo": "espera", "ms": 46.7}
+22:46:06.20 WAYPOINT  x=-2.29 y=3.01
+22:46:06.52 ESTADO    pos (-1.69, 3.45) rumbo -161° | meta a 3.43 m | cmd_vel vx 0.40 vy 0.04 wz 0.15 | guardian: orden [0.398, 0.042, 0.156] parado_por=None freno=None | planlocal: ok holgura 0.265
+22:46:06.63 PLANLOCAL {"holgura": 0.257, "motivo": "ok", "largo": 1.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.016, "modo": "omni", "giro_rumbo": 15.386, "ms": 42.9}
+22:46:06.90 GUARDIAN  {"omni": "usando (rumbo -144)"}
+22:46:07.20 WAYPOINT  x=-2.30 y=2.60
+22:46:07.40 GUARDIAN  {"omni": "usando (rumbo -132)"}
+22:46:07.90 GUARDIAN  {"omni": "usando (rumbo -124)"}
+22:46:08.40 GUARDIAN  {"omni": "usando (rumbo -127)"}
+22:46:09.02 ESTADO    pos (-1.97, 3.14) rumbo -128° | meta a 3.25 m | cmd_vel vx 0.40 vy -0.00 wz -0.01 | guardian: orden [0.4, -0.004, -0.017] parado_por=None freno=None | planlocal: ok holgura 0.101
+22:46:09.40 GUARDIAN  {"omni": "usando (rumbo -123)"}
+22:46:09.90 GUARDIAN  {"omni": "usando (rumbo -114)"}
+22:46:10.06 ROS-WARN  [go2_guardian] FRENO: algo a menos de 26 cm adelante del perro (el planificador queria ir para alla)
+22:46:10.16 ROS-WARN  [go2_guardian] FRENO: algo a menos de 11 cm en diagonal del perro (el planificador queria ir para alla)
+22:46:10.40 GUARDIAN  {"omni": "usando (rumbo -115)"}
+22:46:10.46 ROS-WARN  [go2_guardian] FRENO: algo a menos de 10 cm en diagonal del perro (el planificador queria ir para alla)
+22:46:10.80 WAYPOINT  x=-2.35 y=2.17
+22:46:10.86 ROS-WARN  [go2_guardian] FRENO: algo a menos de 9 cm en diagonal del perro (el planificador queria ir para alla)
+22:46:10.86 PLANLOCAL {"holgura": 0.05, "motivo": "ok", "largo": 0.68, "giro": 0.0, "puede_girar": true, "dist_meta": 0.699, "modo": "sin_camino_omni", "ms": 69.1}
+22:46:10.90 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:46:10.93 PLANLOCAL {"holgura": 0.101, "motivo": "ok", "largo": 1.08, "giro": 0.0, "puede_girar": true, "dist_meta": 1.081, "modo": "espera", "ms": 42.4}
+22:46:11.02 ESTADO    pos (-2.14, 2.90) rumbo -115° | meta a 3.12 m | cmd_vel vx 0.40 vy -0.00 wz -0.00 | guardian: orden [0.4, -0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.101
+22:46:11.04 PLANLOCAL {"holgura": 0.069, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": true, "dist_meta": 1.067, "modo": "pasillo", "ms": 48.2}
+22:46:11.18 PLANLOCAL {"holgura": 0.049, "motivo": "ok", "largo": 1.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.036, "modo": "angosto", "ms": 85.8}
+22:46:11.23 PLANLOCAL {"holgura": 0.052, "motivo": "ok", "largo": 1.0, "giro": 0.0, "puede_girar": true, "dist_meta": 1.018, "modo": "pasillo", "ms": 40.9}
+22:46:11.33 PLANLOCAL {"holgura": 0.051, "motivo": "ok", "largo": 0.4, "giro": 15.0, "puede_girar": false, "dist_meta": 0.987, "modo": "pasillo", "ms": 35.8}
+22:46:11.36 ROS-WARN  [go2_guardian] FRENO: algo a menos de 25 cm adelante del perro (el planificador queria ir para alla)
+22:46:11.40 GUARDIAN  {"freno": "adelante"}
+22:46:11.66 ROS-WARN  [go2_guardian] FRENO: algo a menos de 25 cm adelante del perro (el planificador queria ir para alla)
+22:46:11.90 GUARDIAN  {"freno": null}
+22:46:11.96 ROS-WARN  [go2_guardian] FRENO: algo a menos de 10 cm en diagonal del perro (el planificador queria ir para alla)
+22:46:12.06 ROS-WARN  [go2_guardian] FRENO: algo a menos de 25 cm adelante del perro (el planificador queria ir para alla)
+22:46:12.25 PLANLOCAL {"holgura": 0.071, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.856, "modo": "sin_camino_omni", "ms": 59.9}
+22:46:12.25 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+22:46:12.26 ROS-WARN  [go2_guardian] FRENO: algo a menos de 10 cm en diagonal del perro (el planificador queria ir para alla)
+22:46:12.34 ROS-WARN  [go2_guardian] FRENO: algo a menos de 9 cm a la derecha del perro (el planificador queria ir para alla)
+22:46:12.73 PLANLOCAL {"holgura": 0.052, "motivo": "ok", "largo": 0.8, "giro": 0.0, "puede_girar": false, "dist_meta": 0.832, "modo": "pasillo", "ms": 34.8}
+22:46:13.02 ESTADO    pos (-2.22, 2.69) rumbo -114° | meta a 3.00 m | cmd_vel vx 0.40 vy 0.04 wz 0.14 | guardian: orden [0.319, 0.03, 0.139] parado_por=None freno=None | planlocal: ok holgura 0.062
+22:46:13.13 PLANLOCAL {"holgura": 0.071, "motivo": "ok", "largo": 0.8, "giro": 0.0, "puede_girar": false, "dist_meta": 0.828, "modo": "cerca", "ms": 38.8}
+22:46:13.23 PLANLOCAL {"holgura": 0.072, "motivo": "ok", "largo": 0.8, "giro": 0.0, "puede_girar": false, "dist_meta": 0.824, "modo": "pasillo", "ms": 39.9}
+22:46:14.00 WAYPOINT  x=-2.35 y=1.77
+22:46:15.52 ESTADO    pos (-2.17, 2.52) rumbo -108° | meta a 2.83 m | cmd_vel vx 0.40 vy -0.06 wz -0.23 | guardian: orden [0.395, -0.061, -0.23] parado_por=None freno=None | planlocal: ok holgura 0.065
+22:46:15.54 PLANLOCAL {"holgura": 0.072, "motivo": "ok", "largo": 1.08, "giro": -15.0, "puede_girar": true, "dist_meta": 1.075, "modo": "espera", "ms": 43.1}
+22:46:15.73 PLANLOCAL {"holgura": 0.119, "motivo": "ok", "largo": 1.04, "giro": 0.0, "puede_girar": true, "dist_meta": 1.073, "modo": "pasillo", "ms": 41.1}
+22:46:16.33 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 1.08, "giro": -15.0, "puede_girar": true, "dist_meta": 1.083, "modo": "espera", "ms": 34.5}
+22:46:17.13 PLANLOCAL {"holgura": 0.095, "motivo": "ok", "largo": 1.04, "giro": -15.0, "puede_girar": false, "dist_meta": 1.03, "modo": "espera", "ms": 41.6}
+22:46:17.33 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 1.04, "giro": -15.0, "puede_girar": false, "dist_meta": 1.014, "modo": "omni", "giro_rumbo": 7.339, "ms": 36.6}
+22:46:17.40 GUARDIAN  {"omni": "usando (rumbo -100)"}
+22:46:17.52 ESTADO    pos (-2.18, 2.46) rumbo -108° | meta a 2.78 m | cmd_vel vx 0.40 vy -0.02 wz -0.08 | guardian: orden [0.399, -0.02, -0.077] parado_por=None freno=None | planlocal: ok holgura 0.086
+22:46:17.73 PLANLOCAL {"holgura": 0.086, "motivo": "ok", "largo": 1.04, "giro": -15.0, "puede_girar": true, "dist_meta": 1.012, "modo": "omni", "giro_rumbo": 7.088, "ms": 39.9}
+22:46:18.40 GUARDIAN  {"omni": "usando (rumbo -101)"}
+22:46:18.90 GUARDIAN  {"omni": "usando (rumbo -102)"}
+22:46:20.02 ESTADO    pos (-2.12, 2.43) rumbo -103° | meta a 2.73 m | cmd_vel vx 0.40 vy -0.00 wz -0.00 | guardian: orden [0.4, 0.001, 0.002] parado_por=None freno=None | planlocal: ok holgura 0.098
+22:46:20.04 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:46:21.53 PLANLOCAL {"holgura": 0.142, "motivo": "ok", "largo": 0.92, "giro": 0.0, "puede_girar": false, "dist_meta": 0.955, "modo": "omni", "giro_rumbo": -1.516, "ms": 35.0}
+22:46:21.90 GUARDIAN  {"omni": "usando (rumbo -97)"}
+22:46:22.02 ESTADO    pos (-2.17, 2.25) rumbo -101° | meta a 2.62 m | cmd_vel vx 0.40 vy 0.00 wz 0.00 | guardian: orden [0.4, 0.003, 0.011] parado_por=None freno=None | planlocal: ok holgura 0.12
+22:46:22.20 WAYPOINT  x=-2.05 y=1.48
+22:46:22.40 GUARDIAN  {"omni": "usando (rumbo -91)"}
+22:46:22.90 GUARDIAN  {"omni": "usando (rumbo -86)"}
+22:46:23.03 PLANLOCAL {"holgura": 0.121, "motivo": "ok", "largo": 0.96, "giro": -15.0, "puede_girar": false, "dist_meta": 0.949, "modo": "pasillo", "ms": 37.0}
+22:46:23.40 GUARDIAN  {"manual": true, "omni": "como antes (pasillo / sin rumbo)"}
+22:46:23.54 PLANLOCAL {"holgura": 0.197, "motivo": "ok", "largo": 0.88, "giro": -15.0, "puede_girar": true, "dist_meta": 0.841, "modo": "pasillo", "ms": 44.5}
+22:46:23.62 PLANLOCAL {"holgura": 0.214, "motivo": "ok", "largo": 0.84, "giro": -15.0, "puede_girar": false, "dist_meta": 0.833, "modo": "espera", "ms": 32.9}
+22:46:23.93 PLANLOCAL {"holgura": 0.051, "motivo": "ok", "largo": 0.92, "giro": -15.0, "puede_girar": false, "dist_meta": 0.823, "modo": "pasillo", "ms": 35.7}
+22:46:24.52 ESTADO    pos (-2.21, 1.94) rumbo -101° | meta a 2.42 m | cmd_vel vx 0.40 vy -0.00 wz -1.04 | guardian: orden [0.4, -0.0, -1.038] parado_por=None freno=None | planlocal: ok holgura 0.131
+22:46:24.53 PLANLOCAL {"holgura": 0.198, "motivo": "ok", "largo": 0.76, "giro": 0.0, "puede_girar": false, "dist_meta": 0.771, "modo": "espera", "ms": 33.7}
+22:46:24.60 WAYPOINT  x=-1.75 y=1.20
+22:46:24.93 PLANLOCAL {"holgura": 0.127, "motivo": "ok", "largo": 1.04, "giro": 30.0, "puede_girar": false, "dist_meta": 1.044, "modo": "no_gira", "ms": 35.3}
+22:46:25.03 PLANLOCAL {"holgura": 0.118, "motivo": "ok", "largo": 1.04, "giro": 30.0, "puede_girar": false, "dist_meta": 1.012, "modo": "pasillo", "ms": 36.1}
+22:46:26.40 GUARDIAN  {"manual": false}
+22:46:26.52 ESTADO    pos (-2.38, 1.55) rumbo -102° | meta a 2.30 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.093
+22:46:26.63 PLANLOCAL {"holgura": 0.09, "motivo": "ok", "largo": 0.84, "giro": 45.0, "puede_girar": false, "dist_meta": 0.852, "modo": "no_gira", "ms": 41.0}
+22:46:26.83 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": false, "dist_meta": 0.838, "modo": "espera", "ms": 33.9}
+22:46:26.93 PLANLOCAL {"holgura": 0.105, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": false, "dist_meta": 0.837, "modo": "no_gira", "ms": 36.7}
+22:46:27.03 PLANLOCAL {"holgura": 0.107, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": false, "dist_meta": 0.837, "modo": "espera", "ms": 37.2}
+22:46:27.40 GUARDIAN  {"quieto_patas": true}
+22:46:27.43 PLANLOCAL {"holgura": 0.152, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": true, "dist_meta": 0.835, "modo": "espera", "ms": 37.6}
+22:46:27.52 PLANLOCAL {"holgura": 0.145, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": false, "dist_meta": 0.836, "modo": "espera", "ms": 32.1}
+22:46:27.63 PLANLOCAL {"holgura": 0.162, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": true, "dist_meta": 0.836, "modo": "espera", "ms": 35.8}
+22:46:28.04 PLANLOCAL {"holgura": 0.167, "motivo": "ok", "largo": 0.8, "giro": 45.0, "puede_girar": true, "dist_meta": 0.835, "modo": "omni", "giro_rumbo": 44.354, "ms": 47.7}
+22:46:28.40 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -44)"}
+22:46:28.90 GUARDIAN  {"omni": "usando (rumbo -48)"}
+22:46:29.02 ESTADO    pos (-2.31, 1.49) rumbo -90° | meta a 2.21 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.222
+22:46:29.23 PLANLOCAL {"holgura": 0.085, "motivo": "ok", "largo": 0.8, "giro": 30.0, "puede_girar": false, "dist_meta": 0.799, "modo": "pasillo", "ms": 33.3}
+22:46:29.39 WAYPOINT  x=-1.49 y=0.89
+22:46:29.40 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:46:30.40 GUARDIAN  {"quieto_patas": true}
+22:46:30.53 PLANLOCAL {"holgura": 0.136, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": false, "dist_meta": 1.165, "modo": "espera", "ms": 38.6}
+22:46:30.63 PLANLOCAL {"holgura": 0.134, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": false, "dist_meta": 1.168, "modo": "pasillo", "ms": 33.4}
+22:46:31.02 ESTADO    pos (-2.24, 1.47) rumbo -82° | meta a 2.13 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.155
+22:46:31.93 PLANLOCAL {"holgura": 0.215, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": true, "dist_meta": 1.179, "modo": "espera", "ms": 39.9}
+22:46:32.93 PLANLOCAL {"holgura": 0.167, "motivo": "ok", "largo": 1.16, "giro": 45.0, "puede_girar": true, "dist_meta": 1.19, "modo": "omni", "giro_rumbo": 50.623, "ms": 37.9}
+22:46:33.40 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -32)"}
+22:46:33.52 ESTADO    pos (-2.22, 1.50) rumbo -77° | meta a 2.14 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.142
+22:46:33.92 PLANLOCAL {"holgura": 0.061, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": false, "dist_meta": 1.191, "modo": "pasillo", "ms": 32.3}
+22:46:34.32 PLANLOCAL {"holgura": 0.062, "motivo": "ok", "largo": 1.16, "giro": 30.0, "puede_girar": false, "dist_meta": 1.176, "modo": "no_gira", "ms": 29.9}
+22:46:34.41 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:46:34.52 PLANLOCAL {"holgura": 0.079, "motivo": "ok", "largo": 1.16, "giro": 15.0, "puede_girar": false, "dist_meta": 1.169, "modo": "espera", "ms": 30.9}
+22:46:34.64 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:46:35.40 GUARDIAN  {"quieto_patas": true}
+22:46:35.53 PLANLOCAL {"holgura": 0.089, "motivo": "ok", "largo": 1.16, "giro": 15.0, "puede_girar": false, "dist_meta": 1.167, "modo": "omni", "giro_rumbo": 26.451, "ms": 41.2}
+22:46:35.90 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -44)"}
+22:46:36.02 ESTADO    pos (-2.16, 1.49) rumbo -68° | meta a 2.08 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.1
+22:46:36.40 GUARDIAN  {"omni": "usando (rumbo -51)"}
+22:46:36.90 GUARDIAN  {"omni": "usando (rumbo -49)"}
+22:46:37.32 PLANLOCAL {"holgura": 0.065, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.142, "modo": "no_gira", "ms": 32.1}
+22:46:37.40 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:46:37.52 PLANLOCAL {"holgura": 0.082, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.138, "modo": "espera", "ms": 31.1}
+22:46:37.73 PLANLOCAL {"holgura": 0.059, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.14, "modo": "cerca", "ms": 36.0}
+22:46:38.40 GUARDIAN  {"quieto_patas": true}
+22:46:38.52 ESTADO    pos (-2.06, 1.52) rumbo -65° | meta a 2.02 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.045
+22:46:38.82 PLANLOCAL {"holgura": 0.077, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.133, "modo": "espera", "ms": 30.3}
+22:46:39.12 PLANLOCAL {"holgura": 0.054, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.138, "modo": "no_gira", "ms": 31.9}
+22:46:39.43 PLANLOCAL {"holgura": 0.076, "motivo": "ok", "largo": 1.12, "giro": 30.0, "puede_girar": false, "dist_meta": 1.143, "modo": "espera", "ms": 36.5}
+22:46:40.43 PLANLOCAL {"holgura": 0.132, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.146, "modo": "omni", "giro_rumbo": 16.938, "ms": 41.2}
+22:46:40.90 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -48)"}
+22:46:41.02 ESTADO    pos (-2.07, 1.51) rumbo -61° | meta a 2.02 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.095
+22:46:41.40 GUARDIAN  {"omni": "usando (rumbo -47)"}
+22:46:41.53 PLANLOCAL {"holgura": 0.093, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.124, "modo": "no_gira", "ms": 40.8}
+22:46:41.63 PLANLOCAL {"holgura": 0.086, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.117, "modo": "espera", "ms": 36.2}
+22:46:41.73 PLANLOCAL {"holgura": 0.067, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.116, "modo": "no_gira", "ms": 36.6}
+22:46:41.90 GUARDIAN  {"omni": "como antes (pasillo / sin rumbo)"}
+22:46:41.93 PLANLOCAL {"holgura": 0.053, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.121, "modo": "cerca", "ms": 34.3}
+22:46:42.90 GUARDIAN  {"quieto_patas": true}
+22:46:43.02 ESTADO    pos (-1.99, 1.56) rumbo -56° | meta a 2.00 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.062
+22:46:43.33 PLANLOCAL {"holgura": 0.087, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.137, "modo": "espera", "ms": 41.6}
+22:46:43.83 PLANLOCAL {"holgura": 0.115, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": true, "dist_meta": 1.142, "modo": "espera", "ms": 35.5}
+22:46:43.93 PLANLOCAL {"holgura": 0.112, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.144, "modo": "espera", "ms": 36.0}
+22:46:44.13 PLANLOCAL {"holgura": 0.145, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": true, "dist_meta": 1.144, "modo": "espera", "ms": 34.1}
+22:46:44.33 PLANLOCAL {"holgura": 0.144, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": true, "dist_meta": 1.145, "modo": "omni", "giro_rumbo": 13.157, "ms": 40.1}
+22:46:44.40 GUARDIAN  {"quieto_patas": false, "omni": "usando (rumbo -43)"}
+22:46:44.73 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:46:44.90 GUARDIAN  {"omni": "usando (rumbo -42)"}
+22:46:45.02 ESTADO    pos (-2.02, 1.56) rumbo -53° | meta a 2.02 m | cmd_vel vx 0.00 vy 0.00 wz -0.00 | guardian: orden [0.0, 0.0, -0.0] parado_por=None freno=None | planlocal: ok holgura 0.173
+22:46:45.04 PLANLOCAL {"holgura": 0.091, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": false, "dist_meta": 1.154, "modo": "omni", "giro_rumbo": 12.442, "ms": 41.6}
+22:46:45.32 PLANLOCAL {"holgura": 0.262, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": true, "dist_meta": 1.154, "modo": "omni", "giro_rumbo": 4.154, "ms": 29.7}
+22:46:45.40 GUARDIAN  {"omni": "usando (rumbo -49)"}
+22:46:45.54 PLANLOCAL {"holgura": 0.16, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.153, "modo": "omni", "giro_rumbo": 4.45, "ms": 44.7}
+22:46:45.90 GUARDIAN  {"omni": "usando (rumbo -48)"}
+22:46:46.03 PLANLOCAL {"holgura": 0.169, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.156, "modo": "pasillo", "ms": 38.4}
+22:46:46.13 PLANLOCAL {"holgura": 0.163, "motivo": "ok", "largo": 1.12, "giro": 0.0, "puede_girar": false, "dist_meta": 1.153, "modo": "espera", "ms": 36.6}
+22:46:46.33 PLANLOCAL {"holgura": 0.161, "motivo": "ok", "largo": 1.12, "giro": 15.0, "puede_girar": true, "dist_meta": 1.124, "modo": "espera", "ms": 39.1}
+22:46:46.40 GUARDIAN  {"manual": true, "omni": "como antes (pasillo / sin rumbo)"}
+22:46:47.03 PLANLOCAL {"holgura": 0.146, "motivo": "ok", "largo": 0.84, "giro": 15.0, "puede_girar": false, "dist_meta": 0.856, "modo": "espera", "ms": 34.2}
+22:46:47.13 PLANLOCAL {"holgura": 0.189, "motivo": "ok", "largo": 0.8, "giro": 30.0, "puede_girar": false, "dist_meta": 0.81, "modo": "omni", "giro_rumbo": 20.586, "ms": 33.7}
+22:46:47.20 WAYPOINT  x=-1.20 y=0.60
+22:46:47.22 PLANLOCAL {"holgura": 0.216, "motivo": "ok", "largo": 0.72, "giro": 30.0, "puede_girar": true, "dist_meta": 0.736, "modo": "omni", "giro_rumbo": 22.121, "ms": 32.8}
+22:46:47.52 ESTADO    pos (-1.78, 1.01) rumbo -58° | meta a 1.50 m | cmd_vel vx 0.40 vy -0.00 wz 1.05 | guardian: orden [0.4, -0.0, 1.047] parado_por=None freno=None | planlocal: ok holgura 0.236
+22:46:47.99 WAYPOINT  x=-0.81 y=0.45
+22:46:48.79 WAYPOINT  x=-0.50 y=0.24
+22:46:48.83 PLANLOCAL {"holgura": -0.017, "motivo": "ok", "largo": 1.16, "giro": -105.0, "puede_girar": true, "dist_meta": 0.967, "modo": "cerca", "ms": 34.1}
+22:46:48.93 PLANLOCAL {"holgura": -0.087, "motivo": "ok", "largo": 1.28, "giro": -105.0, "puede_girar": false, "dist_meta": 0.886, "modo": "cerca", "ms": 33.1}
+22:46:49.17 PLANLOCAL {"holgura": -0.038, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.753, "modo": "sin_camino_omni", "ms": 75.0}
+22:46:49.17 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:49.26 PLANLOCAL {"holgura": -0.065, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.71, "modo": "sin_camino_omni", "ms": 71.1}
+22:46:49.26 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+22:46:49.36 PLANLOCAL {"holgura": -0.102, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.631, "modo": "sin_camino_omni", "ms": 66.8}
+22:46:49.36 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:49.52 ESTADO    pos (-0.61, 0.41) rumbo -35° | meta a 0.21 m | cmd_vel vx 0.40 vy -0.00 wz -0.00 | guardian: orden [0.4, -0.0, -0.0] parado_por=None freno=None | planlocal: sin_avance holgura -0.134
+22:46:49.57 PLANLOCAL {"holgura": -0.107, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.498, "modo": "sin_camino_omni", "ms": 75.7}
+22:46:49.57 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+22:46:49.58 WAYPOINT  x=-0.82 y=0.56
+22:46:49.58 LLEGADA   llego en 66 s ({"d": 0.457, "llego": true})
+22:46:49.58 ROS-WARN  [go2_metas] llegue: a 0.46 m de la meta
+22:46:49.58 METAS     {"planificador": "propio", "modo": "llego", "meta": [-0.49593475461006165, 0.23897981643676758, -0.019652029499411583], "distancia": 0.46, "fantasmas_pisados_borrados": 2205, "pisadas_salteadas_slam_dudoso": 0, "celdas_fantasma": 373, "explorando": false}
+22:46:49.61 PLANLOCAL {"holgura": -0.148, "motivo": "en_meta", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.0, "ms": 15.7}
+22:46:49.90 GUARDIAN  {"en_meta": true}
+22:46:50.15 PLANLOCAL {"holgura": -0.062, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.318, "modo": "sin_camino_omni", "ms": 57.2}
+22:46:50.15 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+22:46:50.56 PLANLOCAL {"holgura": -0.131, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.503, "modo": "sin_camino_omni", "ms": 73.3}
+22:46:50.57 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:50.72 PLANLOCAL {"holgura": -0.063, "motivo": "ok", "largo": 0.72, "giro": 90.0, "puede_girar": false, "dist_meta": 0.594, "modo": "cerca", "ms": 32.6}
+22:46:50.86 PLANLOCAL {"holgura": -0.003, "motivo": "bloqueado", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.617, "modo": "sin_camino_omni", "ms": 71.7}
+22:46:50.86 ROS-WARN  [go2_planlocal] planlocal: quieto (bloqueado)
+22:46:50.90 GUARDIAN  {"manual": false}
+22:46:50.95 PLANLOCAL {"holgura": -0.01, "motivo": "sin_avance", "largo": 0.0, "giro": 0.0, "puede_girar": false, "dist_meta": 0.649, "modo": "sin_camino_omni", "ms": 61.7}
+22:46:50.95 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_avance)
+22:46:51.03 PLANLOCAL {"holgura": -0.014, "motivo": "ok", "largo": 0.92, "giro": 105.0, "puede_girar": true, "dist_meta": 0.655, "modo": "cerca", "ms": 37.7}
+22:46:51.44 PLANLOCAL {"holgura": 0.05, "motivo": "ok", "largo": 1.04, "giro": 90.0, "puede_girar": true, "dist_meta": 0.669, "modo": "cerca", "ms": 50.7}
+22:46:51.54 ROS-WARN  [go2_guardian] llego a la meta (a 0.23 m): quieto hasta otra meta
+22:46:51.62 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 1.04, "giro": 90.0, "puede_girar": true, "dist_meta": 0.669, "modo": "espera", "ms": 31.7}
+22:46:51.90 GUARDIAN  {"quieto_patas": true}
+22:46:52.63 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.88, "giro": 60.0, "puede_girar": true, "dist_meta": 0.653, "modo": "omni", "giro_rumbo": 0.0, "ms": 34.7}
+22:46:56.74 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:47:06.83 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:47:16.94 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:47:27.14 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:47:37.24 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:47:47.34 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:47:57.53 ROS-WARN  [go2_planlocal] TRABADO 5 s: no encuentro lugar para girar a menos de 1.0 m (derecho adelante ni atras)
+22:48:03.50 ROS-WARN  [go2_guardian] ACOSTADO: no camina hasta 'levantar' (L1+TRIANGULO o go2v2 levantar)
+22:48:03.90 GUARDIAN  {"acostado": true, "slam_dudoso": true}
+22:48:03.92 ROS-WARN  [go2_mapa] mapa: nube salteada (golpe / SLAM dudoso): 1 hasta ahora
+22:48:04.40 GUARDIAN  {"quieto_patas": false}
+22:48:04.84 ROS-INFO  [go2_patas] altura del cuerpo 0.22 m: ECHADO -> pose del SLAM congelada
+22:48:04.87 ROS-WARN  [laserMapping] go2: perro echado / levantandose: pose congelada en (-0.11, -0.00)
+22:48:05.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:05.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:06.90 GUARDIAN  {"quieto_patas": true}
+22:48:15.73 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:16.16 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:24.44 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:24.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:24.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:26.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:48:29.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.0 s
+22:48:30.15 ROS-ERROR [go2_sensores] el reloj del perro SALTO (5.9 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+22:48:30.15 ROS-WARN  [laserMapping] go2: 5.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:30.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:30.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:31.12 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:35.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:35.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:35.72 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:35.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:35.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:38.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:38.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:39.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:48:41.54 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:41.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:41.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:42.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:42.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:43.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+22:48:45.09 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:45.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:45.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:45.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:45.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:46.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:48:48.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.1 s
+22:48:48.67 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:48.69 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:48.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:49.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:49.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:51.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.7 s
+22:48:52.09 ROS-WARN  [laserMapping] go2: 3.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:52.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:52.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:53.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:53.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:54.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:48:56.29 ROS-WARN  [laserMapping] go2: 3.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:48:56.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:48:56.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:48:57.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:48:57.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:48:58.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:49:00.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.8 s
+22:49:03.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 6.8 s
+22:49:04.21 ROS-WARN  [laserMapping] go2: 7.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:04.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:04.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:06.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:06.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:07.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:49:08.53 ROS-WARN  [laserMapping] go2: 2.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:08.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:08.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:11.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:11.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:12.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:49:14.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.7 s
+22:49:16.36 ROS-WARN  [laserMapping] go2: 5.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:16.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:16.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:18.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:18.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:19.11 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:19.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:19.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:22.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:22.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:22.50 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:22.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:22.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:23.63 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:31.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:31.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:32.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:49:34.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.1 s
+22:49:37.06 ROS-WARN  [laserMapping] go2: 5.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:37.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:37.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:38.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:38.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:38.74 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:38.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:38.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:39.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:39.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:40.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+22:49:43.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.4 s
+22:49:45.25 ROS-WARN  [laserMapping] go2: 6.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:45.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:45.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:51.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:51.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:51.21 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:51.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:51.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:54.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:54.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:54.53 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:54.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:54.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:55.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:55.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:55.70 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:55.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:55.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:58.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:58.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:58.12 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:58.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:58.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:49:58.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:49:58.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:49:59.04 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:49:59.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:49:59.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:00.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:00.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:00.22 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:00.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:00.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:01.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:01.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:02.06 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:02.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:02.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:02.54 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:04.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:04.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:04.77 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:04.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:04.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:08.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:08.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:08.09 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:08.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:08.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:08.50 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:08.99 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:09.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:09.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:10.29 ROS-WARN  [laserMapping] go2: 0.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:10.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:10.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:12.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:12.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:12.27 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:12.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:12.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:16.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:16.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:16.46 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:16.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:16.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:18.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:18.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:18.93 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:18.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:18.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:20.02 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:20.49 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:22.36 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:26.95 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:27.62 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:28.78 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:29.22 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:32.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:32.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:32.27 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:32.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:32.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:33.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:33.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:33.50 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:33.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:33.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:34.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:34.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:34.72 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:34.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:34.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:35.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:35.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:35.63 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:35.69 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:35.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:43.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:43.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:43.61 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:43.69 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:43.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:44.73 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:45.29 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:45.86 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:49.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:49.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:49.69 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:49.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:49.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:50.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:50.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:51.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:50:52.97 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:52.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:52.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:54.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:54.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:55.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:50:57.16 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:50:57.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:50:57.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:50:58.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:50:58.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:50:59.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+22:51:01.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.9 s
+22:51:04.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 6.9 s
+22:51:06.91 ROS-WARN  [laserMapping] go2: 9.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:06.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:06.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:09.35 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:09.79 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:10.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:10.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:10.84 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:10.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:10.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:16.17 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:16.57 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:17.96 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:18.40 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:19.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:19.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:19.70 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:19.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:19.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:26.34 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:26.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:26.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:27.01 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:27.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:27.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:29.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:29.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:29.51 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:29.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:29.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:31.42 ROS-WARN  [go2_sensores] el MAPA esta inclinado 6.2 grados respecto de la gravedad hace 10 s. Con el perro PARADO y quieto: go2v2 slam-reset
+22:51:32.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:32.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:32.81 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:32.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:32.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:33.65 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:34.11 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:37.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:37.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:37.99 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:38.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:38.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:38.55 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:39.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:39.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:39.44 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:39.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:39.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:45.00 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:46.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:46.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:46.29 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:46.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:46.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:46.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:46.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:47.36 ROS-WARN  [laserMapping] go2: 1.0 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:47.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:47.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:48.02 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:49.10 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:49.55 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:50.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:50.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:50.73 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:50.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:50.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:51.58 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:52.01 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:57.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:57.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:57.55 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:57.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:57.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:58.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:51:58.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:51:58.82 ROS-WARN  [laserMapping] go2: 0.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:51:58.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:51:58.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:51:59.35 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:00.25 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:01.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:01.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:01.82 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:01.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:01.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:03.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:03.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:04.15 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:04.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:04.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:05.02 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:07.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:07.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:08.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:52:11.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.6 s
+22:52:12.97 ROS-WARN  [laserMapping] go2: 6.0 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:12.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:12.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:22.74 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:23.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:23.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:23.93 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:23.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:23.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:24.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:24.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:25.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+22:52:28.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.5 s
+22:52:29.72 ROS-WARN  [laserMapping] go2: 5.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:29.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:29.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:30.80 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:31.42 ROS-WARN  [go2_sensores] el MAPA esta inclinado 8.5 grados respecto de la gravedad hace 60 s. Con el perro PARADO y quieto: go2v2 slam-reset
+22:52:35.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:35.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:36.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:52:38.51 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:38.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:38.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:40.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:40.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:40.54 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:40.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:40.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:42.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:42.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:43.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:52:45.50 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:45.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:45.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:46.02 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:46.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:46.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:47.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:52:49.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.2 s
+22:52:51.82 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:51.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:51.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:53.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:53.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:53.42 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:53.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:53.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:52:54.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:52:54.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:52:55.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.9 s
+22:52:58.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.9 s
+22:52:59.05 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:52:59.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:52:59.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:00.18 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:00.61 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:01.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:01.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:02.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:53:04.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.8 s
+22:53:06.20 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:06.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:06.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:07.34 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:07.84 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:11.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:11.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:11.81 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:11.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:11.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:13.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:13.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:13.43 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:13.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:13.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:16.96 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:17.87 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:23.24 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:26.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:26.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:27.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:53:28.97 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:28.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:28.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:29.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:29.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:30.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:53:32.46 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:32.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:32.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:36.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:36.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:37.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:53:39.57 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:39.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:39.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:40.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:40.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:42.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:53:43.76 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:43.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:43.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:45.07 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:45.52 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:47.49 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:47.90 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:57.63 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:59.09 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:59.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:53:59.14 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:53:59.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:53:59.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:53:59.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:53:59.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:01.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:54:02.77 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:02.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:02.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:06.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:06.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:06.95 ROS-WARN  [laserMapping] go2: 0.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:06.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:06.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:07.71 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:08.94 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:13.04 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:13.46 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:14.62 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:15.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:15.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:15.52 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:15.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:15.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:17.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:17.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:18.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.0 s
+22:54:20.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.0 s
+22:54:20.72 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:20.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:20.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:23.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:23.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:24.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:54:26.04 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:26.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:26.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:26.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:26.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:27.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.0 s
+22:54:29.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.0 s
+22:54:30.20 ROS-WARN  [laserMapping] go2: 3.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:30.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:30.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:31.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:31.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:32.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:54:34.42 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:34.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:34.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:35.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:35.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:36.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:54:38.03 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:38.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:38.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:39.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:39.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:40.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+22:54:42.38 ROS-WARN  [laserMapping] go2: 3.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:42.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:42.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:43.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:43.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:44.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:54:45.98 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:45.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:45.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:47.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:47.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:48.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+22:54:50.30 ROS-WARN  [laserMapping] go2: 3.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:50.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:50.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:51.05 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:51.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:51.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:52.05 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:52.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:52.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:52.92 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:53.38 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:54.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:54.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:54.50 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:54:54.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:54:54.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:54:55.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:54:55.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:54:57.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:55:00.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.0 s
+22:55:01.37 ROS-WARN  [laserMapping] go2: 5.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:01.39 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:01.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:07.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:07.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:07.43 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:07.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:07.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:07.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:07.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:08.01 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:08.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:08.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:10.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:10.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:11.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:55:13.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.8 s
+22:55:15.04 ROS-WARN  [laserMapping] go2: 5.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:15.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:15.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:16.62 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:17.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:17.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:18.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+22:55:19.27 ROS-WARN  [laserMapping] go2: 2.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:19.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:19.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:22.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:22.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:22.84 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:22.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:22.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:24.18 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:24.67 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:27.75 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:28.24 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:32.61 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:35.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:35.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:35.90 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:35.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:35.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:37.91 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:39.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:39.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:39.43 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:39.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:39.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:43.86 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:44.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:44.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:45.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:55:47.09 ROS-WARN  [laserMapping] go2: 3.1 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:47.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:47.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:47.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:55:47.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:55:49.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 2.0 s
+22:55:50.71 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:50.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:55:50.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:55:52.76 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:55:53.24 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:02.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:02.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:03.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:56:04.93 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:04.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:04.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:06.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:06.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:07.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:56:09.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.6 s
+22:56:12.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 6.6 s
+22:56:12.72 ROS-WARN  [laserMapping] go2: 6.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:12.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:12.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:13.70 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:15.08 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:15.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:15.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:16.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:56:19.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 4.3 s
+22:56:20.95 ROS-WARN  [laserMapping] go2: 5.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:20.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:20.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:22.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:22.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:23.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:56:25.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.2 s
+22:56:25.56 ROS-WARN  [laserMapping] go2: 3.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:25.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:25.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:27.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:27.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:27.75 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:27.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:27.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:28.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:28.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:29.28 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:29.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:29.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:30.19 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:30.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:31.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.8 s
+22:56:33.17 ROS-WARN  [laserMapping] go2: 3.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:33.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:33.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:33.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:33.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:34.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:56:36.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.3 s
+22:56:37.09 ROS-WARN  [laserMapping] go2: 3.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:37.19 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:37.19 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:37.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:37.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:37.99 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:38.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:38.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:38.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:38.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:39.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.4 s
+22:56:41.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.4 s
+22:56:43.57 ROS-WARN  [laserMapping] go2: 5.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:43.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:43.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:56:47.17 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:47.61 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:48.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:56:48.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:56:49.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.2 s
+22:56:51.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.2 s
+22:56:53.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.2 s
+22:56:54.22 ROS-WARN  [laserMapping] go2: 5.9 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:56:54.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:56:54.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:00.21 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:00.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:00.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:01.28 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:01.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:01.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:06.47 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:08.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:08.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:09.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:57:11.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.7 s
+22:57:13.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.7 s
+22:57:13.46 ROS-WARN  [laserMapping] go2: 5.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:13.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:13.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:14.43 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:16.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:16.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:16.85 ROS-WARN  [laserMapping] go2: 0.8 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:16.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:16.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:17.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:17.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:18.02 ROS-WARN  [laserMapping] go2: 0.7 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:18.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:18.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:19.79 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:19.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:19.85 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:19.89 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:19.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:25.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:25.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:25.64 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:25.69 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:25.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:26.75 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:32.28 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:36.59 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:36.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:36.62 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:36.69 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:36.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:37.71 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:38.16 ROS-WARN  [laserMapping] go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:41.36 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:41.83 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:42.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:42.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:42.99 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:43.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:43.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:44.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:44.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:45.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.6 s
+22:57:47.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 3.6 s
+22:57:49.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 5.6 s
+22:57:49.55 ROS-WARN  [laserMapping] go2: 5.6 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:49.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:49.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:57:54.55 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:58.89 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:57:58.89 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:57:59.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.1 s
+22:57:59.48 ROS-WARN  [laserMapping] go2: 1.0 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:57:59.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:57:59.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:03.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:03.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:03.53 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:03.59 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:03.59 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:04.39 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:04.39 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:04.48 ROS-WARN  [laserMapping] go2: 0.5 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:04.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:04.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:05.54 ROS-WARN  [laserMapping] go2: 0.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:08.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:08.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:09.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:58:11.46 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:11.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:11.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:12.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:12.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:13.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:58:15.07 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:15.09 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:15.09 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:15.99 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:15.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:16.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.0 s
+22:58:18.76 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:18.79 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:18.79 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:19.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:19.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:20.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:58:22.44 ROS-WARN  [laserMapping] go2: 3.2 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:22.49 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:22.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:23.29 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:23.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:24.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.7 s
+22:58:26.22 ROS-WARN  [laserMapping] go2: 3.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:26.29 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:26.29 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:27.69 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:27.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:28.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.3 s
+22:58:30.66 ROS-WARN  [laserMapping] go2: 3.4 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+22:58:30.69 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:30.69 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:31.49 PLANLOCAL {"motivo": "sin_pose", "holgura": 0.0}
+22:58:31.49 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_pose)
+22:58:32.26 ROS-WARN  [go2_guardian] levantando
+22:58:32.40 GUARDIAN  {"acostado": false}
+22:58:32.42 ROS-WARN  [go2_sensores] la nube del L1 no llega hace 1.5 s
+22:58:33.40 GUARDIAN  {"quieto_patas": false}
+22:58:33.92 ROS-WARN  [laserMapping] go2: 2.9 s sin nube del L1: la pose sigue con la ultima velocidad (0.00 m/s), no con el acelerometro
+22:58:33.99 PLANLOCAL {"motivo": "sin_terreno", "holgura": 0.0}
+22:58:33.99 ROS-WARN  [go2_planlocal] planlocal: quieto (sin_terreno)
+22:58:34.90 GUARDIAN  {"quieto_patas": true}
+22:58:34.98 ROS-INFO  [go2_patas] altura del cuerpo 0.32 m: de pie -> pose del SLAM libre
+22:58:35.01 ROS-WARN  [laserMapping] go2: de pie otra vez: la pose sigue desde donde quedo
+22:58:35.02 ROS-WARN  [go2_mapa_denso] la nube de Point-LIO se corto 630 s (se reinicio?): guardo el mapa de antes aparte y empiezo otro (el SLAM nuevo tiene otro origen)
+22:58:35.06 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (21 cm y 0.6 grados en 0.5 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:58:35.12 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.96, "giro": -60.0, "puede_girar": true, "dist_meta": 0.762, "modo": "omni", "giro_rumbo": 0.0, "ms": 28.8}
+22:58:35.24 ROS-WARN  [go2_mapa_denso] MAPA DENSO GUARDADO: /root/.go2_v2/mapas/denso_20261110_224338_tramo1.pcd (1883428 puntos, 11.5 x 12.9 x 2.9 m, 0.2 s). Verlo: go2v3 ver
+22:58:35.26 ROS-WARN  [go2_guardian] PARO: el SLAM se mueve con el perro QUIETO (21 cm y 0.6 grados en 0.5 s): el mapa se corre. No camino solo hasta que la pose quede firme
+22:58:35.40 GUARDIAN  {"parado_por": "el SLAM se mueve con el perro QUIETO (21 cm y 0.6 grados en 0.5 s): el mapa se corre. No camino solo hasta que la pose quede firme", "deriva": "el SLAM se mueve con el perro QUIETO (21 cm y 0.6 grados en 0.5 s): el mapa se corre. No camino solo hasta que la pose quede firme"}
+22:58:35.76 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.723, "modo": "sin_camino_omni", "ms": 63.5}
+22:58:35.82 PLANLOCAL {"holgura": 0.3, "motivo": "ok", "largo": 0.76, "giro": -135.0, "puede_girar": true, "dist_meta": 0.717, "modo": "espera", "ms": 23.6}
+22:58:36.63 FIN       cierre

@@ -1,0 +1,13 @@
+# probar_giro Sun Nov  1 08:09:44 PM -05 2026
+=== giro_20261101_170757 | como_ahora | rviz:=false calib_perro:=true 
+GIRO (734 grados): el SLAM movio el centro 36 cm (termino a 9), las patas 8 cm; el SLAM giro -6.7 % contra la IMU del cuerpo (IMU L1/cuerpo +1.7 %); circulo del L1 45 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 1.7 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 0; errores: 1)
+=== giro_20261101_170757 | no_mapear_al_girar | rviz:=false calib_perro:=true mapa_al_girar:=false
+GIRO (734 grados): el SLAM movio el centro 23787 cm (termino a 9585), las patas 8 cm; el SLAM giro -41.9 % contra la IMU del cuerpo (IMU L1/cuerpo +1.7 %); circulo del L1 8821 cm; patas a FAST-LIO 98 % -> la IMU del L1 mide el giro 1.7 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 1; errores: 1)
+=== giro_20261101_170757 | no_mapear_al_girar+patas_fuertes | rviz:=false calib_perro:=true mapa_al_girar:=false vel_sigma0:=0.02 vel_k:=0.05
+GIRO (734 grados): el SLAM movio el centro 28543 cm (termino a 2605), las patas 8 cm; el SLAM giro -48.1 % contra la IMU del cuerpo (IMU L1/cuerpo +1.7 %); circulo del L1 21122 cm; patas a FAST-LIO 98 % -> la IMU del L1 mide el giro 1.7 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 1; errores: 1)
+=== giro_20261101_170757 | patas_fuertes | rviz:=false calib_perro:=true vel_sigma0:=0.02 vel_k:=0.05
+GIRO (734 grados): el SLAM movio el centro 24 cm (termino a 13), las patas 8 cm; el SLAM giro -6.7 % contra la IMU del cuerpo (IMU L1/cuerpo +1.8 %); circulo del L1 40 cm; patas a FAST-LIO 100 % -> la IMU del L1 mide el giro 1.7 % MAS que la del cuerpo: el rumbo del SLAM se corre al girar
+    (cortes 'no coinciden': 0; errores: 1)

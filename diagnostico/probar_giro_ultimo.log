@@ -1,0 +1,117 @@
+[1;32mreprocesando go2_20261104_224843 (rviz:=false calib_perro:=true odom:=false) a x1.0: mira el mapa en RViz. Resultado en /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true_odom-false[0m
+[0m[INFO] [1793862548.243860431] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_224843/go2_20261104_224843_0.db3' for READ_ONLY.[0m
+[0m[INFO] [1793862548.243921564] [rosbag2_player]: Set rate to 1[0m
+[0m[INFO] [1793862548.247409943] [rosbag2_player]: Adding keyboard callbacks.[0m
+[0m[INFO] [1793862548.247443592] [rosbag2_player]: Press SPACE for Pause/Resume[0m
+[0m[INFO] [1793862548.247456210] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message[0m
+[0m[INFO] [1793862548.247466485] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%[0m
+[0m[INFO] [1793862548.247475385] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%[0m
+[0m[INFO] [1793862548.247780908] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_224843/go2_20261104_224843_0.db3' for READ_ONLY.[0m
+
+--- avisos del SLAM:
+[sensores-1] [ERROR] [1793862538.580766963] [go2_sensores]: rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+--- autocalibracion (de esta grabacion):
+escala_x: 1.066677
+escala_x_rms: 0.087230
+escala_y: 1.005505
+escala_y_rms: 0.000000
+escala_w: 1.135708
+escala_w_rms: 0.124598
+atraso_cuerpo_s: 0.001680
+fecha: 2026-11-05_07:10:14
+rot_imu: [0.557263, 0.822773, -0.111817, -0.820596, 0.525143, -0.225493, -0.126810, 0.217415, 0.967807]
+montaje: [0.999997, 0.000083, 0.002614, -0.000036, 0.999840, -0.017890, -0.002615, 0.017890, 0.999837]
+fecha: 2026-11-05_07:09:50
+[1;32mlisto: /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true_odom-false  (mapa_ultimo.pcd, tray/, launch.log). Avisale a Claude[0m
+[1;33mel MAPA HD de este reproceso: go2v2 mapa-hd go2_20261104_224843_rviz-false_calib_perro-true_odom-false[0m
+[1;33mmientras corre, en otra terminal: 'go2v2 autocalib' muestra la calibracion. Para usar la de esta grabacion en el perro: go2v2 autocalib usar go2_20261104_224843_rviz-false_calib_perro-true_odom-false[0m
+[1;32mreprocesando go2_20261104_224843 (rviz:=false calib_perro:=true) a x1.0: mira el mapa en RViz. Resultado en /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true[0m
+[0m[INFO] [1793862629.985620071] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_224843/go2_20261104_224843_0.db3' for READ_ONLY.[0m
+[0m[INFO] [1793862629.985694248] [rosbag2_player]: Set rate to 1[0m
+[0m[INFO] [1793862629.989392496] [rosbag2_player]: Adding keyboard callbacks.[0m
+[0m[INFO] [1793862629.989474512] [rosbag2_player]: Press SPACE for Pause/Resume[0m
+[0m[INFO] [1793862629.989488120] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message[0m
+[0m[INFO] [1793862629.989501403] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%[0m
+[0m[INFO] [1793862629.989510604] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%[0m
+[0m[INFO] [1793862629.989805507] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_224843/go2_20261104_224843_0.db3' for READ_ONLY.[0m
+
+--- avisos del SLAM:
+[sensores-1] [ERROR] [1793862620.446264077] [go2_sensores]: rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+--- autocalibracion (de esta grabacion):
+escala_x: 1.097248
+escala_x_rms: 0.116892
+escala_y: 1.005899
+escala_y_rms: 0.007601
+escala_w: 1.082574
+escala_w_rms: 0.104326
+atraso_cuerpo_s: 0.001680
+fecha: 2026-11-05_07:11:36
+rot_imu: [0.559943, 0.820978, -0.111618, -0.818957, 0.528007, -0.224763, -0.125590, 0.217264, 0.968000]
+montaje: [0.999997, 0.000083, 0.002614, -0.000036, 0.999840, -0.017890, -0.002615, 0.017890, 0.999837]
+fecha: 2026-11-05_07:11:11
+[1;32mlisto: /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true  (mapa_ultimo.pcd, tray/, launch.log). Avisale a Claude[0m
+[1;33mel MAPA HD de este reproceso: go2v2 mapa-hd go2_20261104_224843_rviz-false_calib_perro-true[0m
+[1;33mmientras corre, en otra terminal: 'go2v2 autocalib' muestra la calibracion. Para usar la de esta grabacion en el perro: go2v2 autocalib usar go2_20261104_224843_rviz-false_calib_perro-true[0m
+[1;32mreprocesando go2_20261104_224843 (rviz:=false calib_perro:=true odom_xy:=0.005 odom_yaw:=0.1) a x1.0: mira el mapa en RViz. Resultado en /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true_odom_xy-0.005_odom_yaw-0.1[0m
+[0m[INFO] [1793862711.766511195] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_224843/go2_20261104_224843_0.db3' for READ_ONLY.[0m
+[0m[INFO] [1793862711.766566070] [rosbag2_player]: Set rate to 1[0m
+[0m[INFO] [1793862711.770420615] [rosbag2_player]: Adding keyboard callbacks.[0m
+[0m[INFO] [1793862711.770451689] [rosbag2_player]: Press SPACE for Pause/Resume[0m
+[0m[INFO] [1793862711.770459719] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message[0m
+[0m[INFO] [1793862711.770466381] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%[0m
+[0m[INFO] [1793862711.770473997] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%[0m
+[0m[INFO] [1793862711.770804793] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_224843/go2_20261104_224843_0.db3' for READ_ONLY.[0m
+
+--- avisos del SLAM:
+[sensores-1] [ERROR] [1793862702.156396458] [go2_sensores]: rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+--- autocalibracion (de esta grabacion):
+escala_x: 1.064147
+escala_x_rms: 0.059695
+escala_y: 1.009860
+escala_y_rms: 0.100159
+escala_w: 1.005559
+escala_w_rms: 0.035318
+atraso_cuerpo_s: 0.001680
+fecha: 2026-11-05_07:12:57
+rot_imu: [0.559732, 0.821156, -0.111373, -0.818982, 0.527671, -0.225461, -0.126370, 0.217410, 0.967865]
+montaje: [0.999997, 0.000083, 0.002614, -0.000036, 0.999840, -0.017890, -0.002615, 0.017890, 0.999837]
+fecha: 2026-11-05_07:12:34
+[1;32mlisto: /home/korhan/.go2_v2/reproceso/go2_20261104_224843_rviz-false_calib_perro-true_odom_xy-0.005_odom_yaw-0.1  (mapa_ultimo.pcd, tray/, launch.log). Avisale a Claude[0m
+[1;33mel MAPA HD de este reproceso: go2v2 mapa-hd go2_20261104_224843_rviz-false_calib_perro-true_odom_xy-0.005_odom_yaw-0.1[0m
+[1;33mmientras corre, en otra terminal: 'go2v2 autocalib' muestra la calibracion. Para usar la de esta grabacion en el perro: go2v2 autocalib usar go2_20261104_224843_rviz-false_calib_perro-true_odom_xy-0.005_odom_yaw-0.1[0m
+[1;32mreprocesando go2_20261104_210856 (rviz:=false calib_perro:=true odom:=false) a x1.0: mira el mapa en RViz. Resultado en /home/korhan/.go2_v2/reproceso/go2_20261104_210856_rviz-false_calib_perro-true_odom-false[0m
+[0m[INFO] [1793862793.757126944] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_210856/go2_20261104_210856_0.db3' for READ_ONLY.[0m
+[0m[INFO] [1793862793.757192532] [rosbag2_player]: Set rate to 1[0m
+[0m[INFO] [1793862793.761116512] [rosbag2_player]: Adding keyboard callbacks.[0m
+[0m[INFO] [1793862793.761146954] [rosbag2_player]: Press SPACE for Pause/Resume[0m
+[0m[INFO] [1793862793.761161477] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message[0m
+[0m[INFO] [1793862793.761173498] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%[0m
+[0m[INFO] [1793862793.761185024] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%[0m
+[0m[INFO] [1793862793.761496222] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_210856/go2_20261104_210856_0.db3' for READ_ONLY.[0m
+
+--- avisos del SLAM:
+[sensores-1] [ERROR] [1793862784.112004042] [go2_sensores]: rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+[fastlio_mapping-3] [WARN] [1793862856.320836127] [laserMapping]: go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+[fastlio_mapping-3] [WARN] [1793862856.460906047] [laserMapping]: go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+--- autocalibracion (de esta grabacion):
+[1;32mlisto: /home/korhan/.go2_v2/reproceso/go2_20261104_210856_rviz-false_calib_perro-true_odom-false  (mapa_ultimo.pcd, tray/, launch.log). Avisale a Claude[0m
+[1;33mel MAPA HD de este reproceso: go2v2 mapa-hd go2_20261104_210856_rviz-false_calib_perro-true_odom-false[0m
+[1;33mmientras corre, en otra terminal: 'go2v2 autocalib' muestra la calibracion. Para usar la de esta grabacion en el perro: go2v2 autocalib usar go2_20261104_210856_rviz-false_calib_perro-true_odom-false[0m
+[1;32mreprocesando go2_20261104_210856 (rviz:=false calib_perro:=true) a x1.0: mira el mapa en RViz. Resultado en /home/korhan/.go2_v2/reproceso/go2_20261104_210856_rviz-false_calib_perro-true[0m
+[0m[INFO] [1793862875.456405968] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_210856/go2_20261104_210856_0.db3' for READ_ONLY.[0m
+[0m[INFO] [1793862875.456461666] [rosbag2_player]: Set rate to 1[0m
+[0m[INFO] [1793862875.460479094] [rosbag2_player]: Adding keyboard callbacks.[0m
+[0m[INFO] [1793862875.460511651] [rosbag2_player]: Press SPACE for Pause/Resume[0m
+[0m[INFO] [1793862875.460525010] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message[0m
+[0m[INFO] [1793862875.460534428] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%[0m
+[0m[INFO] [1793862875.460542243] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%[0m
+[0m[INFO] [1793862875.460904811] [rosbag2_storage]: Opened database '/root/.go2_v2/bags/go2_20261104_210856/go2_20261104_210856_0.db3' for READ_ONLY.[0m
+
+--- avisos del SLAM:
+[sensores-1] [ERROR] [1793862865.863985396] [go2_sensores]: rango del L1: DESCARTO de /root/.go2_v2/calib_lidar.yaml 118 cm -18.1 (no creible: el L1 no se equivoca tanto; medido contra otra cosa?). Se borra del archivo con la proxima L de calibrar-ancho
+[fastlio_mapping-3] [WARN] [1793862938.120515345] [laserMapping]: go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+[fastlio_mapping-3] [WARN] [1793862938.260506979] [laserMapping]: go2: 0.3 s sin nube del L1: la pose sigue con velocidad cero (quieto) (0.00 m/s), no con el acelerometro
+--- autocalibracion (de esta grabacion):
+[1;32mlisto: /home/korhan/.go2_v2/reproceso/go2_20261104_210856_rviz-false_calib_perro-true  (mapa_ultimo.pcd, tray/, launch.log). Avisale a Claude[0m
+[1;33mel MAPA HD de este reproceso: go2v2 mapa-hd go2_20261104_210856_rviz-false_calib_perro-true[0m
+[1;33mmientras corre, en otra terminal: 'go2v2 autocalib' muestra la calibracion. Para usar la de esta grabacion en el perro: go2v2 autocalib usar go2_20261104_210856_rviz-false_calib_perro-true[0m

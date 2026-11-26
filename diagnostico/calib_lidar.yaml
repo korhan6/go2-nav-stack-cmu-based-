@@ -1,0 +1,13 @@
+# go2v2 calibrar-lidar, 2026-10-31 05:06
+# lo aplica go2_sensores al lanzar: p_body = R(montaje) R_nominal p_L1; rango corregido por el sesgo
+# borrar este archivo = sin correccion (como antes)
+montaje_roll_grados: -0.411
+montaje_pitch_grados: 0.583
+montaje_yaw_grados: -0.002
+rango_sesgo_m: 0.0000
+# vistas: 4
+# pendiente_piso_grados: 0.23
+# residuo_grados: 0.154
+# alto_L1_m: 0.365
+# ruido_sueltos_por_nube: 0.1
+# bajo_piso_por_nube: 100.1

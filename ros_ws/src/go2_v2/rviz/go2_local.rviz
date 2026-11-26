@@ -1,3 +1,4 @@
+# 30/10 noche: la camara SIGUE al perro (Target Frame vehicle). + Grilla1m y RegScan (gris: lo que ve el L1 ahora). Layout de ventana el de siempre.
 # Generado de la config de CMU (autonomy_stack_go2 @ 43d5f54) + el modelo del Go2 (display 'Go2')
 Panels:
 - Class: rviz_common/Displays
@@ -28,6 +29,24 @@ Panels:
 Visualization Manager:
   Class: ''
   Displays:
+  - Alpha: 0.5
+    Cell Size: 1
+    Class: rviz_default_plugins/Grid
+    Color: 90; 90; 90
+    Enabled: true
+    Line Style:
+      Line Width: 0.029999999329447746
+      Value: Lines
+    Name: Grilla1m
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: -0.3499999940395355
+    Plane: XY
+    Plane Cell Count: 30
+    Reference Frame: map
+    Value: true
   - Class: rviz_default_plugins/Axes
     Enabled: true
     Length: 1
@@ -61,35 +80,7 @@ Visualization Manager:
     Update Interval: 0
     Value: true
     Visual Enabled: true
-  - Class: rviz_default_plugins/Image
-    Enabled: true
-    Max Value: 1
-    Median window: 5
-    Min Value: 0
-    Name: Image
-    Normalize Range: true
-    Topic:
-      Depth: 5
-      Durability Policy: Volatile
-      History Policy: Keep Last
-      Reliability Policy: Reliable
-      Value: /camera/image/raw
-    Value: true
-  - Class: rviz_default_plugins/Image
-    Enabled: true
-    Max Value: 1
-    Median window: 5
-    Min Value: 0
-    Name: SemanticImage
-    Normalize Range: true
-    Topic:
-      Depth: 5
-      Durability Policy: Volatile
-      History Policy: Keep Last
-      Reliability Policy: Reliable
-      Value: /camera/semantic_image/raw
-    Value: true
-  - Alpha: 0.10000000149011612
+  - Alpha: 0.6000000238418579
     Autocompute Intensity Bounds: true
     Autocompute Value Bounds:
       Max Value: 0.9582680463790894
@@ -98,9 +89,9 @@ Visualization Manager:
     Axis: Z
     Channel Name: intensity
     Class: rviz_default_plugins/PointCloud2
-    Color: 255; 255; 255
+    Color: 170; 170; 170
     Color Transformer: FlatColor
-    Decay Time: 10
+    Decay Time: 0
     Enabled: true
     Invert Rainbow: false
     Max Color: 255; 255; 255
@@ -110,7 +101,7 @@ Visualization Manager:
     Name: RegScan
     Position Transformer: XYZ
     Selectable: true
-    Size (Pixels): 2
+    Size (Pixels): 1
     Size (m): 0.05000000074505806
     Style: Points
     Topic:
@@ -123,11 +114,11 @@ Visualization Manager:
     Use Fixed Frame: true
     Use rainbow: true
     Value: true
-  - Alpha: 0.6000000238418579
+  - Alpha: 1
     Autocompute Intensity Bounds: true
     Autocompute Value Bounds:
-      Max Value: 2
-      Min Value: -0.5
+      Max Value: 1.6
+      Min Value: -0.3
       Value: false
     Axis: Z
     Channel Name: intensity
@@ -137,15 +128,15 @@ Visualization Manager:
     Decay Time: 0
     Enabled: true
     Invert Rainbow: false
-    Max Color: 255; 255; 255
+    Max Color: 0; 255; 140
     Max Intensity: 0
-    Min Color: 0; 0; 0
+    Min Color: 0; 90; 255
     Min Intensity: 0
     Name: Mapa
     Position Transformer: XYZ
     Selectable: false
     Size (Pixels): 2
-    Size (m): 0.05000000074505806
+    Size (m): 0.05
     Style: Points
     Topic:
       Depth: 1
@@ -153,9 +144,9 @@ Visualization Manager:
       Filter size: 10
       History Policy: Keep Last
       Reliability Policy: Reliable
-      Value: /go2/mapa
+      Value: /go2/mapa_paredes
     Use Fixed Frame: true
-    Use rainbow: true
+    Use rainbow: false
     Value: true
   - Alpha: 0.20000000298023224
     Autocompute Intensity Bounds: true
@@ -319,7 +310,7 @@ Visualization Manager:
     Class: rviz_default_plugins/Map
     Color Scheme: map
     Draw Behind: true
-    Enabled: true
+    Enabled: false
     Name: MapaRutas
     Topic:
       Depth: 1
@@ -337,6 +328,40 @@ Visualization Manager:
     Use Timestamp: false
     Value: true
   - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
+      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/PointCloud2
+    Color: 255; 170; 0
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 0
+    Min Color: 0; 0; 0
+    Min Intensity: 0
+    Name: Fronteras
+    Position Transformer: XYZ
+    Selectable: true
+    Size (Pixels): 3
+    Size (m): 0.15000000596046448
+    Style: Flat Squares
+    Topic:
+      Depth: 2
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /go2/fronteras
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
     Autocompute Intensity Bounds: false
     Autocompute Value Bounds:
       Max Value: 10
@@ -348,7 +373,7 @@ Visualization Manager:
     Color: 0; 170; 255
     Color Transformer: Intensity
     Decay Time: 0
-    Enabled: true
+    Enabled: false
     Invert Rainbow: false
     Max Color: 255; 255; 255
     Max Intensity: 6
@@ -397,7 +422,7 @@ Visualization Manager:
     Color: 255; 255; 255
     Color Transformer: FlatColor
     Decay Time: 0
-    Enabled: true
+    Enabled: false
     Invert Rainbow: false
     Max Color: 255; 255; 255
     Max Intensity: 0
@@ -490,7 +515,7 @@ Visualization Manager:
   - Alpha: 1
     Class: rviz_default_plugins/Polygon
     Color: 0; 255; 0
-    Enabled: true
+    Enabled: false
     Name: Boundary
     Topic:
       Depth: 5
@@ -508,6 +533,16 @@ Visualization Manager:
   Name: root
   Tools:
   - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.06853891909122467
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /initialpose
   - Class: waypoint_rviz_plugin/WaypointTool
     Topic:
       Depth: 5
@@ -522,23 +557,23 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 25.188352584838867
+      Distance: 9
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 3.2433247566223145
-        Y: -4.5043487548828125
-        Z: 0.8352981805801392
+        X: 0
+        Y: 0
+        Z: 0
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.5697963237762451
-      Target Frame: map
+      Pitch: 1.1
+      Target Frame: vehicle
       Value: Orbit (rviz_default_plugins)
       Yaw: 3.1404104232788086
     Saved: null

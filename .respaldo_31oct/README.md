@@ -1,0 +1,429 @@
+# Go2 v2 — stack de CMU en Docker
+
+## 31/10: el SLAM ya no salta en un hueco de la nube; bajadas y bordes falsos fuera
+
+Lo que mostraron `go2v2 que-ve` y el log del perro, y lo que se cambio:
+
+- **"El SLAM salto 2.35 m"** (y 1.09 m) con el perro quieto: justo antes, **"la nube del L1 no llega hace 1.3 s"**.
+  Cuando la nube vuelve, FAST-LIO integra la IMU sola todo el hueco de una vez; 1-2 grados de error en la vertical son
+  0.2-0.4 m/s2 de mas: **metros en 3 s**. Simulado (`pruebas/sim_hueco_fastlio.py`, FAST-LIO de verdad, 3 s sin nube):
+  quieto **205 cm -> 1 cm**, caminando **270 cm -> 1 cm**. Ahora en un hueco la pose sigue a velocidad constante (cero
+  quieto, la de las patas caminando) y el giro con el giroscopio. `go2.hueco` en `config/fastlio_l1.yaml`.
+  **Necesita `go2v2 instalar`** (recompila FAST-LIO; baja el codigo de GitHub).
+- **"bajada a 0.96-1.6 m, 2 escalones de ~13 cm"** en la sala (y eso bloquea 1.8 x 1.9 m delante: no avanza): desde
+  36 cm de alto los escalones de una escalera que baja estan **tapados por el borde** (con el borde a 1 m no se ve
+  ninguno). Lo que se veia eran **imagenes espejo** en el porcelanato de lo de abajo de un sillon o una cama (13 y 26 cm),
+  pegadas a donde termina el piso. Ahora una bajada tiene que ser visible (fuera de la sombra del borde) y, si en la
+  misma celda se ve el piso del perro, lo de abajo es reflejo. Una escalera de verdad se detecta con el borde a menos
+  de ~0.6 m (antes de eso frena el "sin datos" del hueco). Parametros `sombra` y `espejo` de go2_terreno.
+- **Bordes sueltos** salpicados a 1.5-2.5 m (celdas con 2-3 puntos): una celda de borde sin ninguna vecina de borde y
+  con menos de 6 puntos ya no es obstaculo (`borde_solo_min`). Una caja o un muro de verdad siguen.
+- `go2v2 diagnostico` ahora guarda tambien la CPU de la laptop cada 5 s (`cpu.txt`): los huecos de la nube pueden ser
+  la laptop a full.
+
+## 30/10 noche: ubicarse en el mapa por las paredes, calibrar el L1, ver por que frena
+
+**Lo que pasaba y por que** (simulado con FAST-LIO de verdad; `pruebas/sim_giro_fastlio.py`, `sim_ubicar_fastlio.py`):
+
+- **"Solo con rotar el cuerpo se corre en RViz"**: en un pasillo, o con una sola pared a la vista, el lidar NO ve el
+  avance a lo largo. Girando en el sitio la pose se iba 50 cm; moviendo el cuerpo con las patas quietas, 40 cm. Y si el
+  L1 esta montado **3 grados** distinto de lo que dice el URDF (tolerancia normal), **3 metros**. En una pieza cerrada
+  nada de esto pasa (1 cm): por eso a veces si y a veces no.
+- **"Algo a 2 m y ya se reniega"**: en un **piso brillante** (porcelanato, encerado) el L1 ve reflejos: puntos sueltos
+  por DEBAJO del piso. go2_terreno tomaba ese punto como el "piso" de su celda: el piso de verdad salia "alto"
+  (obstaculo) y las celdas de al lado como BORDE. Con 5 reflejos a 1.3-2.5 m: **103 puntos de pared que no existe**
+  delante del perro. Ahora: 0. No es la unica causa posible: `go2v2 que-ve` dice cual es (abajo).
+- **El mapa se ensuciaba con cualquier deriva** porque se arma mientras camina. Lo "industrial" (como la app de
+  Unitree): mapear una vez, guardar, y despues solo **ubicarse** en ese mapa, que ya no se toca.
+
+| | antes | ahora |
+|---|---|---|
+| Velocidad de las patas | solo "quieto" (ZUPT) | **tambien caminando y girando** (`/go2/vel_patas` -> FAST-LIO) |
+| Giro 180 en un pasillo | 50 cm (3 m con el L1 torcido 3 grados) | **5 cm** (23 cm torcido; ~0 calibrado) |
+| Mover el cuerpo quieto (pasillo) | 40 cm | **6 cm** |
+| Montaje del L1 | el del URDF, sin revisar | **`go2v2 calibrar-lidar`**: piso vs gravedad, girando el perro; se aplica solo |
+| Distancias del L1 | sin revisar | contra tu cinta (ancho entre paredes o una pared) |
+| Piso brillante | reflejos = paredes falsas a 1-2 m | el piso de cada celda necesita apoyo (otro punto a < 4 cm) |
+| Mapa guardado | habia que arrancar en el MISMO lugar | **se ubica solo mirando las paredes**, en cualquier lugar; el mapa queda **congelado** |
+| Lo levantan y lo dejan en otro lado | mapa doble | `perdido` en ~3 s (el guardian no lo deja caminar) y **`go2v2 ubicar`** lo encuentra |
+| "Por que no avanza" | adivinar | **`go2v2 que-ve`**: lo que hay delante y que regla lo frena, en vivo, con foto |
+
+Simulado de punta a punta (FAST-LIO + go2_ubicar de verdad, casa de 9 x 7 m): arranca a 6 m del origen del mapa
+mirando para otro lado -> **ubicado en 4 s, error 0.1 cm**; gira 120 grados -> 0.1 cm; lo "secuestran" a otra pieza ->
+`perdido` -> `go2v2 ubicar` -> 0.3 cm. Busqueda global en la casa: 0.3-0.5 s.
+
+**Como usarlo** (una vez: `go2v2 instalar`, recompila FAST-LIO con las patas y el mapa previo):
+
+```bash
+# 1) CALIBRAR el L1 (una vez, o si lo golpeaste). Con la v2 lanzada, perro de pie en una pieza:
+go2v2 calibrar-lidar                # te pide girarlo 3 veces ~90 grados con el control y medir una pared con cinta
+go2v2 calibrar-lidar ancho=2.43     # o ya con el ancho medido entre dos paredes paralelas
+#    guarda ~/.go2_v2/calib_lidar.yaml -> relanzar (go2v2 detener; go2v2 lanzar) y correrlo otra vez: ~0
+# 2) MAPEAR la casa una vez, con calma (manejando o 'go2v2 explorar'), y guardar:
+go2v2 mapa
+# 3) De ahi en adelante, LOCALIZACION en ese mapa (perro parado y quieto al lanzar; en cualquier lugar de la casa):
+go2v2 lanzar mapa:=ultimo           # mapa_fijo:=false = suma las piezas nuevas que vea
+go2v2 ubicar                        # si lo moviste con todo apagado y no se ubico, o si dice 'perdido'
+#    o en RViz: boton '2D Pose Estimate' -> flecha donde esta el perro y hacia donde mira
+# 4) Si frena sin razon:
+go2v2 que-ve                        # 'f' + Enter = foto desde arriba; al salir copia todo a ~/go2v2/diagnostico
+```
+
+En `go2v2 estado`: `/go2/ubicar_estado` (modo `ubicado`/`dudoso`/`perdido`, `coincide` = fraccion de lo que ve que cae
+sobre las paredes del mapa: sano 0.6-0.9), `/go2/fastlio_estado` (`vel_patas` subiendo al caminar, `ubicado`,
+`congelado`), `/go2/patas_estado` (`vel_cuerpo`).
+
+Archivos nuevos: `go2_v2/localizar.py` + `ubicar_nodo.py` (go2_ubicar), `calib_lidar.py` + `calibrar_lidar_nodo.py`,
+`que_ve.py`; FAST-LIO: velocidad de las patas, mapa previo congelado, pose inicial (`docker/fastlio/go2_fastlio.patch`).
+Pruebas: `prueba_localizar.py`, `prueba_calib_lidar.py`, `prueba_que_ve.py`, `prueba_terreno.py` (reflejos),
+`prueba_guardian.py` (ubicacion), `sim_giro_fastlio.py --mundo pasillo [--sin-vel] [--montaje 0,3]`,
+`sim_ubicar_fastlio.py` (los dos ultimos con ROS + FAST-LIO).
+
+## 30/10: SLAM nuevo (FAST-LIO2 + patas) y arreglos del giro
+
+**Lo que fallaba** (empujon -> el perro quieto pero el mapa corriendose; "no paso" girando cuando si pasaba):
+
+- **Point-LIO nunca vio la aceleracion de verdad.** CMU le pone la aceleracion en cero y go2_sensores la cambiaba por
+  la gravedad. Asi el SLAM solo sabe la velocidad por el lidar: despues de un empujon, frente a una pared o en un
+  pasillo, nada le dice que el perro paro y la pose se sigue corriendo (la raya en RViz).
+- **La "IMU del L1 girada 57 grados" era un error de tiempos.** Se comparaban las dos IMU por hora de LLEGADA a la
+  laptop; un atraso de 40-60 ms entre ellas inventa una rotacion de ese tamaño alrededor del eje vertical (probado en
+  `pruebas/prueba_patas.py`). Ya no se usa (`~/.go2_v2/imu_rot.yaml` se puede borrar).
+- **El guardian paraba giros buenos** ("gira en el sitio hace 6 s ... no ve camino libre"): cerca de la meta un giro de
+  180 grados tarda mas de 6 s, y despues no se soltaba nunca (ni con una meta nueva).
+- **El planificador tomaba 1-2 puntos sueltos del L1 como pared**: con dos en las diagonales del perro no lo dejaba girar.
+- Con el SLAM corrido, las **pisadas borraban paredes reales** (5 min) y el **mapa 3D se embarraba para siempre**.
+
+**Lo nuevo:**
+
+| | antes | ahora |
+|---|---|---|
+| SLAM | Point-LIO, aceleracion en cero / solo gravedad | **FAST-LIO2** con la IMU **real del cuerpo** del Go2 (`slam:=pointlio` = antes) |
+| Perro quieto | nada | **go2_patas**: las patas + IMU dicen "quieto" -> FAST-LIO pone la velocidad en 0 (**ZUPT**) |
+| Mapa | se sumaba todo | solo nubes sanas: ni golpes/caidas (`/go2/mapa_ok`) ni con el SLAM dudoso; 3 cm, RViz a 5 cm |
+| Relojes | desfase fijo del primer segundo | seguido (los relojes se corren ~60 ms cada 10 min); IMU del cuerpo con el tick del MCU |
+| Giro en el sitio | quieto a los 6 s, para siempre | para solo si **manda girar y no gira**; reintenta a los 5 s; una meta nueva lo suelta |
+| Deriva | nada la veia | el guardian frena si el SLAM se mueve con el perro quieto (`deriva` en `go2v2 estado`) |
+| Obstaculos | 1 punto = pared | necesita compania (3 puntos en 15 x 15 cm); pata de silla si, ruido no |
+
+Simulacion con FAST-LIO de verdad (`pruebas/sim_empujon_fastlio.py`, empujon de 35 cm y despues quieto):
+
+| mundo | caso | se corre quieto despues del empujon |
+|---|---|---|
+| pasillo (el lidar no ve el avance) | IMU sin aceleracion (lo de antes) | 2 cm/s (28 cm/s antes del empujon, y el empujon no lo vio) |
+| pasillo | FAST-LIO solo, sin las patas | 55 cm/s |
+| pasillo | **FAST-LIO + patas (ZUPT)** | **0.2-0.3 cm/s** |
+| sala (el lidar ve todo) | los tres | < 0.1 cm/s |
+
+O sea: en una pieza normal cualquiera anda; lo que lo hace firme cuando el lidar no alcanza son **las patas**.
+
+**Usar** (una vez: `go2v2 instalar`, compila FAST-LIO: unos minutos mas):
+
+```bash
+go2v2 lanzar                 # FAST-LIO + patas. Perro PARADO y quieto ~1 s al lanzar (nivela el mapa)
+go2v2 lanzar slam:=pointlio  # lo de antes
+go2v2 lanzar imu:=l1         # FAST-LIO con la IMU del L1 (ver imu_l1_vs_cuerpo abajo)
+go2v2 estado                 # /go2/patas_estado: quieto, motivo, hora (tick), imu_l1_vs_cuerpo
+                             # /go2/fastlio_estado: efectivos (puntos que encajan), zupt, saltadas, vel
+                             # /go2/guardian_estado: deriva, no_gira
+```
+
+Que mirar la primera vez: con el perro parado `quieto: true` y `zupt` subiendo; empujalo y tiene que volver a
+`quieto` en ~1 s con la pose firme (`go2v2 deriva 20`). `imu_l1_vs_cuerpo` dice el atraso real y la rotacion real
+entre la IMU del L1 y la del cuerpo (con el tiempo alineado): mandamelo.
+
+(30/10 noche: hecho: la velocidad de las patas caminando y la localizacion en un mapa guardado, arriba.) Gazebo no sirve para ver el mapa del perro real (es un simulador, no un visor): el mapa se ve en
+RViz, display **Mapa** (ahora opaco, 5 cm, color por altura).
+
+
+La v2 cambia el corazón de la navegación por el **autonomy stack de CMU para el Go2**
+([jizhang-cmu/autonomy_stack_go2](https://github.com/jizhang-cmu/autonomy_stack_go2)). Es el de los
+videos donde alguien se le cruza al perro y este lo esquiva en diagonal sin detenerse.
+
+| | v1 (Nav2 propio) | v2 (CMU) |
+|---|---|---|
+| Odometría | patas × 1.839 (escala corregida a mano) | **FAST-LIO2** con la IMU del cuerpo + patas (30/10; antes Point-LIO) |
+| Evasión | MPPI a 15 Hz + costmaps + collision_monitor | **planificador local con cientos de trayectorias precalculadas, a ~100 Hz**: elige otra en el acto, sin replanificar |
+| Rutas largas | SmacPlanner2D + BT de Nav2 | **FAR planner** (grafo de visibilidad que se arma mientras camina) |
+| Movimiento | gira y avanza | avanza, gira **y se desliza de lado** cerca de los obstáculos (omnidireccional) |
+| Le habla al perro | driver (Python) | **go2_guardian**: Move a 50 Hz y StopMove si deja de recibir órdenes por 0.25 s |
+| ROS | Jazzy, en tu PC | **Humble, dentro de Docker** (igual que en la Jetson de la mochila) |
+
+La v1 queda intacta: sigue en `~/go2nav_ws` (comando `go2`) y en la rama `claude/v1-checkpoint` del
+repo. **No corras las dos a la vez**: las dos le mandarían órdenes al perro, así que `go2v2` se niega
+a arrancar si ve la v1 corriendo.
+
+## Qué agrega go2_v2 encima de CMU
+
+- **go2_sensores**: hace la misma cuenta que el `transform_everything.py` de CMU (probada número
+  por número contra la original en `pruebas/prueba_transformacion.py`), pero vectorizada. Tarda
+  ~1–2 ms por nube; la original iba punto por punto en Python y es la "demora de más de 1 s" que
+  CMU reporta en laptops. Además, la IMU no arranca hasta conocer el desfase de relojes.
+- **go2_guardian**: es el único nodo que le habla al perro. Hace esto:
+  - Pone límites duros de velocidad.
+  - Tiene un watchdog: si el planificador se cae, StopMove en 0.25 s.
+  - **Frena si Point-LIO o el mapa de terreno dejan de llegar.** El seguidor de CMU sigue mandando
+    la última velocidad aunque Point-LIO se caiga, y el perro caminaría a ciegas.
+  - No camina mientras se está parando o echando.
+  - Maneja los estados acostar, levantar, bloquear, pausa y recuperar, desde el PS4 o por comando.
+  - Apaga la evasión de obstáculos de Unitree, que frenaba al perro.
+  - Manda un StopMove final al cerrarse con Ctrl+C.
+- **Comandos** `go2v2 ir / guardar / puntos / parar / estado`.
+- **Pruebas sin ROS** en `pruebas/`: la matemática contra la original de CMU, la lógica del
+  guardián, y los tres nodos corriendo con un ROS simulado.
+
+## Instalar (una vez)
+
+```bash
+cd ~/go2v2                 # esta carpeta
+./go2v2 instalar           # construye la imagen (15-25 min la primera vez) y deja el comando 'go2v2'
+go2v2 red                  # buffer de red grande para las nubes del L1 (pide sudo)
+go2v2 calibrar             # IMU del L1: perro DE PIE y con 1 m libre (pasitos, quieto, gira 20 s)
+```
+
+Si `docker` pide sudo: `sudo usermod -aG docker $USER` y cierra sesión (o reinicia).
+
+## Usar
+
+```bash
+go2v2 lanzar               # SLAM + evasión + rutas + RViz
+go2v2 lanzar velocidad:=0.6 ruta:=false
+```
+
+En RViz, el botón **Goalpoint** manda al perro a donde hagas clic. Si alguien se cruza, lo esquiva.
+También desde otra terminal:
+
+```bash
+go2v2 ir 3 1.5             # metros desde donde arrancó el perro (x adelante, y izquierda)
+go2v2 guardar cocina ; go2v2 ir cocina
+go2v2 parar                # deja de navegar
+go2v2 pausa                # freno de emergencia (otra vez para seguir)
+go2v2 estado               # demora, Hz, pose, estado del guardián
+```
+
+**Control PS4** (por defecto SIN evasión: manejas tú; OPTIONS cambia a CON evasión):
+
+| Botón | Qué hace |
+|---|---|
+| Stick izquierdo | Moverse: adelante / atrás / derecha / izquierda (de lado) |
+| Stick derecho | Girar |
+| CRUZ | Acostar |
+| TRIÁNGULO | Levantar |
+| CÍRCULO | Pausa (freno de emergencia; otra vez para seguir) |
+| OPTIONS | Sin evasión ↔ con evasión (mismos sticks; CMU esquiva solo) |
+| L2 sostenido | Modo autónomo (sigue la meta) |
+| R1 | Borra el mapa de terreno |
+| L1 | Borra el grafo de rutas de FAR (lo de CMU) |
+| SHARE + CUADRADO | Bloquear / desbloquear |
+| SHARE + CÍRCULO | Recuperar (RecoveryStand: se cayó o quedó raro) |
+
+**Llegada a la meta** (no hace falta exactitud): de frente la da por llegada a 50 cm del centro (~15 cm de
+la nariz); si queda al costado o atrás, a 70 cm, sin girar en el sitio. Desde 1.5 m frena en rampa y al llegar se queda quieto hasta otra
+meta (o hasta que muevas el control). Ajustes en `config/guardian.yaml` (`llegada_suave`, `frenar_desde`...).
+
+## Manejar con el teclado y armar el mapa
+
+Con `go2v2 lanzar` corriendo, en otra terminal:
+
+```bash
+go2v2 manejar              # WASD: W/Q/E con evasion, A/D girar, S atras, Z/C de lado, ESPACIO frena
+go2v2 mapa                 # guarda el mapa armado en ~/.go2_v2/mapas/mapa_FECHA.pcd (o G en el teclado)
+go2v2 mapa-borrar          # empezar el mapa de cero
+```
+
+Mantener la tecla = camina; soltarla = frena. El mapa se ve en RViz (display **Mapa**, color por altura).
+El .pcd se abre con CloudCompare u Open3D. Todavia es solo para verlo: la navegacion no lo recarga.
+
+## Armar el mapa solo (exploracion)
+
+```bash
+go2v2 explorar             # va solo a los bordes de lo que no conoce; al terminar guarda y vuelve al inicio
+go2v2 explorar parar       # cortar (tambien go2v2 parar o una meta en RViz)
+```
+
+En RViz, **Fronteras** (naranja): los bordes candidatos; la meta que eligio aparece como goal. `go2v2 estado`
+muestra bordes, visitados, salteados y minutos. Reglas (go2_v2/explorar.py):
+- solo cuenta un borde que da a algo GRANDE sin conocer (los huequitos del piso ralo del L1 no)
+- de los mejores 8 elige el de CAMINO mas corto (A*), no el mas cerca en linea recta
+- si en 20 s no se acerca (puerta cerrada, trabado, el freno de cercania), lo saltea
+- pausa (CIRCULO), acostado o frenado por el guardian: espera, no lo cuenta como trabado
+- si lo manejas con el control, se pausa; al soltarlo 3 s, retoma solo
+- termina cuando no quedan bordes o a los 15 min; guarda el mapa, vuelve a donde empezo y lo guarda otra vez
+  (para usarlo: el perro en ese mismo lugar y mirando igual, `go2v2 lanzar mapa:=ultimo`)
+
+## Esquivar (26/10: a veces se iba de frente contra una persona)
+
+Tres cosas, ninguna es "subir o bajar la resolucion" del lidar:
+
+- **Pisadas solo con fantasmas confirmados**: antes, por donde el perro ya habia caminado se borraba todo
+  lo bajo (< 70 cm) PARA SIEMPRE: si una persona se paraba ahi, sus piernas desaparecian. Ahora solo se
+  borra una celda si el cuerpo del perro estuvo encima MIENTRAS el mapa decia que habia algo (eso prueba
+  que era un fantasma). Lo que aparece despues (una persona) se ve normal.
+- **Zona ciega del lidar 0.5 -> 0.3 m** (`ciego:=0.5` vuelve a CMU): Point-LIO tiraba todo lo que estaba a
+  menos de medio metro del L1 (va en la nariz); el mapa recordaba a la persona 2 s y despues el perro
+  avanzaba. La caja que borra las propias patas ahora llega a +5 cm delante del L1 (`caja_adelante`).
+- **Freno de cercania** en el guardian (config/guardian.yaml, `freno_*`): si hay algo a menos de ~30 cm
+  (+40 cm por m/s) de la nariz, la cola o el costado hacia donde se mueve, no se mueve hacia ahi (girar y
+  alejarse si). Es aparte del planificador. No aplica manejando sin evasion. `go2v2 estado`: "freno".
+- Al girar en el sitio revisa que la cola/cabeza no barra nada (`revisar_giro:=false` vuelve a CMU).
+
+## Fantasmas del lidar
+
+**Calibrar el filtro** (una vez por lugar/perro, queda guardado en `~/.go2_v2/fantasmas.yaml`):
+
+```bash
+go2v2 calibrar-fantasmas          # con 'go2v2 lanzar' corriendo: se para, da UNA vuelta despacio (~20 s)
+go2v2 lanzar calibrar_fantasmas:=true   # o que lo haga solo al lanzar
+```
+
+Separa lo real (aparece en muchas nubes) del ruido (puntos sueltos) y elige `min_puntos` y `ventana`: el
+que mas ruido saca guardando >= 97 % de lo real. Deja ~1 m libre alrededor; mejor cerca de paredes y muebles.
+
+
+El L1 tira puntos sueltos que el planificador toma como obstaculos. Dos reglas:
+
+- **go2_fantasmas**: un punto cerca del perro se queda solo si tiene compañía en las últimas nubes (0.5 s)
+  en su vecindario de 30 cm. 28/10: **suave por defecto** (`fantasmas_min_puntos` 2: solo se va un punto
+  sin NADA alrededor). Los fantasmas venían sobre todo del domo del L1 sucio; con el domo limpio, un
+  filtro fuerte se comía paredes ralas. Si vuelven: limpia el domo; `fantasmas_min_puntos:=4` filtra
+  más; `fantasmas_calibrado:=true` usa lo de `go2v2 calibrar-fantasmas`; `filtro:=false` lo apaga.
+- **Paredes por "sin datos"** (la causa de que GIRARA sin parar): CMU pone una pared en cada cuadro de
+  20 cm entre 0.3 y 1.8 m delante del perro con menos de 10 puntos. Esa zona va pegada al perro: si
+  gira, la pared gira con el y vuelve a quedar delante. Aca solo cuenta un cuadro SIN ningun punto y
+  hasta 1 m (`terreno_min_puntos:=10 terreno_sin_datos_hasta:=1.8` vuelve a CMU). Un hueco real o
+  un piso 0.6 m mas abajo siguen frenando.
+- **Anti-giro** (guardian): si gira en el sitio mas de 6 s sin avanzar, se queda quieto y avisa
+  (`parado_por` en `go2v2 estado`). En manual (A/D del teclado, R2) no aplica.
+
+## Pasar por lugares angostos
+
+CMU revisa choques en un radio de 0.55 m x la escala del camino: con su escala minima (0.5) el perro
+necesita ~0.55 m libres. Aca baja hasta 0.45 (~0.5 m) en pasos de 0.1, solo si no hay camino mas ancho
+(`escala_min:=0.5` = CMU). FAR (rutas largas) usa un perro de 0.45 m en vez de 0.6
+(`ancho_ruta:=0.6` = CMU).
+
+Si igual queda basura: R en el teclado o R1 en el PS4 borra el mapa de terreno.
+
+## Metas, SLAM y protecciones (26/10)
+
+- **go2_metas**: metas a menos de 3 m y con la linea recta libre van DIRECTO al planificador local; el
+  resto con FAR, y al acercarse pasa a directo para llegar a la meta exacta. Si FAR pasa 4 s sin dar
+  ruta (meta en la escalera, otro piso, detras de algo cerrado) el perro se queda quieto y avisa.
+  `directo_max:=0` = todo con FAR, como CMU.
+- **`go2v2 slam-reset`**: reinicia Point-LIO (y FAR, terreno y mapa) sin relanzar todo. El perro PARADO
+  y quieto. El origen pasa a ser donde esta el perro: los puntos guardados dejan de valer.
+- El guardian frena (y dice por que en `go2v2 estado` -> `parado_por`) si:
+  - deja de llegar la nube del lidar (0.5 s) o el mapa de terreno;
+  - el SLAM salta (se mueve mas rapido de lo que el perro puede);
+  - el SLAM no coincide con el perro: girando en el sitio, el centro de giro debe quedar detras del
+    lidar (sano ~0.2 m). Si no, el mapa quedo corrido -> `go2v2 slam-reset`;
+  - el perro se acosto o se cayo: acostado el L1 mira al piso y el SLAM se pierde -> `slam-reset`;
+  - gira en el sitio mas de 6 s, o da vueltas 8 s sin alejarse 0.5 m (hasta una orden nueva).
+  En manual (teclado A/D/S/Z/C, R2 del PS4) igual se puede mover.
+- **`go2v2 diagnostico 60`**: graba lo que decide la navegacion en `~/go2v2/diagnostico` (ya achicado)
+  para revisarlo.
+- **`go2v2 deriva 20`**: con el perro quieto, cuanto se corre el SLAM.
+- Obstaculos desde 20 cm de alto (CMU: 30; el R1 acostado era invisible): `altura_obstaculo:=0.3`.
+
+## Escaleras, pisos y mapa nivelado (28/10)
+
+Lo que se encontró con la grabación `crudo_2` (subió y bajó la escalera 2 veces):
+
+- **La IMU del L1 está girada ~57° respecto del cuerpo** tal como la interpreta CMU. El eje vertical
+  coincide (por eso `go2v2 calibrar`, que gira en el piso, no lo ve), pero cabeceo y rolido quedan
+  mezclados: en la escalera Point-LIO giraba la pose para el lado equivocado (hasta 20–28°) y el mapa
+  salía chueco y los escalones "embarrados". **go2_sensores ahora mide esa rotación solo**, comparando el
+  giroscopio del L1 con el del cuerpo del Go2 mientras camina, y la guarda en `~/.go2_v2/imu_rot.yaml`
+  (se usa desde el lanzamiento siguiente; ya viene medida para tu perro). Si cambia, avisa en el log.
+- **El sesgo del giroscopio del L1** (lo que mide quieto) cambia de un día a otro: con la rotación ya bien,
+  lo que quedaba sin corregir inclinaba el mapa ~0.15°/s. Ahora se mide cada vez que el perro está quieto
+  (la IMU del cuerpo dice que no gira) y se resta. Por eso al lanzar: **perro PARADO y quieto ~2 s**.
+- **Mapa nivelado con la gravedad de verdad**: Point-LIO recibe todo el tiempo la vertical de la IMU del
+  cuerpo del Go2 (`nivelar:=gravedad`; `go2v2 lanzar` lo elige solo cuando ya está medida la rotación). Si
+  todavía no está medida: `nivelar:=inicio` (arranca nivelado y después como CMU). `nivelar:=false` = CMU.
+  `go2v2 estado` → `nivel.mapa_inclinado` (pocos grados) y `nivel.sesgo_giro`. Si el log avisa que el mapa
+  se inclinó: con el perro PARADO y quieto, `go2v2 slam-reset` (lo vuelve a nivelar).
+- **Terreno nuevo (go2_terreno)** en lugar del de CMU: los escalones de 8–22 cm se pisan, un desnivel
+  mayor es borde (obstáculo), y detecta la escalera que tiene delante: subida o bajada, distancia,
+  dirección y altura del escalón (`go2v2 escalera`). Para que cuente como escalera: dos o más escalones
+  parecidos de 12–22 cm, huellas de 18–45 cm, 40+ cm de ancho, y vista en 3 de los últimos 5 cálculos (con el
+  ruido del L1 aparecían "escaleras" de 9 cm parado en el piso). Un piso inclinado no cuenta.
+  `go2v2 lanzar terreno_cmu:=true` vuelve al de CMU.
+- **Subir**: de frente. Si el planificador va hacia una subida, el perro se alinea perpendicular a los
+  escalones y sube recto, hasta quedar horizontal arriba.
+- **Bajar**: el planificador nunca se tira de frente escalera abajo (la bajada es obstáculo para él).
+  Cuando la meta está del otro lado o más abajo (o con `go2v2 bajar-escalera`), **go2_escaleras** se
+  acerca de frente hasta 60 cm del borde, **gira 180° y baja en reversa** a 0.2 m/s, recto y centrado,
+  hasta quedar horizontal abajo. Después sigue el planificador.
+  - Las palancas del control la cortan siempre; también `go2v2 escalera-cancelar`.
+  - Se para y queda quieto si se inclina de costado más de 22°, cabecea más de 40°, tarda más de 90 s,
+    recorre más de lo esperado o no encuentra los escalones (el log dice por qué).
+  - `go2v2 lanzar v_baja:=0.15` más lento; `escaleras:=false` la apaga.
+- **Mapa de rutas (A\*) que no borra paredes**: antes una sola nube "sin pared" borraba una pared vista
+  100 veces (así "no veía ciertos muros"). Ahora cada celda acumula evidencia: una pared necesita ~1 s de
+  nubes seguidas sin ella para borrarse; una persona que se va se limpia igual de rápido.
+- **Una grilla por piso**: al subir o bajar más de 1.2 m cambia de grilla (el log dice `PISO: ...`), así
+  los mapas de cada piso no se mezclan. En RViz la escalera se ve gris.
+
+**Primera prueba en la escalera** (con alguien al lado del perro, listo para las palancas):
+
+0. Una sola vez: `go2v2 instalar` (agrega los nodos nuevos a la imagen; tarda poco).
+1. `go2v2 lanzar` con el perro parado y quieto en el piso de abajo; espera 10 s. En el log tiene que decir
+   `NIVELADO (gravedad)` y `rotada 57 grados (medida contra la IMU del cuerpo)`.
+2. Sube de frente: meta en RViz arriba de la escalera. Mira que se alinee y suba recto.
+3. Arriba, `go2v2 bajar-escalera` y una meta abajo. Tiene que acercarse al borde, girar 180° y bajar en
+   reversa. Si algo no te gusta: palancas (corta al instante).
+4. `go2v2 escalera` muestra lo que ve (tipo, distancia, escalones) y el estado de la maniobra.
+
+## Simulador (sin el perro)
+
+Usa el entorno 3D de CMU (Unity) con un robot simulado. Corre la misma navegación y el mismo
+guardián, y queda aislado del perro: usa otro dominio DDS, el 42.
+
+1. Baja el entorno de Unity de CMU: [carpeta de CMU en Google Drive](https://drive.google.com/drive/folders/1CeAA5aeXCk8Sh3ZuJR7UME6sQZFuaorf).
+2. Descomprímelo para que quede `~/.go2_v2/unity/environment/Model.x86_64`, con `map.ply` y el
+   resto al lado.
+3. Lánzalo:
+   ```bash
+   go2v2 sim                  # o: go2v2 sim ruta:=false velocidad:=0.8
+   ```
+
+Desde otra terminal funcionan `go2v2 ir / guardar / parar / pausa / estado`. El PS4 y los botones
+de RViz también.
+
+| Se prueba en el simulador | No se prueba (necesita el perro) |
+|---|---|
+| Evasión de obstáculos, rutas con FAR, modos del PS4 | Point-LIO y la nube real del L1 |
+| `go2v2 ir / guardar / puntos / parar / estado` | go2_sensores y la calibración de la IMU |
+| Guardián: pausa, acostar y bloquear frenan al robot simulado | Las posturas reales (echarse, pararse) |
+
+## Si algo no anda
+
+- **`go2v2 estado`**:
+  - `demora_ms` debería ser < 150. Si es mucho mayor, se están perdiendo nubes: corre `go2v2 red`.
+  - Si `pose` dice que no llega, Point-LIO no arrancó: revisa que haya nube (`nubes` > 0) y IMU.
+  - `parado_por` del guardián dice por qué no camina, por ejemplo "la odometría tiene 1.2 s de
+    atraso" o "no llega el mapa de terreno".
+- **"el reloj del perro SALTÓ"**: el perro se reinició con la v2 andando. Relánzala con
+  `go2v2 detener` y después `go2v2 lanzar`.
+- **El perro se va torcido o el mapa se dobla**: recalibra la IMU (`go2v2 calibrar`) y espera
+  10–20 s quieto al arrancar (CMU avisa que al inicio puede haber demora).
+- **"el MAPA está inclinado X grados"** (go2_sensores): con el perro PARADO y quieto, `go2v2 slam-reset`.
+- **El SLAM se desarma ("salto del SLAM" en el guardián) más de una vez**: prueba sin la gravedad continua,
+  `go2v2 lanzar nivelar:=inicio`, y mándame una grabación (`go2v2 grabar 60`). En las pruebas con tu
+  grabación, darle MÁS fuerza a la gravedad (`cov_gravedad:=0.1`) lo desarmaba; con 1.0 y 3.0 anduvo bien
+  (3.0 es el valor por defecto: el mismo resultado con más margen).
+- **"la IMU del L1 está girada X grados... RELANZA"**: go2_sensores midió una rotación distinta de la que
+  usa y la guardó; relanza para usarla.
+- **"la imagen es de antes de los nodos nuevos"**: `go2v2 instalar` (tarda poco: solo recompila go2_v2).
+- **Obstáculos bajos**: el L1 es ruidoso y CMU no ve lo que mide menos de ~30 cm. Para cosas más
+  bajas hace falta otro sensor (la mochila con Mid-360 es la mejora oficial).
+- **`go2v2 log`** muestra los últimos mensajes.
+- **`go2v2 grabar 60`** graba los datos crudos para revisarlos sin el perro.
+
+## Cambiar la v2
+
+El código de go2_v2 (`ros_ws/src/go2_v2`) se monta dentro del Docker: un cambio en Python vale con
+solo volver a `go2v2 lanzar`, sin reconstruir. Un nodo NUEVO (otro ejecutable en `setup.py`) sí
+necesita `go2v2 instalar`. Los parámetros del guardián están en
+`ros_ws/src/go2_v2/config/guardian.yaml`.

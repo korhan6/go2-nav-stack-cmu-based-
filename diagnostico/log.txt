@@ -1,0 +1,2000 @@
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 275
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 273
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 29
+[far_planner-15]     Total V-Graph Update Time: 97.738ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 290
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 257
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 81.231ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 289
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 258
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 25
+[far_planner-15]     Total V-Graph Update Time: 80.012ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 290
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 258
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 78.779ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 286
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 261
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 76.593ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 289
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 251
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 83.675ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 277
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 255
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 76.033ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 273
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 252
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 79.652ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 263
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 255
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 65.558ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 245
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 261
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 86.463ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 250
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 254
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 5
+[far_planner-15]     Total V-Graph Update Time: 68.462ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 248
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 260
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[terreno-12] [INFO] [1793422222.125790444] [go2_terreno]: escalera: bajada a 0.96 m (2 escalones de ~13 cm, ancho 1.3 m)
+[far_planner-15]     Total V-Graph Update Time: 93.972ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 253
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 259
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 92.082ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 255
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 263
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 9
+[far_planner-15]     Total V-Graph Update Time: 91.678ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 254
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 262
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 66.13ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 250
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 263
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 61.632ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 239
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 273
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 71.694ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 250
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 273
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 84.767ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 259
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 268
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 78.312ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 265
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 261
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 82.078ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 283
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 260
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 77.361ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 275
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 269
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 77.871ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 267
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 266
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 81.734ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 261
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 259
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 69.743ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 277
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 257
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 103.722ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 278
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 261
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 86.514ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 282
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 264
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 79.51ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 273
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 276
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 72.956ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 249
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 265
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 89.851ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 256
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 264
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 96.323ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 256
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 263
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 84.176ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 240
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 283
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 27
+[guardian-21] [WARN] [1793422226.128449828] [go2_guardian]: PARO: el SLAM se mueve con el perro QUIETO (2 cm y 3.6 grados en 1.9 s): el mapa se corre. No camino solo hasta que la pose quede firme
+[far_planner-15]     Total V-Graph Update Time: 102.079ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 259
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 270
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 63.217ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 271
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 90.522ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 281
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 71.626ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 276
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 70.632ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 276
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 66.806ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 260
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 65.994ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 261
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 70.392ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 262
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[sensores-3] [WARN] [1793422227.669494594] [go2_sensores]: la nube del L1 no llega hace 1.3 s
+[far_planner-15]     Total V-Graph Update Time: 67.434ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 263
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 59.17ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 263
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 64.277ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 262
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 63.922ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 82.633ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 69.503ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 58.867ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 58.335ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 61.099ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 63.932ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 291
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 60.786ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 257
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[guardian-21] [WARN] [1793422229.825425677] [go2_guardian]: ERROR: el SLAM salto 2.35 m y 2 grados en 3.40 s (perdio el rastro: el mapa quedo doble). Con el perro PARADO y quieto: go2v2 slam-reset
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 286
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 34
+[far_planner-15]     Total V-Graph Update Time: 85.757ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 289
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 293
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 25
+[far_planner-15]     Total V-Graph Update Time: 99.217ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 294
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 91.352ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 305
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 297
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 77.762ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 274
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 297
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 72.355ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 259
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 286
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 75.288ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 265
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 286
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 3
+[far_planner-15]     Total V-Graph Update Time: 70.524ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 266
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 325
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 119.892ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 289
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 323
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 119.763ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 298
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 323
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 101.238ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 298
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 323
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 105.032ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 304
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 323
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 111.936ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 288
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 323
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 108.987ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 289
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 311
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 147.245ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 324
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 147.441ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 319
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 321
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 155.493ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 321
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 307
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 164.132ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 312
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 312
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 125.772ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 307
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 318
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 115.255ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 306
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 322
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 30
+[far_planner-15]     Total V-Graph Update Time: 123.861ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 324
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 350
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 125.789ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 338
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 346
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 128.331ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 333
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 346
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 110.541ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 316
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 351
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 38
+[far_planner-15]     Total V-Graph Update Time: 113.188ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 331
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 351
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 107.504ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 332
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 338
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 149.06ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 351
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 342
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 119.266ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 340
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 342
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 1
+[far_planner-15]     Total V-Graph Update Time: 134.833ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 335
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 349
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 166.482ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 337
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 349
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 6
+[far_planner-15]     Total V-Graph Update Time: 103.139ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 316
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 359
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 118.954ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 320
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 342
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 36
+[far_planner-15]     Total V-Graph Update Time: 143.681ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 333
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 364
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 141.54ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 346
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 351
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 143.503ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 349
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 363
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 168.166ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 357
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 364
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 143.273ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 355
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 356
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 145.377ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 333
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 373
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 157.119ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 342
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 366
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 125.343ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 345
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 372
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 96.284ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 342
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 362
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[guardian-21] [WARN] [1793422237.928133462] [go2_guardian]: la pose del SLAM quedo firme otra vez: sigo
+[far_planner-15]     Total V-Graph Update Time: 110.354ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 346
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 375
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 100.655ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 348
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 375
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 6
+[far_planner-15]     Total V-Graph Update Time: 93.501ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 340
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 375
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 6
+[far_planner-15]     Total V-Graph Update Time: 105.854ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 325
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 357
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 101.39ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 333
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 357
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 2
+[far_planner-15]     Total V-Graph Update Time: 143.399ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 330
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 361
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 177.046ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 348
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 345
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 158.654ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 344
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 345
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 33
+[far_planner-15]     Total V-Graph Update Time: 212.504ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 374
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 350
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 174.016ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 358
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 367
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 27
+[far_planner-15]     Total V-Graph Update Time: 117.522ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 370
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 361
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 115.156ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 365
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 378
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 33
+[far_planner-15]     Total V-Graph Update Time: 146.411ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 388
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 362
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 126.65ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 382
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 355
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 2
+[far_planner-15]     Total V-Graph Update Time: 149.337ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 366
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 364
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 140.106ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 349
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 368
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 95.865ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 340
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 368
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 155.064ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 346
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 381
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 37
+[far_planner-15]     Total V-Graph Update Time: 164.498ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 366
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 380
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 30
+[far_planner-15]     Total V-Graph Update Time: 113.366ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 384
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 380
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 134.99ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 383
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 380
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 113.266ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 349
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 112.542ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 350
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 104.552ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 356
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[sensores-3] [WARN] [1793422242.670359082] [go2_sensores]: el MAPA esta inclinado 7.1 grados respecto de la gravedad hace 10 s. Con el perro PARADO y quieto: go2v2 slam-reset
+[far_planner-15]     Total V-Graph Update Time: 108.27ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 352
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 100.639ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 293
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 71.918ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 294
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 72.973ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 294
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 99.268ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 296
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[sensores-3] [WARN] [1793422243.668400005] [go2_sensores]: la nube del L1 no llega hace 1.6 s
+[far_planner-15]     Total V-Graph Update Time: 75.674ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 298
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 87.107ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 95.433ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 77.275ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 82.855ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 77.606ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 76.896ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 94.18ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 75.753ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 79.795ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[sensores-3] [WARN] [1793422245.668723386] [go2_sensores]: la nube del L1 no llega hace 3.6 s
+[far_planner-15]     Total V-Graph Update Time: 101.666ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 74.546ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 76.205ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 73.934ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 85.146ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 100.256ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 82.988ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 103.321ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 73.995ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 82.78ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[sensores-3] [WARN] [1793422247.669332070] [go2_sensores]: la nube del L1 no llega hace 5.6 s
+[far_planner-15]     Total V-Graph Update Time: 75.945ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[sensores-3] [ERROR] [1793422247.923804154] [go2_sensores]: el reloj del perro SALTO (5.8 s; perro reiniciado?): el SLAM se va a perder. Relanza la v2 (go2v2 detener; go2v2 lanzar)
+[far_planner-15]     Total V-Graph Update Time: 108.368ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 370
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 114.205ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 300
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 369
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 72
+[far_planner-15]     Total V-Graph Update Time: 156.206ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 369
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 374
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 95
+[guardian-21] [WARN] [1793422248.635434944] [go2_guardian]: PARO: el SLAM se mueve con el perro QUIETO (1 cm y 3.4 grados en 0.5 s): el mapa se corre. No camino solo hasta que la pose quede firme
+[far_planner-15]     Total V-Graph Update Time: 201.001ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 453
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 388
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 142.441ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 461
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 389
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 55
+[far_planner-15]     Total V-Graph Update Time: 256.419ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 484
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 389
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 139.232ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 342
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 390
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 42
+[far_planner-15]     Total V-Graph Update Time: 127.115ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 376
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 399
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 47
+[far_planner-15]     Total V-Graph Update Time: 150.741ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 393
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 32
+[far_planner-15]     Total V-Graph Update Time: 152.241ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 420
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 401
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 32
+[far_planner-15]     Total V-Graph Update Time: 174.175ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 411
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 404
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 163.501ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 406
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 392
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 74
+[far_planner-15]     Total V-Graph Update Time: 177.19ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 430
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 393
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 33
+[far_planner-15]     Total V-Graph Update Time: 132.263ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 427
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 400
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 155.894ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 432
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 417
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 59
+[far_planner-15]     Total V-Graph Update Time: 203.4ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 448
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 25
+[far_planner-15]     Total V-Graph Update Time: 171.536ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 453
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 165.226ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 425
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 138.018ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 356
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 407
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 54
+[far_planner-15]     Total V-Graph Update Time: 104.337ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 395
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 55
+[far_planner-15]     Total V-Graph Update Time: 155.921ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 422
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 401
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 58
+[far_planner-15]     Total V-Graph Update Time: 160.337ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 459
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 403
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 30
+[far_planner-15]     Total V-Graph Update Time: 124.55ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 435
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 28
+[far_planner-15]     Total V-Graph Update Time: 175.761ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 421
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 411
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 34
+[far_planner-15]     Total V-Graph Update Time: 152.162ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 394
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 57
+[far_planner-15]     Total V-Graph Update Time: 163.088ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 434
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 34
+[far_planner-15]     Total V-Graph Update Time: 199.111ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 451
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 160.601ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 426
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 397
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 121.079ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 424
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 404
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 33
+[far_planner-15]     Total V-Graph Update Time: 213.915ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 422
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 404
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 163.861ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 419
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 38
+[far_planner-15]     Total V-Graph Update Time: 201.804ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 414
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 400
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 36
+[far_planner-15]     Total V-Graph Update Time: 172.801ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 422
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 389
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 32
+[far_planner-15]     Total V-Graph Update Time: 158.081ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 438
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 418
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 40
+[far_planner-15]     Total V-Graph Update Time: 137.382ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 445
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 418
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 77
+[far_planner-15]     Total V-Graph Update Time: 182.986ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 491
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 398
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 31
+[far_planner-15]     Total V-Graph Update Time: 186.489ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 496
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 404
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 128.251ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 458
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 424
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 45
+[far_planner-15]     Total V-Graph Update Time: 203.851ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 445
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 424
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 25
+[far_planner-15]     Total V-Graph Update Time: 202.794ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 447
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 419
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 226.123ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 442
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 429
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 31
+[far_planner-15]     Total V-Graph Update Time: 190.31ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 424
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 392
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 34
+[far_planner-15]     Total V-Graph Update Time: 159.68ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 452
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 145.394ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 440
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 157.207ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 437
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 402
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 118.53ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 401
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 118.845ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 413
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 396
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 43
+[far_planner-15]     Total V-Graph Update Time: 193.356ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 441
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 396
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 135.887ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 436
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 29
+[far_planner-15]     Total V-Graph Update Time: 160.159ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 425
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 405
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 219.874ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 418
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 405
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 169.378ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 416
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 417
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 143.13ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 386
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[guardian-21] [WARN] [1793422258.444769628] [go2_guardian]: levantando
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 25
+[far_planner-15]     Total V-Graph Update Time: 162.944ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 384
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 43
+[far_planner-15]     Total V-Graph Update Time: 154.533ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 415
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 401
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 32
+[far_planner-15]     Total V-Graph Update Time: 173.552ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 428
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 29
+[far_planner-15]     Total V-Graph Update Time: 209.906ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 433
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 195.287ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 412
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 414
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 28
+[far_planner-15]     Total V-Graph Update Time: 195.622ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 416
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 397
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 24
+[far_planner-15]     Total V-Graph Update Time: 169.921ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 424
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 403
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 44
+[far_planner-15]     Total V-Graph Update Time: 204.499ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 450
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 430
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 36
+[far_planner-15]     Total V-Graph Update Time: 207.725ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 447
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 429
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 51
+[far_planner-15]     Total V-Graph Update Time: 260.494ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 481
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 40
+[far_planner-15]     Total V-Graph Update Time: 333.567ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 481
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 401
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 38
+[far_planner-15]     Total V-Graph Update Time: 288.808ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 491
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 401
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 41
+[guardian-21] [WARN] [1793422261.443692036] [go2_guardian]: PARO: el SLAM salto 2.35 m y 2 grados en 3.40 s (perdio el rastro: el mapa quedo doble). Con el perro PARADO y quieto: go2v2 slam-reset
+[far_planner-15]     Total V-Graph Update Time: 228.894ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 487
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 40
+[far_planner-15]     Total V-Graph Update Time: 265.548ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 477
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 48
+[far_planner-15]     Total V-Graph Update Time: 276.425ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 484
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 32
+[far_planner-15]     Total V-Graph Update Time: 245.848ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 477
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 388
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 27
+[far_planner-15]     Total V-Graph Update Time: 237.22ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 474
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 402
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 213.638ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 438
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 9
+[far_planner-15]     Total V-Graph Update Time: 193.642ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 402
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 145.982ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 389
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 397
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 154.629ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 382
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 392
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 29
+[far_planner-15]     Total V-Graph Update Time: 167.188ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 399
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 41
+[far_planner-15]     Total V-Graph Update Time: 217.084ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 422
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 400
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 204.901ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 424
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 399
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 236.568ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 423
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 209.856ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 400
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 426
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[guardian-21] [WARN] [1793422264.941691013] [go2_guardian]: la pose del SLAM quedo firme otra vez: sigo
+[far_planner-15]     Total V-Graph Update Time: 198.453ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 394
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 429
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 27
+[far_planner-15]     Total V-Graph Update Time: 206.944ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 394
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 420
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 172.267ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 397
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 187.477ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 397
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 32
+[far_planner-15]     Total V-Graph Update Time: 215.191ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 405
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 425
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 187.687ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 400
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 202.815ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 402
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 194.867ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 404
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 433
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 35
+[far_planner-15]     Total V-Graph Update Time: 218.757ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 428
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 433
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 213.758ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 427
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 427
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 36
+[far_planner-15]     Total V-Graph Update Time: 245.058ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 433
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 427
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 240.598ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 423
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 426
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 6
+[far_planner-15]     Total V-Graph Update Time: 205.468ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 401
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 432
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 198.596ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 386
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 5
+[far_planner-15]     Total V-Graph Update Time: 197.037ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 371
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 435
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 27
+[far_planner-15]     Total V-Graph Update Time: 173.698ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 389
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 427
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 167.207ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 377
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 428
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 172.914ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 387
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 435
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 33
+[far_planner-15]     Total V-Graph Update Time: 193.81ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 406
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 422
+[guardian-21] [WARN] [1793422269.248603583] [go2_guardian]: levantando
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 188.4ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 393
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 429
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 180.032ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 390
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 426
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 184.807ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 376
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 27
+[far_planner-15]     Total V-Graph Update Time: 192.427ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 390
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 170.577ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 378
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 179.056ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 384
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 37
+[far_planner-15]     Total V-Graph Update Time: 221.905ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 394
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 244.849ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 414
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 230.57ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 421
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 25
+[far_planner-15]     Total V-Graph Update Time: 231.873ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 429
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 222.084ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 419
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 209.351ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 406
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 175.51ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 387
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 222.102ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 384
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 182.531ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 386
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 181.898ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 379
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 428
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 155.751ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 367
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 155.408ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 362
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 3
+[far_planner-15]     Total V-Graph Update Time: 130.847ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 345
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 414
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 156.971ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 358
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 419
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 195.023ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 362
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 5
+[far_planner-15]     Total V-Graph Update Time: 143.067ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 359
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 419
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 142.687ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 364
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 190.323ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 352
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 170.597ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 362
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 161.79ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 358
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 414
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 172.429ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 373
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 201.975ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 392
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[guardian-21] [WARN] [1793422275.750704517] [go2_guardian]: PAUSA: freno de emergencia (CIRCULO otra vez para seguir)
+[far_planner-15]     Total V-Graph Update Time: 214.798ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 401
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 171.391ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 382
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 161.811ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 379
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 411
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 162.645ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 354
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 36
+[far_planner-15]     Total V-Graph Update Time: 186.318ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 382
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 29
+[far_planner-15]     Total V-Graph Update Time: 175.778ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 398
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 199.915ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 402
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 442
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 34
+[far_planner-15]     Total V-Graph Update Time: 174.828ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 404
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 438
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 8
+[far_planner-15]     Total V-Graph Update Time: 188.232ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 398
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 433
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 200.787ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 404
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 191.453ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 399
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 434
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 203.483ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 404
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 432
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 201.8ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 389
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 188.695ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 392
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 432
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 26
+[far_planner-15]     Total V-Graph Update Time: 238.875ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 409
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 434
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 181.436ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 396
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 417
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 207.643ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 369
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 199.979ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 362
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 195.13ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 361
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 402
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 191.046ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 360
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 402
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 198.731ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 361
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 405
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 161.785ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 349
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 407
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 137.844ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 338
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 404
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 144.771ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 344
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 402
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 143.029ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 357
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 405
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 24
+[far_planner-15]     Total V-Graph Update Time: 154.584ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 371
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 405
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 149.537ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 361
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 409
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 138.529ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 353
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 24
+[far_planner-15]     Total V-Graph Update Time: 161.73ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 366
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[mapa-11] [WARN] [1793422282.078652032] [go2_mapa]: mapa: nube salteada (golpe / SLAM dudoso): 1000 hasta ahora
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 149.615ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 378
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 184.699ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 386
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 412
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 5
+[far_planner-15]     Total V-Graph Update Time: 188.907ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 358
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 409
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 9
+[far_planner-15]     Total V-Graph Update Time: 150.724ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 348
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[guardian-21] [WARN] [1793422282.943995303] [go2_guardian]: levantando
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 153.547ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 350
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 179.773ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 365
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 400
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 169.95ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 373
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 374
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 153.171ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 372
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 419
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 24
+[far_planner-15]     Total V-Graph Update Time: 164.383ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 376
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 423
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 43
+[far_planner-15]     Total V-Graph Update Time: 197.547ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 403
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 205.679ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 398
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 414
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 183.133ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 398
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 405
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 24
+[far_planner-15]     Total V-Graph Update Time: 177.288ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 395
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 159.555ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 393
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 385
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 161.92ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 394
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 399
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 182.017ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 390
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 159.497ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 382
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 164.261ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 378
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 424
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 23
+[far_planner-15]     Total V-Graph Update Time: 196.773ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 388
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 425
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 185.119ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 387
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 168.233ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 380
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 186.3ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 370
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 424
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 176.438ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 371
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 414
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 4
+[far_planner-15]     Total V-Graph Update Time: 156.19ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 355
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 418
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 151.951ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 361
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 135.561ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 363
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 406
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 131.873ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 366
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 173.995ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 373
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 427
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 151.702ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 366
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 6
+[far_planner-15]     Total V-Graph Update Time: 184.378ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 358
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 175.172ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 358
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 418
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 6
+[far_planner-15]     Total V-Graph Update Time: 153.846ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 343
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 21
+[far_planner-15]     Total V-Graph Update Time: 156.251ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 354
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 161.648ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 353
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 408
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 161.108ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 360
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 415
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 17
+[far_planner-15]     Total V-Graph Update Time: 138.688ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 369
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 416
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 146.822ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 377
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 420
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 12
+[far_planner-15]     Total V-Graph Update Time: 140.371ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 368
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 429
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 24
+[far_planner-15]     Total V-Graph Update Time: 177.078ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 373
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 417
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 173.848ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 384
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 421
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 7
+[far_planner-15]     Total V-Graph Update Time: 187.131ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 369
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 425
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 18
+[far_planner-15]     Total V-Graph Update Time: 176.843ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 367
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 419
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 168.56ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 352
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 418
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 159.817ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 361
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 22
+[far_planner-15]     Total V-Graph Update Time: 136.336ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 367
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 436
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 29
+[far_planner-15]     Total V-Graph Update Time: 174.585ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 388
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 431
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 176.023ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 387
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 437
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 184.416ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 390
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 419
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 158.566ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 387
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 174.595ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 391
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 422
+[terreno-12] [WARN] [1793422293.010263304] [go2_terreno]: el terreno tarda 88 ms por nube (el L1 manda cada ~70-100 ms)
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 159.693ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 392
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 420
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 10
+[far_planner-15]     Total V-Graph Update Time: 150.074ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 376
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 417
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 15
+[far_planner-15]     Total V-Graph Update Time: 131.471ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 374
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 122.242ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 362
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 429
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 31
+[far_planner-15]     Total V-Graph Update Time: 201.216ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 382
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 192.812ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 376
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 422
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 20
+[far_planner-15]     Total V-Graph Update Time: 196.136ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 386
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 417
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 169.247ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 377
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 414
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 14
+[far_planner-15]     Total V-Graph Update Time: 162.261ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 377
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 409
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 19
+[far_planner-15]     Total V-Graph Update Time: 165.049ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 378
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 413
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 13
+[far_planner-15]     Total V-Graph Update Time: 162.086ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 366
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 410
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 16
+[far_planner-15]     Total V-Graph Update Time: 168.346ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 369
+[far_planner-15] [A[A[A[A[A[A[2K    Adding Goal to V-Graph Time: 0ms
+[far_planner-15] [2K    Path Search Time: 0ms
+[far_planner-15] [2K    Local V-Graph Updated. Number of local vertices: 407
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11
+[far_planner-15]     Total V-Graph Update Time: 141.943ms
+[far_planner-15] [2K    Global V-Graph Updated. Number of global vertices: 357
+[far_planner-15] [A[A[A[A[A[A[2K    Local V-Graph Updated. Number of local vertices: 404
+[far_planner-15] [2K    Number of new vertices adding to global V-Graph: 11

@@ -1,0 +1,723 @@
+#!/bin/bash
+# go2v2: la v2 del Go2 (stack de CMU + go2_v2) en Docker. Ver README.md.
+set -u
+AQUI="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+IMAGEN=go2v2
+NOMBRE=go2v2
+DATOS="$HOME/.go2_v2"
+mkdir -p "$DATOS/Desktop" "$DATOS/bags"
+
+rojo() { printf "\033[1;31m%s\033[0m\n" "$*"; }
+verde() { printf "\033[1;32m%s\033[0m\n" "$*"; }
+amarillo() { printf "\033[1;33m%s\033[0m\n" "$*"; }
+
+ayuda() {
+  cat <<'TXT'
+go2v2 - el Go2 con el stack de CMU (FAST-LIO2 + patas + planificador local + rutas)
+
+  PRIMERA VEZ
+    go2v2 instalar              construye la imagen Docker (~15-25 min la primera vez)
+    go2v2 red                   ajusta el buffer de red de Linux para las nubes del L1 (sudo, una vez)
+    go2v2 calibrar              calibra la IMU del L1 (UNA vez por perro). El perro DE PIE y con
+                                ~1 m libre alrededor: da pasitos 2 s, quieto 10 s y gira 20 s
+    go2v2 calibrar-lidar [ancho=M] [pared=M]   (con la v2 lanzada) mide el MONTAJE del L1 contra la IMU del
+                                cuerpo (piso vs gravedad, girando el perro 3-4 veces ~90 grados), las DISTANCIAS
+                                contra tu cinta, el ruido del domo y los reflejos del piso; guarda la correccion
+                                (~/.go2_v2/calib_lidar.yaml) y go2_sensores la aplica al relanzar
+
+  USO
+    go2v2 lanzar                todo: SLAM (FAST-LIO con la IMU del L1) + evasion + rutas (A*) + RViz
+        ruta:=true              ademas FAR de CMU (por defecto apagado: gasta CPU y con A* no decide nada)
+        velocidad:=0.8          tope en m/s (por defecto 1.0)
+        rviz:=false
+        slam:=pointlio          el SLAM de antes (por defecto FAST-LIO2 con la IMU real del cuerpo + patas)
+        imu:=cuerpo             FAST-LIO con la IMU del cuerpo (por defecto la del L1: el mismo reloj que la nube)
+        nivelar:=inicio|gravedad|false   (solo con slam:=pointlio)
+        filtro:=false           sin el filtro de fantasmas del lidar
+        terreno_min_puntos:=10 terreno_sin_datos_hasta:=1.8   zona "sin datos" como CMU
+        escala_min:=0.5         hitbox como CMU (0.45 por defecto: pasa por huecos de ~0.5 m)
+        directo_max:=0          todas las metas con FAR, como CMU (3 m por defecto: cerca va directo)
+    go2v2 manejar               manejar con el teclado (WASD) mientras se arma el mapa
+    go2v2 calibrar-fantasmas [giro]  el perro se para, da una vuelta y calibra el filtro de fantasmas del
+                                lidar (queda guardado; o: lanzar calibrar_fantasmas:=true)
+    go2v2 calibrar-ancho [vel]  POR DONDE CABE: el perro avanza despacio (W, Z/C de costado) y aprietas ESPACIO
+                                cuando TOCA la pared o el marco; P = pasarlo por la puerta mas angosta. G guarda
+                                (~/.go2_v2/huella.yaml): la ruta, el planificador local y el freno lo usan solos
+        calibrar-ancho borrar   volver a los valores de antes
+    go2v2 rutas                 la FOTO de lo que vio el A* en las ultimas metas (por que fue por donde fue)
+    go2v2 explorar              ARMA EL MAPA SOLO: va a los bordes de lo que no conoce; al terminar
+                                guarda el mapa y vuelve a donde empezo (tope 15 min)
+    go2v2 explorar parar        cortar (tambien: go2v2 parar, una meta en RViz; el control lo pausa)
+    go2v2 mapa                  guardar el mapa (rutas + nube 3D) en ~/.go2_v2/mapas (y como 'ultimo')
+        lanzar mapa:=ultimo     LOCALIZACION: FAST-LIO carga el ultimo mapa CONGELADO (no se ensucia) y el perro
+                                se UBICA solo mirando las paredes, en cualquier lugar del mapa (go2_ubicar).
+                                Si duda: '2D Pose Estimate' en RViz (flecha donde esta y hacia donde mira)
+        lanzar mapa:=ultimo mapa_fijo:=false   al mapa guardado se le suma lo nuevo (piezas que faltaban)
+    go2v2 mapa-hd [SESION] [usar]   MAPA HD: rehace el mapa desde lo CRUDO que se grabo solo (cada sesion, en
+                                ~/.go2_v2/sesiones): cierra lazos (sin mapa doble), saca reflejos del porcelanato y
+                                gente que paso, paredes de 1 punto de espesor. Deja planta.png, vista3d.png, visor.html
+                                (3D en el navegador) y mapa_hd.pcd. Sin SESION: la ultima. Mejor con el perro quieto
+        mapa-hd lista           las sesiones grabadas (y las de 'go2v2 reprocesar')
+        mapa-hd ... usar        ademas lo deja como el mapa para 'lanzar mapa:=ultimo' (localizar)
+    go2v2 rviz-prueba           si RViz queda negro: prueba variantes de su configuracion y dice cual carga
+    go2v2 ubicar                buscar al perro en TODO el mapa guardado (lo levantaron y lo dejaron en otro lado)
+    go2v2 olvidar-pisadas       volver a creerle al lidar donde el perro ya camino
+    go2v2 mapa-borrar           empezar el mapa de cero
+    go2v2 slam-reset            reiniciar el SLAM (despues de acostarlo, si el mapa sale doble o si
+                                go2_sensores avisa que el mapa se inclino). Lo vuelve a NIVELAR.
+                                Con el control: SHARE + L1 (perro parado y quieto)
+    go2v2 bajar-escalera        baja la proxima escalera que vea: se acerca, gira 180 y la baja en
+                                REVERSA (sola lo hace si la meta esta del otro lado / mas abajo)
+    go2v2 escalera-cancelar     corta la maniobra de escalera (las palancas tambien la cortan)
+    go2v2 escalera              estado de la maniobra y la escalera que tiene delante
+    PUESTOS CON CODIGO ARUCO (0 = docking: al final se ACUESTA; 1 = escalera: al final se SIENTA)
+    go2v2 guardar docking       con el perro DELANTE del codigo 0 (lo mismo 'guardar escalera' con el 1)
+    go2v2 ir docking            va, al ver el codigo se acerca, gira (la cola al codigo), retrocede y se acuesta
+                                = 'go2v2 dock' = boton PS.   'go2v2 ir escalera' = CUADRADO: ... y se sienta
+    go2v2 dock-cancelar         cortarlo (las palancas, otro boton o PS / CUADRADO otra vez tambien)
+    go2v2 camara                VER la camara con los codigos marcados (si no llega imagen, prueba por que)
+    go2v2 aruco                 que codigos ve, los puestos guardados, como va
+    go2v2 calibrar-camara D     un codigo aruco derecho y centrado a D m de la camara (con cinta): corrige la distancia
+    go2v2 sentar                sentarse (TRIANGULO / go2v2 levantar lo para)
+    go2v2 marcha escalera|normal  la marcha de escaleras de Unitree (WalkStair): NO existe en el firmware 1.1.x (alli
+                                la subida de escaleras esta dentro de la marcha normal, FreeWalk)
+    go2v2 ir X Y | ir NOMBRE    ir a un punto (metros desde donde arranco el perro)
+    go2v2 guardar NOMBRE        guardar donde esta el perro
+    go2v2 puntos | borrar NOMBRE
+    go2v2 parar                 corta la navegacion (queda quieto)
+    go2v2 pausa                 freno de emergencia (otra vez para seguir) = CIRCULO del PS4
+    go2v2 acostar | levantar | bloquear | desbloquear
+    go2v2 recuperar             se cayo o quedo raro: RecoveryStand
+    go2v2 estado                sensores, guardian, pose, demora
+    go2v2 deriva [s]            perro QUIETO: cuanto se corre la pose (el SLAM) en s segundos
+    go2v2 que-ve                QUE TIENE DELANTE y POR QUE NO AVANZA, en vivo ('f' + Enter = foto desde arriba).
+                                Al salir copia la foto y el registro a ~/go2v2/diagnostico
+    go2v2 log                   ultimos mensajes
+    go2v2 diagnostico [s]       graba lo que decide la navegacion (60 s) en ~/go2v2/diagnostico
+    go2v2 grabar [s]            graba lo crudo (nube, IMU del L1 y del cuerpo, ordenes, estados) para
+                                revisar y reproducir el SLAM sin el perro (en ~/.go2_v2/bags)
+    go2v2 reprocesar NOMBRE     el SLAM de verdad sobre una grabacion (sin el perro): ves el mapa en RViz y queda
+                                guardado en ~/.go2_v2/reproceso. [imu:=cuerpo] [vel_patas:=false] [limpiar:=false]
+                                [autocalib:=false]. Tambien CALIBRA con la grabacion (ver 'autocalib usar')
+    go2v2 autocalib             la AUTOCALIBRACION EN VIVO en pantalla: escala de las patas, IMU del L1 (rotacion y
+                                atraso), montaje del L1; cuanto falta y QUE MOVIMIENTO hacer. Se calibra y guarda SOLO
+                                (~/.go2_v2/autocalib*.yaml) cada vez que el perro camina; esto solo la muestra
+        autocalib borrar        empezar de cero          autocalib usar CARPETA   la de un 'go2v2 reprocesar' 
+    go2v2 detener               apaga todo
+
+  SIMULADOR (sin perro: el entorno 3D de CMU)
+    go2v2 sim-instalar ARCHIVO  instala el entorno de Unity bajado de CMU (.zip o .tar.gz)
+    go2v2 sim                   lo mismo que 'lanzar' pero con un perro simulado en Unity
+        ruta:=false  velocidad:=0.8  rviz:=false
+                                (con la v2 en sim, ir/guardar/parar/pausa/estado funcionan igual)
+    go2v2 shell                 una terminal dentro del Docker
+
+  CONTROL PS4 (por Bluetooth o USB)  -- por defecto SIN evasion: manejas tu (OPTIONS cambia)
+    stick izquierdo             moverse: adelante / atras / derecha / izquierda (de lado)
+    stick derecho               girar
+    OPTIONS                     cambia a CON evasion (mismos sticks, el perro esquiva solo) y vuelve
+    L2 sostenido                modo autonomo (sigue la meta)
+    CRUZ  acostar               TRIANGULO  levantar
+    CIRCULO                     pausa / freno de emergencia (otra vez para seguir)
+    R1                          borrar el mapa de terreno (si quedo basura)
+    L1                          borrar el grafo de rutas de FAR (empieza de cero)
+    SHARE + CUADRADO  bloquear/desbloquear      SHARE + CIRCULO  recuperar (RecoveryStand)
+    SHARE + L1                  SLAM-RESET (perro PARADO y quieto): SLAM, terreno, rutas y mapa desde cero
+    PS                          ir al puesto DOCKING (codigo aruco 0) y acostarse; otra vez = cancelar
+    CUADRADO                    ir al puesto ESCALERA (codigo aruco 1) y sentarse; otra vez = cancelar
+TXT
+}
+
+corriendo() { docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$NOMBRE"; }
+
+v1_corriendo() {
+  pgrep -f "lib/go2_nav/driver" >/dev/null 2>&1 || pgrep -f "ros2 launch go2_nav" >/dev/null 2>&1
+}
+
+chequear_docker() {
+  if ! command -v docker >/dev/null; then
+    rojo "falta Docker: sudo apt install docker.io && sudo usermod -aG docker \$USER (y volver a entrar)"
+    exit 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    rojo "no puedo usar Docker: sudo usermod -aG docker \$USER y cerrar sesion/volver a entrar (o reiniciar)"
+    exit 1
+  fi
+}
+
+interfaz_perro() { ip -o -4 addr show 2>/dev/null | awk '$4 ~ /^192\.168\.123\./ {print $2; exit}'; }
+
+chequear_perro() {
+  local i
+  i=$(interfaz_perro)
+  if [ -z "$i" ]; then
+    rojo "ninguna interfaz con IP 192.168.123.x: conecta el cable al perro y pon tu IP en 192.168.123.100/24"
+    exit 1
+  fi
+  if ! ping -c1 -W1 192.168.123.161 >/dev/null 2>&1; then
+    amarillo "el perro (192.168.123.161) no responde al ping por $i: esta prendido?"
+  fi
+  local r
+  r=$(sysctl -n net.core.rmem_max 2>/dev/null || echo 0)
+  if [ "${r:-0}" -lt 10485760 ]; then
+    amarillo "buffer de red chico (net.core.rmem_max=$r): corre 'go2v2 red' una vez (se pierden nubes)"
+  fi
+}
+
+args_docker() {
+  local a=(--net=host --ipc=host --privileged
+           -e DISPLAY="${DISPLAY:-:0}" -e QT_X11_NO_MITSHM=1
+           -e GO2_IF="$(interfaz_perro)" -e ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}" -e PYTHONDONTWRITEBYTECODE=1
+           -v /tmp/.X11-unix:/tmp/.X11-unix
+           -v /dev/input:/dev/input
+           -v /run/udev:/run/udev:ro
+           -v "$DATOS":/root/.go2_v2
+           -v "$DATOS/Desktop":/root/Desktop
+           -v "$AQUI/ros_ws/src/go2_v2":/ws/src/go2_v2)
+  if docker info 2>/dev/null | grep -qi "runtimes.*nvidia"; then
+    a+=(--gpus all -e NVIDIA_DRIVER_CAPABILITIES=all)
+  fi
+  printf '%s\n' "${a[@]}"
+}
+
+correr_en_docker() {
+  # correr_en_docker [-it] comando...
+  local t=()
+  if [ "${1:-}" = "-it" ]; then t=(-it); shift; fi
+  mapfile -t A < <(args_docker)
+  docker run --rm "${t[@]}" "${A[@]}" "$IMAGEN" "$@"
+}
+
+exec_en_docker() {
+  if ! corriendo; then
+    rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"
+    exit 1
+  fi
+  docker exec -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh "$@"
+}
+
+servicio() {
+  exec_en_docker ros2 service call "/go2/$1" std_srvs/srv/Trigger "{}" | tail -n 2
+}
+
+cmd="${1:-ayuda}"
+shift || true
+case "$cmd" in
+  instalar)
+    chequear_docker
+    # restos de versiones viejas: caches de Python creados por el Docker (de root) en tu carpeta
+    if find "$AQUI/ros_ws" -name __pycache__ -user root 2>/dev/null | grep -q .; then
+      amarillo "borrando caches de Python que dejo el Docker (pide sudo una vez)"
+      find "$AQUI/ros_ws" -name __pycache__ -user root -exec sudo rm -rf {} + 2>/dev/null
+    fi
+    verde "construyendo la imagen '$IMAGEN' (la primera vez tarda: compila el stack de CMU)..."
+    docker build -t "$IMAGEN" -f "$AQUI/docker/Dockerfile" "$AQUI" || { rojo "fallo la construccion (mandame las ultimas lineas)"; exit 1; }
+    # 31/10 tarde: si FAST-LIO no compila la imagen se arma igual (y se usaria Point-LIO): decirlo fuerte
+    if docker run --rm --entrypoint bash "$IMAGEN" -c 'f=/ws/install/fast_lio/lib/fast_lio/fastlio_mapping; test -e $f && grep -aq "/go2/arriba" $f'; then
+      verde "FAST-LIO compilado (con la vertical del cuerpo: go2.arriba)"
+    else
+      rojo "!! FAST-LIO NO COMPILO (o es el viejo): no lances. Mandame esto:"
+      echo "   docker run --rm --entrypoint bash $IMAGEN -c 'tail -n 80 /tmp/build_fastlio.log'"
+    fi
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$AQUI/go2v2" "$HOME/.local/bin/go2v2"
+    verde "listo. Comando: go2v2 (en ~/.local/bin; si no lo encuentra, abre otra terminal)"
+    [ -f "$DATOS/Desktop/imu_calib_data.yaml" ] || amarillo "falta calibrar la IMU: go2v2 calibrar"
+    ;;
+  red)
+    echo "ajustes de red para CycloneDDS con nubes grandes (recomendados por ROS 2 / Autoware):"
+    printf "net.core.rmem_max=2147483647\nnet.core.rmem_default=8388608\nnet.ipv4.ipfrag_time=3\nnet.ipv4.ipfrag_high_thresh=134217728\n" \
+      | sudo tee /etc/sysctl.d/60-ros2-dds.conf
+    sudo sysctl --system >/dev/null && verde "aplicado (queda guardado)"
+    ;;
+  calibrar)
+    chequear_docker; chequear_perro
+    if corriendo; then rojo "apaga la v2 primero (go2v2 detener)"; exit 1; fi
+    if v1_corriendo; then rojo "la v1 (go2 lanzar) esta corriendo: cierrala primero (Ctrl+C)"; exit 1; fi
+    amarillo "el perro tiene que estar DE PIE con ~1 m libre: va a dar pasitos, quedarse quieto y GIRAR 20 s"
+    read -r -p "listo? [s/N] " r
+    [ "$r" = "s" ] || [ "$r" = "S" ] || exit 0
+    correr_en_docker -it ros2 run calibrate_imu calibrate_imu
+    if [ -f "$DATOS/Desktop/imu_calib_data.yaml" ]; then
+      verde "calibracion guardada en $DATOS/Desktop/imu_calib_data.yaml:"; cat "$DATOS/Desktop/imu_calib_data.yaml"
+    else
+      rojo "no se guardo la calibracion"
+    fi
+    ;;
+  lanzar)
+    chequear_docker; chequear_perro
+    if corriendo; then rojo "ya esta corriendo (go2v2 detener para apagarla)"; exit 1; fi
+    if v1_corriendo; then
+      rojo "la v1 (go2 lanzar) esta corriendo: las dos le mandarian ordenes al perro. Cierrala (Ctrl+C)."
+      exit 1
+    fi
+    [ -f "$DATOS/Desktop/imu_calib_data.yaml" ] || amarillo "SIN calibracion de la IMU: 'go2v2 calibrar' (funciona, pero peor)"
+    # nodos nuevos (27/10 terreno y escaleras; 29-30/10 planlocal, exterior y patas): la imagen tiene que tenerlos
+    if ! docker run --rm --entrypoint /bin/bash "$IMAGEN" -c "for e in escaleras planlocal exterior patas ubicar que_ve calibrar_lidar; do test -e /ws/install/go2_v2/lib/go2_v2/\$e || exit 1; done" 2>/dev/null; then
+      rojo "la imagen es de antes de los nodos nuevos (30/10 noche: ubicar / calibrar-lidar / que-ve y FAST-LIO con las patas): corre 'go2v2 instalar'"
+      exit 1
+    fi
+    L=()
+    slam_dado=0
+    for a in "$@"; do
+      case "$a" in
+        velocidad:=*) v="${a#velocidad:=}"; L+=("maxSpeed:=$v" "autonomySpeed:=$v") ;;
+        slam:=*) slam_dado=1; L+=("$a") ;;
+        mapa:=ultimo)
+          # 30/10 noche: la localizacion usa mapa_ultimo.pcd; los mapas guardados antes de hoy no lo tienen: el mas nuevo
+          if [ ! -f "$DATOS/mapas/mapa_ultimo.pcd" ]; then
+            ult=$(ls -t "$DATOS"/mapas/mapa_2*.pcd 2>/dev/null | head -n 1)
+            if [ -n "$ult" ]; then
+              cp "$ult" "$DATOS/mapas/mapa_ultimo.pcd" && amarillo "uso el mapa mas nuevo: $(basename "$ult")"
+            else
+              rojo "no hay ningun mapa guardado: mapea primero ('go2v2 lanzar', camina por la casa, 'go2v2 mapa')"
+              exit 1
+            fi
+          fi
+          verde "LOCALIZACION en el mapa guardado: arranca con el perro PARADO y quieto; se ubica solo mirando las paredes"
+          L+=("$a") ;;
+        *) L+=("$a") ;;
+      esac
+    done
+    [ -f "$DATOS/calib_lidar.yaml" ] || amarillo "sin calibracion del L1 (montaje): con la v2 lanzada, 'go2v2 calibrar-lidar' (una vez)"
+    # 30/10: FAST-LIO2 por defecto. Si la imagen no lo tiene (fallo su compilacion), Point-LIO como antes
+    if [ "$slam_dado" = 0 ] && ! docker run --rm --entrypoint /bin/bash "$IMAGEN" -c "test -e /ws/install/fast_lio/lib/fast_lio/fastlio_mapping" 2>/dev/null; then
+      rojo "la imagen NO tiene FAST-LIO (fallo al compilar en 'go2v2 instalar': mandame esas lineas). Sigo con Point-LIO"
+      L+=("slam:=pointlio")
+    fi
+    # 31/10: la rotacion de la IMU del L1 (imu_rot.yaml) SI es real (medida 3 veces): go2_sensores la usa. No la borres
+    command -v xhost >/dev/null && xhost +local:root >/dev/null 2>&1
+    # 30/10 noche: VIGIA DEL CABLE. Si el cable del perro pierde el enlace (conector flojo, tiron al girar), no llega el
+    # lidar: el SLAM, el mapa, RViz y el control se quedan sin nada sin decir por que. Esto lo avisa en rojo.
+    IFP=$(interfaz_perro)
+    if [ -n "$IFP" ] && command -v ip >/dev/null; then
+      # 31/10: los vigias de lanzamientos viejos quedaban vivos (se mataba al padre antes que a los hijos): el aviso salia
+      # repetido 6 veces. Ahora: hijos primero, y cada vigia se calla y se va si su 'go2v2 lanzar' ya no esta
+      pkill -f "ip monitor link dev $IFP" 2>/dev/null
+      PADRE=$$
+      ( estado=arriba
+        ip monitor link dev "$IFP" 2>/dev/null | while read -r l; do
+          kill -0 "$PADRE" 2>/dev/null || exit 0
+          case "$l" in
+            *NO-CARRIER*|*"state DOWN"*)
+              [ "$estado" = arriba ] && rojo "$(date +%T)  CABLE DEL PERRO DESCONECTADO ($IFP): sin lidar no se mueve. Revisa el conector de la espalda"
+              estado=abajo ;;
+            *LOWER_UP*)
+              [ "$estado" = abajo ] && amarillo "$(date +%T)  cable del perro conectado otra vez ($IFP). Si no responde: go2v2 detener y go2v2 lanzar"
+              estado=arriba ;;
+          esac
+        done ) &
+      VIGIA=$!
+      trap 'pkill -P $VIGIA 2>/dev/null; kill $VIGIA 2>/dev/null; pkill -f "ip monitor link dev $IFP" 2>/dev/null' EXIT
+    fi
+    verde "lanzando la v2 (Ctrl+C para apagar)..."
+    mapfile -t A < <(args_docker)
+    docker run --rm -it --name "$NOMBRE" "${A[@]}" "$IMAGEN" ros2 launch go2_v2 go2_v2.launch "${L[@]}"
+    ;;
+  sim-instalar)
+    f="${1:-}"
+    if [ -z "$f" ] || [ ! -f "$f" ]; then
+      rojo "uso: go2v2 sim-instalar ~/Downloads/ARCHIVO.zip   (el entorno de Unity bajado de la carpeta de CMU)"
+      exit 1
+    fi
+    tmp=$(mktemp -d)
+    echo "descomprimiendo $f ..."
+    case "$f" in
+      *.zip) unzip -q "$f" -d "$tmp" || { rojo "no pude descomprimir (sudo apt install unzip?)"; exit 1; } ;;
+      *.tar.gz|*.tgz|*.tar) tar xf "$f" -C "$tmp" || { rojo "no pude descomprimir"; exit 1; } ;;
+      *) rojo "formato no soportado: $f (zip o tar.gz)"; exit 1 ;;
+    esac
+    m=$(find "$tmp" -name Model.x86_64 -type f | head -n 1)
+    if [ -z "$m" ]; then
+      rojo "ese archivo no trae Model.x86_64: no es el entorno de Unity (o es el bag de ejemplo)"
+      rm -rf "$tmp"; exit 1
+    fi
+    raiz="$(dirname "$(dirname "$m")")"        # .../unity  (adentro: environment/Model.x86_64, map.ply)
+    if [ -d "$DATOS/unity" ]; then mv "$DATOS/unity" "$DATOS/unity.viejo.$(date +%s)"; fi
+    mv "$raiz" "$DATOS/unity"
+    rm -rf "$tmp"
+    chmod +x "$DATOS/unity/environment/Model.x86_64"
+    verde "entorno instalado en $DATOS/unity. Ahora: go2v2 sim"
+    ;;
+  sim)
+    chequear_docker
+    if corriendo; then rojo "ya hay una v2 corriendo (go2v2 detener)"; exit 1; fi
+    UNITY="$DATOS/unity"
+    if [ ! -f "$UNITY/environment/Model.x86_64" ]; then
+      rojo "falta el entorno de Unity de CMU en $UNITY"
+      echo "  1) bajalo (carpeta 'unity' o el zip del entorno) de:"
+      echo "     https://drive.google.com/drive/folders/1CeAA5aeXCk8Sh3ZuJR7UME6sQZFuaorf"
+      echo "  2) instalalo:  go2v2 sim-instalar ~/Downloads/ARCHIVO.zip"
+      exit 1
+    fi
+    chmod +x "$UNITY/environment/Model.x86_64" 2>/dev/null
+    L=()
+    for a in "$@"; do
+      case "$a" in
+        velocidad:=*) v="${a#velocidad:=}"; L+=("maxSpeed:=$v" "autonomySpeed:=$v") ;;
+        *) L+=("$a") ;;
+      esac
+    done
+    command -v xhost >/dev/null && xhost +local:root >/dev/null 2>&1
+    verde "simulacion: Unity + la v2 (Ctrl+C para apagar). Aislada del perro (dominio DDS 42)."
+    mapfile -t A < <(args_docker)
+    docker run --rm -it --name "$NOMBRE" "${A[@]}" -e GO2V2_SIM=1 -e ROS_DOMAIN_ID=42 \
+      -v "$UNITY":/ws/src/base_autonomy/vehicle_simulator/mesh/unity \
+      "$IMAGEN" bash -c '/ws/src/base_autonomy/vehicle_simulator/mesh/unity/environment/Model.x86_64 \
+        > /tmp/unity.log 2>&1 & sleep 3; exec ros2 launch go2_v2 go2_v2_sim.launch "$@"' _ "${L[@]}"
+    ;;
+  ubicar)
+    servicio ubicar
+    ;;
+  que-ve|queve)
+    if ! corriendo; then rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"; exit 1; fi
+    marca=$(mktemp)
+    docker exec -it -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh ros2 run go2_v2 que_ve
+    mkdir -p "$AQUI/diagnostico"
+    find "$DATOS/que_ve" -newer "$marca" -type f -exec cp {} "$AQUI/diagnostico/" \; 2>/dev/null
+    rm -f "$marca"
+    verde "foto y registro copiados a $AQUI/diagnostico (avisale a Claude)"
+    ;;
+  calibrar-lidar)
+    if ! corriendo; then rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"; exit 1; fi
+    P=()
+    for a in "$@"; do
+      case "$a" in
+        ancho=*) P+=(-p "ancho:=${a#ancho=}") ;;
+        pared=*) P+=(-p "pared:=${a#pared=}") ;;
+        *) rojo "no entiendo '$a' (ancho=2.43 o pared=1.50)"; exit 1 ;;
+      esac
+    done
+    amarillo "perro DE PIE en piso plano, con paredes alrededor; vas a girarlo 3 veces ~90 grados con el control"
+    docker exec -it -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh ros2 run go2_v2 calibrar_lidar ${P[@]+--ros-args "${P[@]}"}
+    mkdir -p "$AQUI/diagnostico"
+    [ -f "$DATOS/calib_lidar.yaml" ] && cp "$DATOS/calib_lidar.yaml" "$AQUI/diagnostico/"
+    ;;
+  ir|guardar|puntos|borrar|parar|estado|deriva)
+    exec_en_docker ros2 run go2_v2 herramientas "$cmd" "$@"
+    ;;
+  acostar|levantar|bloquear|desbloquear|pausa|recuperar|sentar)
+    servicio "$cmd"
+    ;;
+  manejar)
+    if ! corriendo; then rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"; exit 1; fi
+    docker exec -it -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh ros2 run go2_v2 teclado
+    ;;
+  explorar)
+    # arma el mapa solo: va a los bordes de lo desconocido, al terminar guarda y vuelve al inicio
+    if [ "${1:-}" = "parar" ]; then servicio explorar_parar; else servicio explorar; fi
+    ;;
+  calibrar-ancho)
+    # 31/10 noche: POR DONDE CABE el perro, tocando (go2_v2/calibrar_huella_nodo.py -> ~/.go2_v2/huella.yaml). Korhan: "lo
+    # mande por una puerta y se fue a buscar una punta que no habia mapeado: penso que no cabia por la puerta"
+    if [ "${1:-}" = "borrar" ]; then
+      if [ -f "$DATOS/huella.yaml" ]; then mv "$DATOS/huella.yaml" "$DATOS/huella.yaml.borrada"; verde "huella borrada (copia en huella.yaml.borrada): en ~3 s todo vuelve a los valores de antes"
+      else amarillo "no hay huella guardada"; fi
+      exit 0
+    fi
+    if ! corriendo; then rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"; exit 1; fi
+    amarillo "el perro se mueve DESPACIO y SIN esquivar: ten la mano en ESPACIO (toco) o X (frenar). Ayuda en pantalla"
+    V=()
+    [ -n "${1:-}" ] && V=(-e "GO2V2_VEL_HUELLA=$1")
+    docker exec -it -e GO2V2_SILENCIO=1 ${V[@]+"${V[@]}"} "$NOMBRE" /entrypoint.sh python3 /ws/src/go2_v2/go2_v2/calibrar_huella_nodo.py
+    mkdir -p "$AQUI/diagnostico"
+    [ -f "$DATOS/huella.yaml" ] && cp "$DATOS/huella.yaml" "$AQUI/diagnostico/" && cat "$DATOS/huella.yaml"
+    ;;
+  rutas)
+    # 31/10 noche: go2_metas guarda una foto de la grilla del A* con cada meta (y cuando no llega): ~/.go2_v2/rutas
+    ultimas=$(ls -1t "$DATOS/rutas"/ruta_*.png 2>/dev/null | head -n 5)
+    if [ -z "$ultimas" ]; then amarillo "todavia no hay fotos de rutas (salen con cada meta, con la v2 de hoy)"; exit 0; fi
+    echo "$ultimas"
+    echo "negro: sin mapear | gris: piso | blanco: solido | ROJO: el cuerpo no entra | verde: la ruta | azul: el perro | magenta: la meta"
+    command -v xdg-open >/dev/null && xdg-open "$(echo "$ultimas" | head -n 1)" >/dev/null 2>&1 &
+    ;;
+  calibrar-fantasmas)
+    # el perro se para, da UNA vuelta despacio y calibra el filtro de fantasmas (queda en ~/.go2_v2)
+    if ! corriendo; then rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"; exit 1; fi
+    # opcional: velocidad de giro (fraccion de 60 grados/s, por defecto 0.75): go2v2 calibrar-fantasmas 1.0
+    amarillo "el perro se va a PARAR y dar UNA VUELTA en el sitio: deja ~1 m libre alrededor (CIRCULO = pausa)"
+    docker exec -it -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh ros2 run go2_v2 calibrar_fantasmas \
+      ${1:+--ros-args -p giro:=$1}
+    ;;
+  mapa)
+    # el mapa de rutas (lo que usa el planificador, con las pisadas) + la nube 3D (.pcd, para verla)
+    servicio guardar_grilla
+    servicio guardar_mapa
+    verde "para usarlo: arranca el perro en el MISMO lugar y mirando igual, y: go2v2 lanzar mapa:=ultimo"
+    ;;
+  olvidar-pisadas)
+    servicio olvidar_pisadas
+    ;;
+  bajar-escalera)
+    amarillo "OJO: alguien al lado del perro la primera vez. Se acerca al borde, gira 180 y baja en reversa"
+    servicio bajar_escalera
+    ;;
+  escalera-cancelar)
+    servicio escalera_cancelar
+    ;;
+  escalera)
+    exec_en_docker bash -c 'ros2 topic echo --once /go2/escalera_estado std_msgs/msg/String; ros2 topic echo --once /go2/escalera std_msgs/msg/String'
+    ;;
+  marcha)
+    # 01/11 tarde: la marcha de escaleras (WalkStair) / la normal (FreeWalk); la cambia go2_guardian
+    case "${1:-}" in
+      escalera|escaleras) servicio marcha_escalera ;;
+      normal) servicio marcha_normal ;;
+      *) exec_en_docker ros2 topic echo --once /go2/guardian_estado std_msgs/msg/String | tr ',' '\n' | grep -E '"marcha|"modo_robot'
+         amarillo "go2v2 marcha escalera | normal   (modo_robot 2010 = el perro esta en la de escaleras)" ;;
+    esac
+    ;;
+  dock)
+    servicio acoplar
+    ;;
+  dock-cancelar)
+    servicio acople_cancelar
+    ;;
+  aruco)
+    exec_en_docker ros2 topic echo --once /go2/aruco std_msgs/msg/String
+    ;;
+  camara)
+    # 01/11 tarde (2): la camara de la cara (go2_aruco la publica en /go2/camara con los codigos marcados)
+    if ! corriendo; then rojo "la v2 no esta corriendo: primero 'go2v2 lanzar' (en otra terminal)"; exit 1; fi
+    est="$(exec_en_docker timeout 5 ros2 topic echo --once /go2/aruco std_msgs/msg/String 2>/dev/null | tr -d '\\')"
+    mkdir -p "$AQUI/diagnostico"
+    if echo "$est" | grep -q '"ok": true'; then
+      verde "llega imagen: abro la camara (cerrar la ventana para salir)"
+      exec_en_docker ros2 run rqt_image_view rqt_image_view /go2/camara
+    else
+      if [ -z "$est" ]; then rojo "go2_aruco no publica (/go2/aruco): no arranco? lo que dice el log:"
+      else amarillo "no llega imagen de la camara. Pruebo el video del Go2 (5 s)..."; fi
+      docker logs "$NOMBRE" 2>&1 | grep -aiE "go2_aruco|aruco|CAMARA|python3" | tail -n 30 > "$AQUI/diagnostico/camara_log.txt"
+      exec_en_docker python3 /ws/src/go2_v2/go2_v2/aruco_nodo.py prueba
+      cp "$DATOS"/camara_prueba.* "$AQUI/diagnostico/" 2>/dev/null
+      echo "$est" > "$AQUI/diagnostico/camara_estado.txt"
+      tail -n 8 "$AQUI/diagnostico/camara_log.txt"
+      amarillo "quedo en ~/go2v2/diagnostico (camara_*): avisale a Claude"
+    fi
+    ;;
+  calibrar-camara)
+    if [ -z "${1:-}" ]; then rojo "uso: go2v2 calibrar-camara D   (D = metros de la camara de la cara al codigo, con cinta)"; exit 1; fi
+    amarillo "un codigo aruco (15 cm) DERECHO, centrado delante de la cara del perro, a $1 m. Mido 6 s..."
+    exec_en_docker python3 /ws/src/go2_v2/go2_v2/aruco_nodo.py calibrar "$1"
+    ;;
+  mapa-borrar)
+    servicio borrar_mapa
+    ;;
+  slam-reset)
+    # Point-LIO de cero (respawn en el launch) + FAR, terreno, mapa y guardian. El perro PARADO y quieto
+    amarillo "reiniciando el SLAM: el perro tiene que estar PARADO y quieto ~5 s"
+    exec_en_docker bash -c '
+      # sin pkill (la imagen puede no traer procps): busca el proceso en /proc
+      for d in /proc/[0-9]*; do
+        tr "\\0" " " < "$d/cmdline" 2>/dev/null | grep -qE "^[^ ]*(pointlio|fastlio)_mapping" && kill "${d#/proc/}"
+      done
+      sleep 4
+      ros2 topic pub --once /reset_visibility_graph std_msgs/msg/Empty "{}" >/dev/null
+      ros2 topic pub --once /joy sensor_msgs/msg/Joy "{header: {frame_id: go2v2}, axes: [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0], buttons: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]}" >/dev/null
+      ros2 service call /go2/borrar_mapa std_srvs/srv/Trigger "{}" >/dev/null
+      ros2 service call /go2/slam_reiniciado std_srvs/srv/Trigger "{}" >/dev/null' \
+      && verde "listo: SLAM, rutas, terreno y mapa desde cero (el origen es donde esta el perro ahora)"
+    ;;
+  log)
+    docker logs --tail "${1:-150}" "$NOMBRE" 2>&1
+    ;;
+  autocalib)
+    # 31/10: la AUTOCALIBRACION EN VIVO (go2_patas + go2_sensores la hacen solos; esto la muestra / borra / copia)
+    case "${1:-ver}" in
+      borrar)
+        rm -f "$DATOS/autocalib.yaml" "$DATOS/autocalib_sensores.yaml"
+        verde "autocalibracion borrada: la proxima 'go2v2 lanzar' empieza de cero (y vuelve a calibrar sola)"
+        ;;
+      usar)
+        c="$(basename "${2:-}")"
+        d="$DATOS/reproceso/$c"
+        if [ -z "$c" ] || [ ! -d "$d" ]; then
+          rojo "uso: go2v2 autocalib usar CARPETA   (una de $DATOS/reproceso):"; ls -1 "$DATOS/reproceso" 2>/dev/null; exit 1
+        fi
+        n=0
+        for f in autocalib.yaml autocalib_sensores.yaml; do
+          if [ -f "$d/$f" ]; then cp "$d/$f" "$DATOS/$f" && n=$((n + 1)); fi
+        done
+        if [ "$n" -gt 0 ]; then verde "copiada la autocalibracion de $c ($n archivos): vale desde la proxima 'go2v2 lanzar'"
+        else rojo "no hay autocalib*.yaml en $d"; exit 1; fi
+        ;;
+      ver)
+        dentro="$NOMBRE"
+        if ! corriendo; then
+          if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx go2v2_reproceso; then dentro=go2v2_reproceso
+          else rojo "no hay nada corriendo: 'go2v2 lanzar' (o 'go2v2 reprocesar NOMBRE') y despues esto"; exit 1; fi
+        fi
+        docker exec -it -e GO2V2_SILENCIO=1 "$dentro" /entrypoint.sh python3 /ws/src/go2_v2/go2_v2/autocalib_ver.py
+        ;;
+      *) rojo "uso: go2v2 autocalib [ver | borrar | usar CARPETA]"; exit 1 ;;
+    esac
+    ;;
+  rviz-prueba)
+    # 31/10 16:30: RViz negro ("Could not load display config: Invalid argument"): abre RViz unos segundos con variantes
+    # del .rviz y dice cual carga. Resultado en ~/.go2_v2/rviz_prueba.txt
+    chequear_docker
+    command -v xhost >/dev/null && xhost +local:root >/dev/null 2>&1
+    # 31/10 16:35: fallaba A VECES (std::system_error al cargar): cada variante 3 veces. 'go2v2 rviz-prueba tal' = solo esa
+    verde "probando RViz (se abre y cierra solo varias veces, ~1-4 min: no toques nada)"
+    if corriendo; then
+      docker exec -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh python3 /ws/src/go2_v2/go2_v2/rviz_prueba.py 9 3 "$@"
+    else
+      correr_en_docker python3 /ws/src/go2_v2/go2_v2/rviz_prueba.py 9 3 "$@"
+    fi
+    ;;
+  mapa-hd)
+    # 31/10: MAPA HD desde lo crudo de una sesion (go2_mapa graba cada nube + la pose del SLAM en ~/.go2_v2/sesiones):
+    # lazos + grafo de poses, sin reflejos ni gente, nitido. Solo numpy: corre en el Docker (con o sin la v2 andando)
+    chequear_docker
+    a="${1:-ultima}"
+    shift || true
+    X=()
+    for x in "$@"; do
+      case "$x" in
+        usar) X+=(--usar) ;;
+        --*) X+=("$x") ;;
+        *) X+=("$x") ;;
+      esac
+    done
+    sesiones_de() { ls -1d "$1"/*/ 2>/dev/null | while read -r d; do ls "$d"trozo_*.npz >/dev/null 2>&1 && echo "${d%/}"; done; }
+    if [ "$a" = lista ]; then
+      echo "sesiones (la mas nueva abajo):"
+      for d in $(sesiones_de "$DATOS/sesiones"); do
+        printf "  %-22s %6s %s\n" "$(basename "$d")" "$(du -sh "$d" 2>/dev/null | cut -f1)" "$([ -f "$d/hd/mapa_hd.pcd" ] && echo '(ya tiene mapa HD)')"
+      done
+      for r in "$DATOS"/reproceso/*/sesiones; do
+        [ -d "$r" ] || continue
+        for d in $(sesiones_de "$r"); do echo "  $(basename "$(dirname "$r")")   (reproceso: go2v2 mapa-hd $(basename "$(dirname "$r")"))"; done
+      done
+      exit 0
+    fi
+    if [ "$a" = ultima ]; then
+      d="$(sesiones_de "$DATOS/sesiones" | sort | tail -n 1)"
+    elif [ -d "$DATOS/sesiones/$(basename "$a")" ]; then
+      d="$DATOS/sesiones/$(basename "$a")"
+    elif [ -d "$DATOS/reproceso/$(basename "$a")/sesiones" ]; then
+      d="$(sesiones_de "$DATOS/reproceso/$(basename "$a")/sesiones" | sort | tail -n 1)"
+    else
+      d=""
+    fi
+    if [ -z "$d" ] || [ ! -d "$d" ]; then
+      rojo "no encuentro la sesion '$a' (go2_mapa graba cada sesion sola desde el 31/10). Las que hay:"
+      "$0" mapa-hd lista
+      exit 1
+    fi
+    rel="${d#$DATOS/}"
+    verde "MAPA HD de $rel (tarda 1-5 min segun lo largo; con el perro andando le baja la prioridad)"
+    if corriendo; then
+      docker exec -e GO2V2_SILENCIO=1 "$NOMBRE" /entrypoint.sh nice -n 10 python3 /ws/src/go2_v2/go2_v2/mapa_hd.py "/root/.go2_v2/$rel" ${X[@]+"${X[@]}"} || exit 1
+    else
+      correr_en_docker nice -n 10 python3 /ws/src/go2_v2/go2_v2/mapa_hd.py "/root/.go2_v2/$rel" ${X[@]+"${X[@]}"} || exit 1
+    fi
+    verde "listo: $d/hd   (visor.html = 3D en el navegador; planta.png; vista3d.png; mapa_hd.pcd y mapa_hd_color.pcd)"
+    if printf '%s\n' ${X[@]+"${X[@]}"} | grep -qx -- --usar; then
+      amarillo "OJO 'usar': la grilla de rutas (grilla_ultima.npz) tiene que ser de ESTA misma sesion ('go2v2 mapa' antes de apagar)"
+    fi
+    if [ -n "${DISPLAY:-}" ] && command -v xdg-open >/dev/null; then
+      xdg-open "$d/hd/visor.html" >/dev/null 2>&1 &
+    fi
+    ;;
+  reprocesar)
+    # 31/10: el SLAM de verdad (go2_sensores + go2_patas + FAST-LIO) sobre una grabacion CRUDA, sin el perro y en otro
+    # dominio DDS (42): RViz muestra el mapa armandose; al final quedan el mapa (.pcd) y la trayectoria
+    chequear_docker
+    g="${1:-}"
+    shift || true
+    if [ -z "$g" ]; then
+      amarillo "uso: go2v2 reprocesar NOMBRE [imu:=l1|cuerpo] [vel_patas:=false] [limpiar:=false] [reflejos:=false] [autocalib:=false] [arriba:=false] [tasa=0.5]"
+      echo "grabaciones en $DATOS/bags:"
+      ls -1 "$DATOS/bags" 2>/dev/null
+      exit 1
+    fi
+    g="$(basename "$g")"
+    if [ ! -d "$DATOS/bags/$g" ]; then rojo "no existe $DATOS/bags/$g"; exit 1; fi
+    if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx go2v2_reproceso; then rojo "ya hay un reproceso corriendo"; exit 1; fi
+    tasa=1.0
+    L=()
+    etiqueta=""
+    for a in "$@"; do
+      case "$a" in
+        tasa=*) tasa="${a#tasa=}" ;;
+        *:=*) L+=("$a"); etiqueta="${etiqueta}_${a//:=/-}" ;;
+        *) rojo "no entiendo '$a'"; exit 1 ;;
+      esac
+    done
+    [ -n "$etiqueta" ] || etiqueta="_v3"
+    sal="/root/.go2_v2/reproceso/${g}${etiqueta}"
+    command -v xhost >/dev/null && xhost +local:root >/dev/null 2>&1
+    verde "reprocesando $g (${L[*]:-imu:=l1, como 'go2v2 lanzar'}) a x$tasa: mira el mapa en RViz. Resultado en $DATOS/reproceso/${g}${etiqueta}"
+    mapfile -t A < <(args_docker)
+    docker run --rm -it --name go2v2_reproceso "${A[@]}" -e GO2V2_SIM=1 -e GO2V2_SILENCIO=1 "$IMAGEN" bash -c "
+      mkdir -p '$sal' && rm -rf '$sal/tray'
+      ros2 launch /ws/src/go2_v2/launch/reprocesar.launch carpeta:='$sal' ${L[*]} > '$sal/launch.log' 2>&1 &
+      LAN=\$!
+      sleep 8
+      ros2 bag record -o '$sal/tray' /state_estimation /go2/fastlio_estado /go2/sensores_estado /go2/patas_estado /go2/autocalib_estado /go2/autocalib_imu /go2/vel_patas /go2/vel_patas_slam >/dev/null 2>&1 &
+      REC=\$!
+      sleep 2
+      ros2 bag play '/root/.go2_v2/bags/$g' -r $tasa --topics /utlidar/cloud /utlidar/imu /lowstate /lf/lowstate /sportmodestate /lf/sportmodestate
+      sleep 3
+      ros2 service call /go2/guardar_mapa std_srvs/srv/Trigger '{}' | tail -n 1
+      kill -INT \$REC; sleep 3
+      kill -INT \$LAN; sleep 3
+      echo '--- avisos del SLAM:'
+      grep -aE 'salto|sin nube|ERROR|error|NO coincide' '$sal/launch.log' | tail -n 15
+      echo '--- autocalibracion (de esta grabacion):'
+      cat '$sal/autocalib.yaml' '$sal/autocalib_sensores.yaml' 2>/dev/null | grep -v '^#'
+      true"
+    verde "listo: $DATOS/reproceso/${g}${etiqueta}  (mapa_ultimo.pcd, tray/, launch.log). Avisale a Claude"
+    amarillo "el MAPA HD de este reproceso: go2v2 mapa-hd ${g}${etiqueta}"
+    amarillo "mientras corre, en otra terminal: 'go2v2 autocalib' muestra la calibracion. Para usar la de esta grabacion en el perro: go2v2 autocalib usar ${g}${etiqueta}"
+    ;;
+  grabar)
+    s="${1:-60}"
+    f="/root/.go2_v2/bags/go2_$(date +%Y%m%d_%H%M%S)"
+    verde "grabando ${s} s en ${DATOS}/bags ..."
+    # 30/10: + IMU del cuerpo (/lowstate: la gravedad de go2_sensores), modo del perro y lo que decide cada nodo:
+    # con esto se reproduce Point-LIO tal cual y se ve que paso al acostarlo / pararlo
+    exec_en_docker timeout -s INT "$s" ros2 bag record -o "$f" /utlidar/cloud /utlidar/imu /lowstate /sportmodestate \
+      /lf/sportmodestate /state_estimation /cmd_vel /joy /path /way_point /goal_point /api/sport/request \
+      /go2/sensores_estado /go2/guardian_estado /go2/planlocal_estado /go2/metas_estado /go2/llegada \
+      /go2/imu_cuerpo /go2/quieto /go2/mapa_ok /go2/patas_estado /go2/fastlio_estado /utlidar/transformed_raw_imu \
+      /go2/vel_patas /go2/ubicar_estado /go2/reubicado /go2/pose_inicial /go2/autocalib_estado /go2/autocalib_imu \
+      /go2/vel_patas_slam
+    ;;
+  diagnostico)
+    # graba lo que decide la navegacion (no las nubes crudas) y lo deja en ~/go2v2/diagnostico
+    s="${1:-60}"
+    n="nav_$(date +%Y%m%d_%H%M%S)"
+    verde "grabando la navegacion ${s} s: manda AHORA al perro a una meta donde le vaya mal (RViz o 'go2v2 ir')"
+    # 31/10: la CPU de la laptop cada 5 s mientras graba (los huecos de la nube del L1 pueden ser la CPU a full)
+    cpu="$(mktemp)"
+    ( while true; do date +%T; top -b -n1 -o %CPU 2>/dev/null | sed -n '1,5p;7,22p'; free -m | head -2; echo; sleep 5; done ) \
+      > "$cpu" 2>&1 &
+    vigia_cpu=$!
+    exec_en_docker timeout -s INT "$s" ros2 bag record -o "/root/.go2_v2/bags/$n" \
+      /state_estimation /cmd_vel /joy /path /free_paths /terrain_map /way_point /goal_point \
+      /go2/guardian_estado /go2/sensores_estado /go2/fantasmas_estado /go2/metas_estado /far_way_point \
+      /stop /api/sport/request /go2/quieto /go2/mapa_ok /go2/patas_estado /go2/fastlio_estado \
+      /go2/planlocal_estado /terrain_map_go2 /go2/ruta /go2/vel_patas /go2/ubicar_estado /go2/reubicado \
+      /utlidar/transformed_cloud >/dev/null 2>&1
+    kill "$vigia_cpu" 2>/dev/null
+    mkdir -p "$AQUI/diagnostico"
+    if cp -r "$DATOS/bags/$n" "$AQUI/diagnostico/" 2>/dev/null; then
+      cp "$cpu" "$AQUI/diagnostico/$n/cpu.txt" 2>/dev/null
+      [ -f "$AQUI/diagnostico/achicar.py" ] && python3 "$AQUI/diagnostico/achicar.py" "$AQUI/diagnostico/$n/${n}_0.db3"
+      verde "listo: $AQUI/diagnostico/$n  (avisale a Claude)"
+    else
+      rojo "no pude copiar la grabacion (mira $DATOS/bags/$n)"
+    fi
+    ;;
+  detener)
+    docker stop "$NOMBRE" >/dev/null 2>&1 && verde "apagada" || echo "no estaba corriendo"
+    ;;
+  shell)
+    if corriendo; then docker exec -it "$NOMBRE" /entrypoint.sh bash; else correr_en_docker -it bash; fi
+    ;;
+  ayuda|-h|--help|*)
+    ayuda
+    ;;
+esac
